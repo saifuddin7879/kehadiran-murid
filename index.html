@@ -4,8 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>INFORMASI KEHADIRAN MURID</title>
-  <link rel="icon" type="image/png" href="icon.png">
-  <link rel="apple-touch-icon" href="icon.png">
   <style>
     :root { --primary: #2e7d32; --secondary: #a5d6a7; --bg: #f1f8e9; --text: #1b5e20; --card-bg: #ffffff; --neutral-grey: #607d8b; --light-grey: #eceff1; --petang-color: #e65100; --petang-bg: #ffe0b2; --luar-color: #0277bd; --luar-bg: #e1f5fe; --keluar-color: #6a1b9a; --keluar-bg: #f3e5f5;}
     body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg); color: #333; margin: 0; padding: 20px; }
@@ -771,8 +769,10 @@
           try {
             var canvas = document.createElement('canvas');
             var ctx = canvas.getContext('2d');
-            var MAX_WIDTH = 800;
-            var MAX_HEIGHT = 800;
+            
+            // TINGKATKAN RESOLUSI: Dari 800px kepada 1600px supaya tulisan/wajah sangat jelas
+            var MAX_WIDTH = 1600;
+            var MAX_HEIGHT = 1600;
             var width = img.width;
             var height = img.height;
 
@@ -786,7 +786,8 @@
             canvas.height = height;
             ctx.drawImage(img, 0, 0, width, height);
 
-            var dataUrl = canvas.toDataURL('image/jpeg', 0.6); 
+            // TINGKATKAN KUALITI: Dari 0.6 kepada 0.9 (90% kualiti asal tanpa pecah)
+            var dataUrl = canvas.toDataURL('image/jpeg', 0.9); 
             var base64Data = dataUrl.split(',')[1];
             
             var kini = new Date();
