@@ -527,6 +527,21 @@
     }
   }
 
+    const PILIHAN_KUMPULAN = [
+    { value: "__ALL__PRASEKOLAH", label: "★ Semua Prasekolah", kataKunci: ["PRASEKOLAH", "PRA "] },
+    { value: "__ALL__TAHUN1", label: "★ Semua Tahun 1", kataKunci: ["TAHUN SATU", "TAHUN 1"] },
+    { value: "__ALL__TAHUN2", label: "★ Semua Tahun 2", kataKunci: ["TAHUN DUA", "TAHUN 2"] },
+    { value: "__ALL__TAHUN3", label: "★ Semua Tahun 3", kataKunci: ["TAHUN TIGA", "TAHUN 3"] },
+    { value: "__ALL__TAHUN4", label: "★ Semua Tahun 4", kataKunci: ["TAHUN EMPAT", "TAHUN 4"] },
+    { value: "__ALL__TAHUN5", label: "★ Semua Tahun 5", kataKunci: ["TAHUN LIMA", "TAHUN 5"] },
+    { value: "__ALL__TAHUN6", label: "★ Semua Tahun 6", kataKunci: ["TAHUN ENAM", "TAHUN 6"] },
+    { value: "__ALL__TINGKATAN1", label: "★ Semua Tingkatan 1", kataKunci: ["TINGKATAN SATU", "TINGKATAN 1"] },
+    { value: "__ALL__TINGKATAN2", label: "★ Semua Tingkatan 2", kataKunci: ["TINGKATAN DUA", "TINGKATAN 2"] },
+    { value: "__ALL__TINGKATAN3", label: "★ Semua Tingkatan 3", kataKunci: ["TINGKATAN TIGA", "TINGKATAN 3"] },
+    { value: "__ALL__TINGKATAN4", label: "★ Semua Tingkatan 4", kataKunci: ["TINGKATAN EMPAT", "TINGKATAN 4"] },
+    { value: "__ALL__TINGKATAN5", label: "★ Semua Tingkatan 5", kataKunci: ["TINGKATAN LIMA", "TINGKATAN 5"] }
+  ];
+
   function tambahBaris(sesi) {
     var idRow = (sesi === 'Pagi') ? ++rowCountPagi : ++rowCountPetang;
     var div = document.createElement('div');
@@ -550,15 +565,35 @@
       <button type="button" class="btn-buang" onclick="buangBaris('${sesi}', ${idRow})">X</button>
     `;
     document.getElementById(`dynamicForm${sesi}`).appendChild(div);
-    if(dataMuridGlobal.length > 0) {
-      var sel = document.getElementById(`nama_${sesi}_${idRow}`);
-      dataMuridGlobal.forEach(function(m) {
-        var opt = document.createElement('option');
-        opt.value = m.nama; opt.innerText = m.nama;
-        sel.appendChild(opt);
+
+    var sel = document.getElementById(`nama_${sesi}_${idRow}`);
+
+    var grupPukal = document.createElement('optgroup');
+    grupPukal.label = "— PILIH MENGIKUT ALIRAN —";
+    PILIHAN_KUMPULAN.forEach(function(k) {
+      var opt = document.createElement('option');
+      opt.value = k.value;
+      opt.innerText = k.label;
+      grupPukal.appendChild(opt);
+    });
+    sel.appendChild(grupPukal);
+
+    if (dataMuridGlobal.length > 0) {
+      var grupMurid = document.createElement('optgroup');
+      grupMurid.label = "— NAMA MURID (A - Z) —";
+      var senaraiSusun = dataMuridGlobal.slice().sort(function(a, b) {
+        return a.nama.localeCompare(b.nama);
       });
+      senaraiSusun.forEach(function(m) {
+        var opt = document.createElement('option');
+        opt.value = m.nama;
+        opt.innerText = m.nama;
+        grupMurid.appendChild(opt);
+      });
+      sel.appendChild(grupMurid);
     }
   }
+
 
   function tambahBarisKeluar() {
     rowCountKeluar++;
@@ -623,12 +658,70 @@
     if(row) row.remove();
   }
 
-  function autoIsiKelas(sesi, rowId) {
-    var namaDipilih = document.getElementById(`nama_${sesi}_${rowId}`).value;
-    var kelasInput = document.getElementById(`kelas_${sesi}_${rowId}`);
-    var murid = dataMuridGlobal.find(function(m) { return m.nama === namaDipilih; });
-    kelasInput.value = murid ? murid.kelas : "";
+    function autoIsiKelas(sesi, rowId) {
+    var selNama = document.getElementById(`nama_${sesi}_${rowId}`);
+    var val = selNama.value;
+    var inputKelas = document.getElementById(`kelas_${sesi}_${rowId}`);
+
+    if (val.startsWith("__ALL__")) {
+      var kumpulan = PILIHAN_KUMPULAN.find(function(k) { return k.value === val; });
+      if (!kumpulan) return;
+
+      var muridKumpulan = dataMuridGlobal.filter(function(m) {
+        var kelasUp = (m.kelas || "").toUpperCase().trim();
+        return kumpulan.kataKunci.some(function(kk) {
+          return kelasUp.indexOf(kk) !== -1;
+        });
+      }).sort(function(a, b) {
+        return a.nama.localeCompare(b.nama);
+      });
+
+      if (muridKumpulan.length === 0) {
+        alert("Tiada murid dijumpai untuk " + kumpulan.label.replace("★ ", "") + ".");
+        selNama.value = "";
+        inputKelas.value = "";
+        return;
+      }
+
+      var sediaAda = [];
+      document.querySelectorAll(`.input-nama-${sesi}`).forEach(function(el) {
+        if (el.value && !el.value.startsWith("__ALL__")) {
+          sediaAda.push(el.value);
+        }
+      });
+
+      var muridBaharu = muridKumpulan.filter(function(m) {
+        return sediaAda.indexOf(m.nama) === -1;
+      });
+
+      if (muridBaharu.length === 0) {
+        alert("Semua murid bagi kumpulan ini sudah berada dalam senarai.");
+        selNama.value = "";
+        inputKelas.value = "";
+        return;
+      }
+
+      var selSebabAsal = document.getElementById(`sebab_${sesi}_${rowId}`);
+      var sebabDipilih = selSebabAsal.value || "Aktiviti Sekolah";
+
+      selNama.value = muridBaharu[0].nama;
+      inputKelas.value = muridBaharu[0].kelas;
+      selSebabAsal.value = sebabDipilih;
+
+      for (var i = 1; i < muridBaharu.length; i++) {
+        tambahBaris(sesi);
+        var idBaru = (sesi === 'Pagi') ? rowCountPagi : rowCountPetang;
+        document.getElementById(`nama_${sesi}_${idBaru}`).value = muridBaharu[i].nama;
+        document.getElementById(`kelas_${sesi}_${idBaru}`).value = muridBaharu[i].kelas;
+        document.getElementById(`sebab_${sesi}_${idBaru}`).value = sebabDipilih;
+      }
+      return;
+    }
+
+    var murid = dataMuridGlobal.find(function(m) { return m.nama === val; });
+    inputKelas.value = murid ? murid.kelas : "";
   }
+
 
   async function hantarBorangPagi() {
     var warden = document.getElementById('namaWarden').value.trim();
