@@ -749,12 +749,13 @@
     }
   }
 
-  function bukaModal(srcImage) {
+    function bukaModal(srcImage) {
     var modal = document.getElementById("modalGambar");
     var imgBesar = document.getElementById("imejBesar");
     modal.style.display = "block";
-    imgBesar.src = srcImage;
+    imgBesar.src = srcImage.replace("sz=w1000", "sz=w2000");
   }
+
 
   function tutupModal() {
     document.getElementById("modalGambar").style.display = "none";
@@ -773,8 +774,8 @@
             var ctx = canvas.getContext('2d');
             
             // TINGKATKAN RESOLUSI: Dari 800px kepada 1600px supaya tulisan/wajah sangat jelas
-            var MAX_WIDTH = 1600;
-            var MAX_HEIGHT = 1600;
+            var MAX_WIDTH = 2200;
+            var MAX_HEIGHT = 2200;
             var width = img.width;
             var height = img.height;
 
