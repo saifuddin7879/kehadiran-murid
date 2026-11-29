@@ -10,8 +10,21 @@
     :root { --primary: #2e7d32; --secondary: #a5d6a7; --bg: #f1f8e9; --text: #1b5e20; --card-bg: #ffffff; --neutral-grey: #607d8b; --light-grey: #eceff1; --petang-color: #e65100; --petang-bg: #ffe0b2; --luar-color: #0277bd; --luar-bg: #e1f5fe; --keluar-color: #6a1b9a; --keluar-bg: #f3e5f5;}
     body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg); color: #333; margin: 0; padding: 20px; }
     .container { max-width: 1000px; margin: auto; }
-    .header { text-align: center; margin-bottom: 30px; background: var(--card-bg); padding: 20px; border-radius: 12px; border-bottom: 5px solid var(--primary); box-shadow: 0 4px 6px rgba(0,0,0,0.05);}
-    .header h1 { color: var(--primary); margin: 0 0 15px 0; font-size: 24px; }
+    .header { position: relative; text-align: center; margin-bottom: 30px; background: var(--card-bg); padding: 20px; border-radius: 12px; border-bottom: 5px solid var(--primary); box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+    .btn-hem {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background-color: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+    .btn-hem:hover { background-color: var(--text); }
     
     .info-bar { display: flex; flex-direction: row !important; justify-content: space-between; background: var(--secondary); padding: 15px; border-radius: 8px; gap: 15px; align-items: center; }
     .info-item { display: flex; flex-direction: column; flex: 1; width: 50%; text-align: left; }
@@ -86,12 +99,14 @@
       .info-item input { font-size: 13px; padding: 8px;}
       .grid-keluar { grid-template-columns: 1fr;}
     }
+    .btn-hem { position: static; display: inline-block; margin-bottom: 10px; }
   </style>
 </head>
 <body>
 
 <div class="container">
   <div class="header">
+    <a href="https://sites.google.com/moe-dl.edu.my/hem-smkrpsbanun-2027/utama" target="_blank" class="btn-hem">🌐 Pengurusan HEM</a>
     <h1>INFORMASI KEHADIRAN MURID</h1>
     <div class="info-bar">
       <div class="info-item">
