@@ -528,30 +528,58 @@
   }
 
     const PILIHAN_KUMPULAN = [
-    { value: "__ALL__PRASEKOLAH", label: "★ Semua Prasekolah", kataKunci: ["PRASEKOLAH", "PRA "] },
-    { value: "__ALL__TAHUN1", label: "★ Semua Tahun 1", kataKunci: ["TAHUN SATU", "TAHUN 1"] },
-    { value: "__ALL__TAHUN2", label: "★ Semua Tahun 2", kataKunci: ["TAHUN DUA", "TAHUN 2"] },
-    { value: "__ALL__TAHUN3", label: "★ Semua Tahun 3", kataKunci: ["TAHUN TIGA", "TAHUN 3"] },
-    { value: "__ALL__TAHUN4", label: "★ Semua Tahun 4", kataKunci: ["TAHUN EMPAT", "TAHUN 4"] },
-    { value: "__ALL__TAHUN5", label: "★ Semua Tahun 5", kataKunci: ["TAHUN LIMA", "TAHUN 5"] },
-    { value: "__ALL__TAHUN6", label: "★ Semua Tahun 6", kataKunci: ["TAHUN ENAM", "TAHUN 6"] },
-    { value: "__ALL__TINGKATAN1", label: "★ Semua Tingkatan 1", kataKunci: ["TINGKATAN SATU", "TINGKATAN 1"] },
-    { value: "__ALL__TINGKATAN2", label: "★ Semua Tingkatan 2", kataKunci: ["TINGKATAN DUA", "TINGKATAN 2"] },
-    { value: "__ALL__TINGKATAN3", label: "★ Semua Tingkatan 3", kataKunci: ["TINGKATAN TIGA", "TINGKATAN 3"] },
-    { value: "__ALL__TINGKATAN4", label: "★ Semua Tingkatan 4", kataKunci: ["TINGKATAN EMPAT", "TINGKATAN 4"] },
-    { value: "__ALL__TINGKATAN5", label: "★ Semua Tingkatan 5", kataKunci: ["TINGKATAN LIMA", "TINGKATAN 5"] }
+    { label: "★ Semua Prasekolah", kataKunci: ["PRASEKOLAH", "PRA "] },
+    { label: "★ Semua Tahun 1", kataKunci: ["TAHUN SATU", "TAHUN 1"] },
+    { label: "★ Semua Tahun 2", kataKunci: ["TAHUN DUA", "TAHUN 2"] },
+    { label: "★ Semua Tahun 3", kataKunci: ["TAHUN TIGA", "TAHUN 3"] },
+    { label: "★ Semua Tahun 4", kataKunci: ["TAHUN EMPAT", "TAHUN 4"] },
+    { label: "★ Semua Tahun 5", kataKunci: ["TAHUN LIMA", "TAHUN 5"] },
+    { label: "★ Semua Tahun 6", kataKunci: ["TAHUN ENAM", "TAHUN 6"] },
+    { label: "★ Semua Tingkatan 1", kataKunci: ["TINGKATAN SATU", "TINGKATAN 1"] },
+    { label: "★ Semua Tingkatan 2", kataKunci: ["TINGKATAN DUA", "TINGKATAN 2"] },
+    { label: "★ Semua Tingkatan 3", kataKunci: ["TINGKATAN TIGA", "TINGKATAN 3"] },
+    { label: "★ Semua Tingkatan 4", kataKunci: ["TINGKATAN EMPAT", "TINGKATAN 4"] },
+    { label: "★ Semua Tingkatan 5", kataKunci: ["TINGKATAN LIMA", "TINGKATAN 5"] }
   ];
 
+  function kemaskiniSenaraiCadangan() {
+    var dl = document.getElementById("senaraiMuridDatalist");
+    if (!dl) {
+      dl = document.createElement("datalist");
+      dl.id = "senaraiMuridDatalist";
+      document.body.appendChild(dl);
+    }
+    if (dl.options.length > PILIHAN_KUMPULAN.length) return;
+
+    dl.innerHTML = "";
+    PILIHAN_KUMPULAN.forEach(function(k) {
+      var opt = document.createElement("option");
+      opt.value = k.label;
+      dl.appendChild(opt);
+    });
+
+    if (dataMuridGlobal.length > 0) {
+      var senaraiSusun = dataMuridGlobal.slice().sort(function(a, b) {
+        return a.nama.localeCompare(b.nama);
+      });
+      senaraiSusun.forEach(function(m) {
+        var opt = document.createElement("option");
+        opt.value = m.nama;
+        dl.appendChild(opt);
+      });
+    }
+  }
+
   function tambahBaris(sesi) {
+    kemaskiniSenaraiCadangan();
+
     var idRow = (sesi === 'Pagi') ? ++rowCountPagi : ++rowCountPetang;
     var div = document.createElement('div');
     div.className = "form-row";
     div.id = `row_${sesi}_${idRow}`;
     
     div.innerHTML = `
-      <select class="input-nama-${sesi}" id="nama_${sesi}_${idRow}" onchange="autoIsiKelas('${sesi}', ${idRow})">
-        <option value="">-- Pilih Nama Murid --</option>
-      </select>
+      <input type="text" list="senaraiMuridDatalist" class="input-nama-${sesi}" id="nama_${sesi}_${idRow}" placeholder="Taip nama murid atau 'Semua'..." oninput="autoIsiKelas('${sesi}', ${idRow})" autocomplete="off">
       <input type="text" id="kelas_${sesi}_${idRow}" placeholder="Kelas" readonly style="background:#eee;">
       <select id="sebab_${sesi}_${idRow}">
         <option value="">-- Sebab --</option>
@@ -565,33 +593,6 @@
       <button type="button" class="btn-buang" onclick="buangBaris('${sesi}', ${idRow})">X</button>
     `;
     document.getElementById(`dynamicForm${sesi}`).appendChild(div);
-
-    var sel = document.getElementById(`nama_${sesi}_${idRow}`);
-
-    var grupPukal = document.createElement('optgroup');
-    grupPukal.label = "— PILIH MENGIKUT ALIRAN —";
-    PILIHAN_KUMPULAN.forEach(function(k) {
-      var opt = document.createElement('option');
-      opt.value = k.value;
-      opt.innerText = k.label;
-      grupPukal.appendChild(opt);
-    });
-    sel.appendChild(grupPukal);
-
-    if (dataMuridGlobal.length > 0) {
-      var grupMurid = document.createElement('optgroup');
-      grupMurid.label = "— NAMA MURID (A - Z) —";
-      var senaraiSusun = dataMuridGlobal.slice().sort(function(a, b) {
-        return a.nama.localeCompare(b.nama);
-      });
-      senaraiSusun.forEach(function(m) {
-        var opt = document.createElement('option');
-        opt.value = m.nama;
-        opt.innerText = m.nama;
-        grupMurid.appendChild(opt);
-      });
-      sel.appendChild(grupMurid);
-    }
   }
 
 
@@ -660,13 +661,12 @@
 
     function autoIsiKelas(sesi, rowId) {
     var selNama = document.getElementById(`nama_${sesi}_${rowId}`);
-    var val = selNama.value;
+    var val = selNama.value.trim();
     var inputKelas = document.getElementById(`kelas_${sesi}_${rowId}`);
 
-    if (val.startsWith("__ALL__")) {
-      var kumpulan = PILIHAN_KUMPULAN.find(function(k) { return k.value === val; });
-      if (!kumpulan) return;
-
+    // Semak jika pilihan pukal ("★ Semua ...") dipilih
+    var kumpulan = PILIHAN_KUMPULAN.find(function(k) { return k.label === val; });
+    if (kumpulan) {
       var muridKumpulan = dataMuridGlobal.filter(function(m) {
         var kelasUp = (m.kelas || "").toUpperCase().trim();
         return kumpulan.kataKunci.some(function(kk) {
@@ -685,8 +685,8 @@
 
       var sediaAda = [];
       document.querySelectorAll(`.input-nama-${sesi}`).forEach(function(el) {
-        if (el.value && !el.value.startsWith("__ALL__")) {
-          sediaAda.push(el.value);
+        if (el.value && el.value !== val) {
+          sediaAda.push(el.value.trim());
         }
       });
 
@@ -718,6 +718,7 @@
       return;
     }
 
+    // Pilihan murid individu
     var murid = dataMuridGlobal.find(function(m) { return m.nama === val; });
     inputKelas.value = murid ? murid.kelas : "";
   }
