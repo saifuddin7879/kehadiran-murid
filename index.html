@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>INFORMASI KEHADIRAN MURID</title>
+  <title>PENGURUSAN HAL EHWAL MURID</title>
   <link rel="icon" type="image/png" href="icon.png">
   <link rel="apple-touch-icon" href="icon.png">
   <style>
@@ -101,13 +101,152 @@
     }
     .btn-hem { position: static; display: inline-block; margin-bottom: 10px; }
   </style>
+  html { scroll-behavior: smooth; }
+
+    /* MENU TEPI (SIDEBAR) SEPERTI GOOGLE SITES */
+    .btn-menu-tepi {
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      z-index: 1001;
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    }
+    .btn-menu-tepi:hover { background-color: var(--text); }
+
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.45);
+      z-index: 1002;
+    }
+    .sidebar-overlay.aktif { display: block; }
+
+    .sidebar-menu {
+      position: fixed;
+      top: 0;
+      left: -290px;
+      width: 270px;
+      height: 100%;
+      background: #ffffff;
+      z-index: 1003;
+      box-shadow: 3px 0 12px rgba(0,0,0,0.2);
+      transition: left 0.3s ease;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+    .sidebar-menu.aktif { left: 0; }
+
+    .sidebar-header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 18px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold;
+      font-size: 15px;
+    }
+    .btn-tutup-menu { background: transparent; color: #ffffff; font-size: 22px; padding: 0 6px; cursor: pointer; }
+    .sidebar-kategori {
+      background: #f1f8e9;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: bold;
+      padding: 8px 18px;
+      text-transform: uppercase;
+      border-bottom: 1px solid #dcedc8;
+    }
+    .sidebar-links { display: flex; flex-direction: column; padding-bottom: 20px; }
+    .sidebar-links a {
+      text-decoration: none;
+      color: #333;
+      padding: 11px 18px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border-bottom: 1px solid #f0f0f0;
+      transition: 0.2s;
+    }
+    .sidebar-links a:hover { background: #e8f5e9; color: var(--primary); padding-left: 24px; }
+
+    /* BAHAGIAN 9: AMARAN LISAN DISIPLIN */
+    .section-title.disiplin { color: #c62828; border-color: #ffcdd2; }
+    .card.disiplin { border-top: 4px solid #c62828; }
+    .btn-hantar-disiplin { width: 100%; padding: 15px; font-size: 16px; background-color: #c62828; border-radius: 8px; margin-top: 10px; }
+    .btn-lihat-senarai {
+      width: 100%;
+      padding: 12px;
+      font-size: 14px;
+      background-color: #455a64;
+      color: #ffffff;
+      border-radius: 8px;
+      margin-top: 15px;
+    }
+    .btn-lihat-senarai:hover { background-color: #263238; }
+    .amaran-notif {
+      display: none;
+      background-color: #ffebee;
+      border: 2px solid #c62828;
+      border-radius: 8px;
+      padding: 15px;
+      margin: 15px 0;
+      color: #b71c1c;
+    }
+    .btn-moeis {
+      display: inline-block;
+      margin-top: 10px;
+      background-color: #b71c1c;
+      color: #ffffff !important;
+      padding: 10px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+    }
 </head>
 <body>
+<!-- BUTANG & PANEL MENU TEPI -->
+<button type="button" class="btn-menu-tepi" onclick="toggleMenuTepi()">☰ Menu</button>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleMenuTepi()"></div>
 
+<nav class="sidebar-menu" id="sidebarMenu">
+  <div class="sidebar-header">
+    <span>📌 MENU PENGURUSAN HEM</span>
+    <button type="button" class="btn-tutup-menu" onclick="toggleMenuTepi()">&times;</button>
+  </div>
+  <div class="sidebar-links">
+    <div class="sidebar-kategori">Bahagian Sistem</div>
+    <a href="#containerBorangPagi" onclick="toggleMenuTepi()">1. Ketidakhadiran Asrama (Pagi)</a>
+    <a href="#grandTotalAsramaPagi" onclick="toggleMenuTepi()">2. Kehadiran Asrama Pagi</a>
+    <a href="#containerBorangPetang" onclick="toggleMenuTepi()">3. Ketidakhadiran Asrama (Petang)</a>
+    <a href="#grandTotalAsramaPetang" onclick="toggleMenuTepi()">4. Kehadiran Asrama Petang</a>
+    <a href="#bahagian5" onclick="toggleMenuTepi()">5. Senarai Ketidakhadiran Murid Asrama</a>
+    <a href="#bahagian6" onclick="toggleMenuTepi()">6. Kehadiran Murid Luar Asrama</a>
+    <a href="#bahagian7" onclick="toggleMenuTepi()">7. Kehadiran Murid Mengikut Kelas</a>
+    <a href="#boxBorangKeluar" onclick="toggleMenuTepi()">8. Kebenaran Keluar Sekolah</a>
+    <a href="#bahagian9" onclick="toggleMenuTepi()">9. Amaran Lisan Salah Laku Murid</a>
+
+    <div class="sidebar-kategori">Pautan Pantas HEM</div>
+    <a href="https://sites.google.com/moe-dl.edu.my/hem-smkrpsbanun-2027/utama" target="_blank" onclick="toggleMenuTepi()">🌐 Google Sites HEM ↗</a>
+    <a href="PAUTAN_OPR_DI_SINI" target="_blank" onclick="toggleMenuTepi()">📝 Pautan OPR ↗</a>
+    <a href="PAUTAN_SEMAK_OPR_DI_SINI" target="_blank" onclick="toggleMenuTepi()">🔎 Semak OPR ↗</a>
+    <a href="PAUTAN_MURID_CICIR_DI_SINI" target="_blank" onclick="toggleMenuTepi()">📋 Senarai Murid Cicir ↗</a>
+    <a href="PAUTAN_MURID_DIBUANG_DI_SINI" target="_blank" onclick="toggleMenuTepi()">🚫 Senarai Murid Dibuang Sekolah ↗</a>
+    <a href="https://idme.moe.gov.my/" target="_blank" onclick="toggleMenuTepi()">🏫 Sistem MOEIS ↗</a>
+  </div>
+</nav>
 <div class="container">
   <div class="header">
     <a href="https://sites.google.com/moe-dl.edu.my/hem-smkrpsbanun-2027/utama" target="_blank" class="btn-hem">🌐 Google Sites Pengurusan HEM</a>
-    <h1>INFORMASI KEHADIRAN MURID</h1>
+    <h1>PENGURUSAN HAL EHWAL MURID</h1>
     <div class="info-bar">
       <div class="info-item">
         <label for="inputTarikh">Pilih Tarikh Semakan:</label>
@@ -172,29 +311,14 @@
     </div>
   </div>
 
-  <!-- BAHAGIAN 5 -->
-  <h2 class="section-title pagi">Bahagian 5: Kehadiran Mengikut Kelas <span class="tarikh-label" id="labelTarikhPagi2"></span></h2>
-  <div id="grandTotalKelas" class="grand-total-box pagi">JUMLAH KESELURUHAN MURID KELAS: Memuat turun...</div>
-  <div class="grid-2">
-    <div class="card">
-      <h3>Sekolah Rendah</h3>
-      <table class="table-pagi" id="tblKelasRendah"><thead><tr><th>Nama Kelas</th><th style="text-align:right;">Kehadiran</th></tr></thead><tbody></tbody></table>
-    </div>
-    <div class="card">
-      <h3>Sekolah Menengah</h3>
-      <table class="table-pagi" id="tblKelasMenengah"><thead><tr><th>Nama Kelas</th><th style="text-align:right;">Kehadiran</th></tr></thead><tbody></tbody></table>
-    </div>
-  </div>
-
-  <!-- BAHAGIAN 6 -->
-  <h2 class="section-title pagi">Bahagian 6: Rujukan Guru Kelas (Senarai Tidak Hadir) <span class="tarikh-label" id="labelTarikhPagi3"></span></h2>
-  <p class="nota-kecil">Sila rujuk Bahagian 7 : Kehadiran Murid Luar Asrama sebelum mengisi kehadiran dalam sistem MOEIS</p>
+ <!-- BAHAGIAN 5 -->
+  <h2 class="section-title pagi" id="bahagian5">Bahagian 5: Senarai Ketidakhadiran Murid Asrama <span class="tarikh-label" id="labelTarikhPagi3"></span></h2>
   <div class="card senarai-rekod">
     <table id="tblTidakHadirHariIni"><thead><tr><th>Kelas</th><th>Nama Murid</th><th>Sebab</th></tr></thead><tbody></tbody></table>
   </div>
 
-  <!-- BAHAGIAN 7 -->
-  <h2 class="section-title luar">Bahagian 7: Kehadiran Murid Luar Asrama <span class="tarikh-label" style="background:#e1f5fe; color:#0277bd;" id="labelTarikhLuar"></span></h2>
+  <!-- BAHAGIAN 6 -->
+  <h2 class="section-title luar" id="bahagian6">Bahagian 6: Kehadiran Murid Luar Asrama <span class="tarikh-label" style="background:#e1f5fe; color:#0277bd;" id="labelTarikhLuar"></span></h2>
   <div class="card luar">
     <div id="boxMuatNaikLuarAsrama">
       <p>Muat naik foto rekod kehadiran murid luar asrama hari ini.</p> 
@@ -235,6 +359,21 @@
         <thead><tr><th style="text-align:center;">Foto</th></tr></thead>
         <tbody></tbody>
       </table>
+    </div>
+  </div>
+
+  <!-- BAHAGIAN 7 -->
+  <h2 class="section-title pagi" id="bahagian7">Bahagian 7: Kehadiran Murid Mengikut Kelas <span class="tarikh-label" id="labelTarikhPagi2"></span></h2>
+  <p class="nota-kecil">Sila rujuk Bahagian 5 dan 6 sebelum mengisi kehadiran murid dalam sistem MOEIS</p>
+  <div id="grandTotalKelas" class="grand-total-box pagi">JUMLAH KESELURUHAN MURID KELAS: Memuat turun...</div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Sekolah Rendah</h3>
+      <table class="table-pagi" id="tblKelasRendah"><thead><tr><th>Nama Kelas</th><th style="text-align:right;">Kehadiran</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div class="card">
+      <h3>Sekolah Menengah</h3>
+      <table class="table-pagi" id="tblKelasMenengah"><thead><tr><th>Nama Kelas</th><th style="text-align:right;">Kehadiran</th></tr></thead><tbody></tbody></table>
     </div>
   </div>
 
@@ -288,9 +427,95 @@
       </table>
     </div>
   </div>
+  <!-- BAHAGIAN 9 -->
+  <h2 class="section-title disiplin" id="bahagian9">Bahagian 9: Amaran Lisan Salah Laku Murid</h2>
+  <div class="card disiplin">
+    <p>Taip nama murid untuk menyemak status dan mendaftar amaran lisan kali pertama.</p>
+    
+    <div class="grid-keluar" style="margin-bottom: 12px;">
+      <div>
+        <label class="label-keluar" style="color:#c62828;">NAMA MURID</label>
+        <div class="autocomplete-wrapper">
+          <input type="text" id="namaMuridDisiplin" placeholder="Taip nama murid..." oninput="tunjukCadanganDisiplin()" onfocus="tunjukCadanganDisiplin()" autocomplete="off">
+          <div class="autocomplete-list" id="cadanganDisiplin"></div>
+        </div>
+      </div>
+      <div>
+        <label class="label-keluar" style="color:#c62828;">KELAS</label>
+        <input type="text" id="kelasMuridDisiplin" readonly style="background:#eee;" placeholder="Auto-isi">
+      </div>
+    </div>
+
+    <!-- NOTIFIKASI JIKA SUDAH ADA REKOD AMARAN LISAN KALI PERTAMA -->
+    <div id="notifAmaranPertama" class="amaran-notif">
+      <h4 style="margin-top:0;">⚠️ PERHATIAN: MURID TELAH MENERIMA AMARAN LISAN KALI PERTAMA</h4>
+      <p id="butiranRekodLama" style="margin-bottom:8px;"></p>
+      <p style="margin-bottom:8px;"><b>Tindakan Guru:</b> Sila daftarkan <b>Surat Amaran Pertama</b> terus di dalam Sistem Salah Laku dan Disiplin Murid (MOEIS).</p>
+      <a href="https://idme.moe.gov.my/" target="_blank" class="btn-moeis">🔗 Buka Sistem Salah Laku & Disiplin Murid (MOEIS)</a>
+    </div>
+
+    <!-- BORANG DAFTAR AMARAN LISAN -->
+    <div id="borangAmaranLisan" style="display:none; margin-top:15px; padding-top:15px; border-top:1px dashed #c62828;">
+      <div style="margin-bottom:12px;">
+        <label class="label-keluar" style="color:#c62828;">JENIS SALAH LAKU (BERDASARKAN MOEIS)</label>
+        <select id="jenisSalahLaku">
+          <option value="">-- Pilih Jenis Salah Laku --</option>
+          <option value="Ponteng (Sekolah / Kelas / Asrama)">Ponteng (Sekolah / Kelas / Asrama)</option>
+          <option value="Tingkah Laku Kurang Sopan / Biadap">Tingkah Laku Kurang Sopan / Biadap</option>
+          <option value="Kekemasan Diri (Rambut / Pakaian / Kuku)">Kekemasan Diri (Rambut / Pakaian / Kuku)</option>
+          <option value="Tingkah Laku Tidak Mementingkan Masa (Lewat)">Tingkah Laku Tidak Mementingkan Masa (Lewat)</option>
+          <option value="Tingkah Laku Musnah (Vandalisme)">Tingkah Laku Musnah (Vandalisme)</option>
+          <option value="Tingkah Laku Tidak Jujur / Menipu">Tingkah Laku Tidak Jujur / Menipu</option>
+          <option value="Kenakalan / Mengganggu PdP">Kenakalan / Mengganggu PdP</option>
+          <option value="Membawa Barang Larangan (Telefon / Rokok / Vape)">Membawa Barang Larangan (Telefon / Rokok / Vape)</option>
+          <option value="Buli / Pergaduhan / Gangsterisme">Buli / Pergaduhan / Gangsterisme</option>
+          <option value="Lain-lain Salah Laku Disiplin">Lain-lain Salah Laku Disiplin</option>
+        </select>
+      </div>
+
+      <div class="grid-keluar" style="margin-bottom:12px;">
+        <div>
+          <label class="label-keluar" style="color:#c62828;">TARIKH KEJADIAN</label>
+          <input type="date" id="tarikhDisiplin">
+        </div>
+        <div>
+          <label class="label-keluar" style="color:#c62828;">LOKASI KEJADIAN</label>
+          <input type="text" id="lokasiDisiplin" placeholder="Cth: Kelas / Kantin / Asrama">
+        </div>
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <label class="label-keluar" style="color:#c62828;">NAMA GURU PELAPOR</label>
+        <input type="text" id="pelaporDisiplin" placeholder="Taip nama guru pelapor...">
+      </div>
+
+      <button type="button" class="btn-hantar-disiplin" id="btnHantarDisiplin" onclick="hantarAmaranLisan()">💾 Daftar Amaran Lisan Kali Pertama</button>
+    </div>
+
+    <!-- BUTANG LIHAT SENARAI MURID AMARAN LISAN -->
+    <button type="button" class="btn-lihat-senarai" id="btnToggleSenaraiAmaran" onclick="toggleSenaraiAmaran()">📋 Lihat Senarai Murid Diberi Amaran Lisan</button>
+
+    <div id="bekasSenaraiAmaran" style="display:none; margin-top:20px;">
+      <h3 style="margin-top:0; color:#c62828;">Senarai Murid Telah Diberi Amaran Lisan</h3>
+      <div class="senarai-rekod">
+        <table id="tblAmaranLisan">
+          <thead>
+            <tr style="background-color:#ffcdd2; color:#b71c1c;">
+              <th>Tarikh</th>
+              <th>Nama & Kelas</th>
+              <th>Jenis Salah Laku</th>
+              <th>Lokasi & Pelapor</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- MODAL UNTUK BESARKAN FOTO -->
+  
 <div id="modalGambar" class="modal" onclick="tutupModal()">
   <span class="close-modal">&times;</span>
   <img class="modal-content" id="imejBesar">
@@ -992,6 +1217,156 @@
       }
     }, 100);
   }
+ // ==========================================================
+  // MENU TEPI (SIDEBAR)
+  // ==========================================================
+  function toggleMenuTepi() {
+    document.getElementById("sidebarMenu").classList.toggle("aktif");
+    document.getElementById("sidebarOverlay").classList.toggle("aktif");
+  }
+
+  // ==========================================================
+  // BAHAGIAN 9: AMARAN LISAN SALAH LAKU MURID
+  // ==========================================================
+  var rekodAmaranLisanGlobal = [];
+
+  function toggleSenaraiAmaran() {
+    var bekas = document.getElementById("bekasSenaraiAmaran");
+    var btn = document.getElementById("btnToggleSenaraiAmaran");
+    if (bekas.style.display === "none") {
+      bekas.style.display = "block";
+      btn.innerText = "🔼 Sembunyikan Senarai Murid Amaran Lisan";
+    } else {
+      bekas.style.display = "none";
+      btn.innerText = "📋 Lihat Senarai Murid Diberi Amaran Lisan";
+    }
+  }
+
+  async function muatRekodAmaranLisan() {
+    try {
+      document.getElementById('tarikhDisiplin').value = getLocalTodayISO();
+      var res = await hantarKeAPI({ action: "dapatkanAmaranLisan" });
+      rekodAmaranLisanGlobal = Array.isArray(res) ? res : [];
+      paparJadualAmaranLisan();
+    } catch (e) {
+      console.error("Gagal muat rekod amaran lisan:", e);
+    }
+  }
+
+  function paparJadualAmaranLisan() {
+    var tbody = document.querySelector("#tblAmaranLisan tbody");
+    tbody.innerHTML = "";
+    if (rekodAmaranLisanGlobal.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;">Tiada rekod amaran lisan buat masa ini.</td></tr>`;
+      return;
+    }
+    rekodAmaranLisanGlobal.slice().reverse().forEach(function(r) {
+      var tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${r.tarikh}</td>
+        <td><b>${r.nama}</b><br><small>${r.kelas}</small></td>
+        <td>${r.salahLaku}</td>
+        <td>${r.lokasi}<br><small>Pelapor: ${r.pelapor}</small></td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function tunjukCadanganDisiplin() {
+    var input = document.getElementById("namaMuridDisiplin");
+    var kotak = document.getElementById("cadanganDisiplin");
+    var carian = input.value.trim().toUpperCase();
+    kotak.innerHTML = "";
+    var adaHasil = false;
+
+    if (dataMuridGlobal.length > 0) {
+      var senaraiSusun = dataMuridGlobal.slice().sort(function(a, b) {
+        return a.nama.localeCompare(b.nama);
+      });
+      senaraiSusun.forEach(function(m) {
+        if (carian === "" || m.nama.toUpperCase().indexOf(carian) !== -1) {
+          var item = document.createElement("div");
+          item.className = "autocomplete-item";
+          item.innerText = m.nama + (m.kelas ? " (" + m.kelas + ")" : "");
+          item.onmousedown = function(e) {
+            e.preventDefault();
+            pilihMuridDisiplin(m.nama, m.kelas);
+          };
+          kotak.appendChild(item);
+          adaHasil = true;
+        }
+      });
+    }
+    kotak.style.display = adaHasil ? "block" : "none";
+  }
+
+  function pilihMuridDisiplin(nama, kelas) {
+    document.getElementById("namaMuridDisiplin").value = nama;
+    document.getElementById("kelasMuridDisiplin").value = kelas || "";
+    document.getElementById("cadanganDisiplin").style.display = "none";
+
+    var rekodLama = rekodAmaranLisanGlobal.find(function(r) {
+      return r.nama.toUpperCase() === nama.toUpperCase();
+    });
+
+    var boxNotif = document.getElementById("notifAmaranPertama");
+    var boxBorang = document.getElementById("borangAmaranLisan");
+
+    if (rekodLama) {
+      document.getElementById("butiranRekodLama").innerHTML =
+        `Rekod terdahulu: <b>${rekodLama.salahLaku}</b> pada <b>${rekodLama.tarikh}</b> di <b>${rekodLama.lokasi}</b> (Pelapor: ${rekodLama.pelapor}).`;
+      boxNotif.style.display = "block";
+      boxBorang.style.display = "none";
+    } else {
+      boxNotif.style.display = "none";
+      boxBorang.style.display = "block";
+    }
+  }
+
+  async function hantarAmaranLisan() {
+    var nama = document.getElementById("namaMuridDisiplin").value.trim();
+    var kelas = document.getElementById("kelasMuridDisiplin").value.trim();
+    var salahLaku = document.getElementById("jenisSalahLaku").value;
+    var tarikh = document.getElementById("tarikhDisiplin").value;
+    var lokasi = document.getElementById("lokasiDisiplin").value.trim();
+    var pelapor = document.getElementById("pelaporDisiplin").value.trim();
+
+    if (!nama || !salahLaku || !tarikh || !lokasi || !pelapor) {
+      alert("Sila lengkapkan semua maklumat (Nama Murid, Jenis Salah Laku, Tarikh, Lokasi dan Nama Pelapor).");
+      return;
+    }
+
+    var btn = document.getElementById("btnHantarDisiplin");
+    btn.disabled = true;
+    btn.innerText = "⏳ Sedang menyimpan...";
+
+    try {
+      var mesej = await hantarKeAPI({
+        action: "simpanAmaranLisan",
+        nama: nama,
+        kelas: kelas,
+        salahLaku: salahLaku,
+        tarikh: tarikh,
+        lokasi: lokasi,
+        pelapor: pelapor
+      });
+      alert("✅ " + mesej);
+      document.getElementById("namaMuridDisiplin").value = "";
+      document.getElementById("kelasMuridDisiplin").value = "";
+      document.getElementById("jenisSalahLaku").value = "";
+      document.getElementById("lokasiDisiplin").value = "";
+      document.getElementById("pelaporDisiplin").value = "";
+      document.getElementById("borangAmaranLisan").style.display = "none";
+      await muatRekodAmaranLisan();
+    } catch (e) {
+      alert("❌ Ralat menyimpan rekod: " + e.message);
+    } finally {
+      btn.disabled = false;
+      btn.innerText = "💾 Daftar Amaran Lisan Kali Pertama";
+    }
+  }
+
+  window.addEventListener("load", muatRekodAmaranLisan); 
 </script>
 </body>
 </html>
