@@ -210,6 +210,43 @@
       text-decoration: none;
       font-weight: bold;
     }
+  /* BAHAGIAN 10: STATUS SURAT AMARAN */
+    .section-title.amaran { color: #e65100; border-color: #ffe0b2; }
+    .card.amaran { border-top: 4px solid #e65100; }
+    .tbl-amaran-wrapper { overflow-x: auto; width: 100%; margin-top: 15px; }
+    #tblStatusAmaran { width: 100%; border-collapse: collapse; font-size: 13px; }
+    #tblStatusAmaran th {
+      background-color: #ffe0b2;
+      color: #bf360c;
+      padding: 10px 8px;
+      text-align: center;
+      white-space: nowrap;
+      border: 1px solid #ffcc80;
+    }
+    #tblStatusAmaran td {
+      padding: 8px 6px;
+      border: 1px solid #e0e0e0;
+      vertical-align: middle;
+      text-align: center;
+      white-space: nowrap;
+    }
+    #tblStatusAmaran td.sel-nama { text-align: left; white-space: normal; min-width: 170px; }
+    #tblStatusAmaran input[type="number"] { width: 65px; padding: 6px; text-align: center; border: 1px solid #ccc; border-radius: 5px; }
+    #tblStatusAmaran select { padding: 6px; border: 1px solid #ccc; border-radius: 5px; font-size: 12.5px; }
+    #tblStatusAmaran input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; accent-color: #2e7d32; margin-top: 4px; }
+    .sel-kuning { background-color: #fff176 !important; color: #333; font-weight: bold; }
+    .label-hari-syarat { display: block; font-size: 11px; color: #555; margin-bottom: 2px; }
+    .btn-simpan-amaran {
+      background-color: #e65100;
+      color: #ffffff;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-simpan-amaran:hover { background-color: #bf360c; }  
   </style>
   
 </head>
@@ -239,7 +276,7 @@
     <a href="https://sites.google.com/moe-dl.edu.my/hem-smkrpsbanun-2027/utama" target="_blank" onclick="toggleMenuTepi()">🌐 Google Sites HEM ↗</a>
     <a href="https://docs.google.com/forms/d/e/1FAIpQLSdXAwzunZ4CDtDfOOKzunjPHqn8CIeyj2qbvZDY7M4GLA2f-w/viewform" target="_blank" onclick="toggleMenuTepi()">📝 Pautan OPR ↗</a>
     <a href="https://datastudio.google.com/u/0/reporting/d84b5fe8-7fad-4f42-b1a6-e025bcf2375b/page/Hv8EE?s=pqtk12Wlhjc" target="_blank" onclick="toggleMenuTepi()">🔎 Semak OPR ↗</a>
-    <a href="PAUTAN_MURID_CICIR_DI_SINI" target="_blank" onclick="toggleMenuTepi()">📋 Senarai Murid Cicir ↗</a>
+   <a href="#bahagian10" onclick="toggleMenuTepi()">📋 Status Surat Amaran</a>
     <a href="https://datastudio.google.com/reporting/3675644f-db12-41bf-a511-ff015a2849b4" target="_blank" onclick="toggleMenuTepi()">🚫 Senarai Murid Dibuang Sekolah ↗</a>
     <a href="https://idme.moe.gov.my/" target="_blank" onclick="toggleMenuTepi()">🏫 Sistem MOEIS ↗</a>
   </div>
@@ -515,7 +552,52 @@
     </div>
   </div>
 </div>
+<!-- BAHAGIAN 10 -->
+  <h2 class="section-title amaran" id="bahagian10">Bahagian 10: Status Surat Amaran</h2>
+  <div class="card amaran">
+    <p>Rekod ketidakhadiran murid ponteng dan pemantauan pengeluaran surat amaran. Sel berwarna <span style="background:#fff176; padding:2px 6px; border-radius:4px; font-weight:bold;">kuning</span> menandakan surat amaran perlu dikeluarkan dan ditandakan.</p>
 
+    <!-- BORANG TAMBAH MURID BAHARU KE SENARAI PONTENG -->
+    <div style="background:#fff8e1; padding:12px; border-radius:8px; border:1px solid #ffe082; margin-bottom:15px;">
+      <div class="grid-keluar" style="margin-bottom:8px;">
+        <div>
+          <label class="label-keluar" style="color:#e65100;">TAMBAH MURID KE SENARAI PONTENG</label>
+          <div class="autocomplete-wrapper">
+            <input type="text" id="namaMuridPontengBaru" placeholder="Taip nama murid..." oninput="tunjukCadanganPonteng()" onfocus="tunjukCadanganPonteng()" autocomplete="off">
+            <div class="autocomplete-list" id="cadanganPonteng"></div>
+          </div>
+        </div>
+        <div>
+          <label class="label-keluar" style="color:#e65100;">KELAS</label>
+          <input type="text" id="kelasMuridPontengBaru" readonly style="background:#eee;" placeholder="Auto-isi">
+        </div>
+      </div>
+      <button type="button" class="btn-simpan-amaran" style="width:100%; padding:10px; font-size:14px;" id="btnTambahPonteng" onclick="tambahMuridPontengBaru()">➕ Tambah Murid ke Jadual Status Surat Amaran</button>
+    </div>
+
+    <!-- JADUAL STATUS SURAT AMARAN -->
+    <div class="tbl-amaran-wrapper">
+      <table id="tblStatusAmaran">
+        <thead>
+          <tr>
+            <th>Nama</th>
+            <th>Kelas</th>
+            <th>Jumlah Hari<br>Tidak Hadir</th>
+            <th>Jumlah Hari<br>Tidak Hadir Bersebab</th>
+            <th>Bilangan Hari<br>Ponteng</th>
+            <th>Berturut /<br>Tidak Berturut</th>
+            <th>Amaran 1</th>
+            <th>Amaran 2</th>
+            <th>Amaran Terakhir</th>
+            <th>Buang Sekolah</th>
+            <th>Alasan Tidak Hadir<br>Bersebab</th>
+            <th>Tindakan</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
 <!-- MODAL UNTUK BESARKAN FOTO -->
   
 <div id="modalGambar" class="modal" onclick="tutupModal()">
@@ -1369,6 +1451,242 @@
   }
 
   window.addEventListener("load", muatRekodAmaranLisan); 
+// ==========================================================
+  // BAHAGIAN 10: STATUS SURAT AMARAN (MURID PONTENG)
+  // ==========================================================
+  var rekodPontengGlobal = [];
+
+  const SENARAI_ALASAN_BERSEBAB = [
+    "Sakit",
+    "Menjaga ahli keluarga sakit",
+    "Kematian ahli keluarga",
+    "Mengikut keluarga luar kawasan",
+    "Pengangkutan",
+    "Bencana",
+    "Ancaman",
+    "Lain-lain"
+  ];
+
+  function dapatkanSyaratHari(jenis) {
+    if (jenis === "Tidak Berturut") {
+      return { a1: 10, a2: 20, a3: 40, buang: 60 };
+    }
+    return { a1: 3, a2: 10, a3: 17, buang: 31 };
+  }
+
+  async function muatRekodPonteng() {
+    try {
+      var res = await hantarKeAPI({ action: "dapatkanMuridPonteng" });
+      rekodPontengGlobal = Array.isArray(res) ? res : [];
+      paparJadualPonteng();
+    } catch (e) {
+      console.error("Gagal muat rekod murid ponteng:", e);
+    }
+  }
+
+  function paparJadualPonteng() {
+    var tbody = document.querySelector("#tblStatusAmaran tbody");
+    tbody.innerHTML = "";
+
+    if (rekodPontengGlobal.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="12" style="text-align:center; padding:15px;">Tiada rekod murid ponteng buat masa ini.</td></tr>`;
+      return;
+    }
+
+    rekodPontengGlobal.forEach(function(r, idx) {
+      var tr = document.createElement("tr");
+      tr.id = `baris_ponteng_${idx}`;
+
+      var ponteng = (Number(r.tidakHadir) || 0) - (Number(r.bersebab) || 0);
+      var syarat = dapatkanSyaratHari(r.jenis);
+
+      var optAlasan = `<option value="">-- Pilih Alasan --</option>`;
+      SENARAI_ALASAN_BERSEBAB.forEach(function(al) {
+        var sel = (r.alasan === al) ? "selected" : "";
+        optAlasan += `<option value="${al}" ${sel}>${al}</option>`;
+      });
+
+      tr.innerHTML = `
+        <td class="sel-nama"><b>${r.nama}</b></td>
+        <td>${r.kelas}</td>
+        <td><input type="number" min="0" id="th_${idx}" value="${r.tidakHadir}" oninput="kiraDanWarna(${idx})"></td>
+        <td><input type="number" min="0" id="bs_${idx}" value="${r.bersebab}" oninput="kiraDanWarna(${idx})"></td>
+        <td><b id="pt_${idx}" style="font-size:15px; color:#c62828;">${ponteng}</b></td>
+        <td>
+          <select id="jn_${idx}" onchange="kiraDanWarna(${idx})">
+            <option value="Berturut" ${r.jenis !== "Tidak Berturut" ? "selected" : ""}>Berturut</option>
+            <option value="Tidak Berturut" ${r.jenis === "Tidak Berturut" ? "selected" : ""}>Tidak Berturut</option>
+          </select>
+        </td>
+        <td id="sel_a1_${idx}">
+          <span class="label-hari-syarat" id="lbl_a1_${idx}">Hari ke-${syarat.a1}</span>
+          <input type="checkbox" id="a1_${idx}" ${r.amaran1 ? "checked" : ""} onchange="kiraDanWarna(${idx})">
+        </td>
+        <td id="sel_a2_${idx}">
+          <span class="label-hari-syarat" id="lbl_a2_${idx}">Hari ke-${syarat.a2}</span>
+          <input type="checkbox" id="a2_${idx}" ${r.amaran2 ? "checked" : ""} onchange="kiraDanWarna(${idx})">
+        </td>
+        <td id="sel_a3_${idx}">
+          <span class="label-hari-syarat" id="lbl_a3_${idx}">Hari ke-${syarat.a3}</span>
+          <input type="checkbox" id="a3_${idx}" ${r.amaranTerakhir ? "checked" : ""} onchange="kiraDanWarna(${idx})">
+        </td>
+        <td id="sel_bs_${idx}">
+          <span class="label-hari-syarat" id="lbl_bs_${idx}">Hari ke-${syarat.buang}</span>
+          <input type="checkbox" id="buang_${idx}" ${r.buangSekolah ? "checked" : ""} onchange="kiraDanWarna(${idx})">
+        </td>
+        <td>
+          <select id="alasan_${idx}">${optAlasan}</select>
+        </td>
+        <td>
+          <button type="button" class="btn-simpan-amaran" id="btnSimpan_${idx}" onclick="simpanBarisPonteng(${idx})">💾 Simpan</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+      kiraDanWarna(idx);
+    });
+  }
+
+  function kiraDanWarna(idx) {
+    var th = Number(document.getElementById(`th_${idx}`).value) || 0;
+    var bs = Number(document.getElementById(`bs_${idx}`).value) || 0;
+    var ponteng = th - bs;
+    document.getElementById(`pt_${idx}`).innerText = ponteng;
+
+    var jenis = document.getElementById(`jn_${idx}`).value;
+    var syarat = dapatkanSyaratHari(jenis);
+
+    document.getElementById(`lbl_a1_${idx}`).innerText = `Hari ke-${syarat.a1}`;
+    document.getElementById(`lbl_a2_${idx}`).innerText = `Hari ke-${syarat.a2}`;
+    document.getElementById(`lbl_a3_${idx}`).innerText = `Hari ke-${syarat.a3}`;
+    document.getElementById(`lbl_bs_${idx}`).innerText = `Hari ke-${syarat.buang}`;
+
+    var semak = [
+      { sel: `sel_a1_${idx}`, cb: `a1_${idx}`, had: syarat.a1 },
+      { sel: `sel_a2_${idx}`, cb: `a2_${idx}`, had: syarat.a2 },
+      { sel: `sel_a3_${idx}`, cb: `a3_${idx}`, had: syarat.a3 },
+      { sel: `sel_bs_${idx}`, cb: `buang_${idx}`, had: syarat.buang }
+    ];
+
+    semak.forEach(function(item) {
+      var td = document.getElementById(item.sel);
+      var ditanda = document.getElementById(item.cb).checked;
+      if (ponteng >= item.had && !ditanda) {
+        td.classList.add("sel-kuning");
+      } else {
+        td.classList.remove("sel-kuning");
+      }
+    });
+  }
+
+  async function simpanBarisPonteng(idx) {
+    var rekod = rekodPontengGlobal[idx];
+    var btn = document.getElementById(`btnSimpan_${idx}`);
+    btn.disabled = true;
+    btn.innerText = "⏳...";
+
+    try {
+      await hantarKeAPI({
+        action: "simpanMuridPonteng",
+        rowIndex: rekod.rowIndex,
+        nama: rekod.nama,
+        kelas: rekod.kelas,
+        tidakHadir: Number(document.getElementById(`th_${idx}`).value) || 0,
+        bersebab: Number(document.getElementById(`bs_${idx}`).value) || 0,
+        jenis: document.getElementById(`jn_${idx}`).value,
+        amaran1: document.getElementById(`a1_${idx}`).checked,
+        amaran2: document.getElementById(`a2_${idx}`).checked,
+        amaranTerakhir: document.getElementById(`a3_${idx}`).checked,
+        buangSekolah: document.getElementById(`buang_${idx}`).checked,
+        alasan: document.getElementById(`alasan_${idx}`).value
+      });
+      btn.innerText = "✅ Disimpan";
+      setTimeout(function() {
+        btn.innerText = "💾 Simpan";
+        btn.disabled = false;
+      }, 1500);
+    } catch (e) {
+      alert("❌ Ralat menyimpan rekod: " + e.message);
+      btn.innerText = "💾 Simpan";
+      btn.disabled = false;
+    }
+  }
+
+  function tunjukCadanganPonteng() {
+    var input = document.getElementById("namaMuridPontengBaru");
+    var kotak = document.getElementById("cadanganPonteng");
+    var carian = input.value.trim().toUpperCase();
+    kotak.innerHTML = "";
+    var adaHasil = false;
+
+    if (dataMuridGlobal.length > 0) {
+      var senaraiSusun = dataMuridGlobal.slice().sort(function(a, b) {
+        return a.nama.localeCompare(b.nama);
+      });
+      senaraiSusun.forEach(function(m) {
+        if (carian === "" || m.nama.toUpperCase().indexOf(carian) !== -1) {
+          var item = document.createElement("div");
+          item.className = "autocomplete-item";
+          item.innerText = m.nama + (m.kelas ? " (" + m.kelas + ")" : "");
+          item.onmousedown = function(e) {
+            e.preventDefault();
+            document.getElementById("namaMuridPontengBaru").value = m.nama;
+            document.getElementById("kelasMuridPontengBaru").value = m.kelas || "";
+            kotak.style.display = "none";
+          };
+          kotak.appendChild(item);
+          adaHasil = true;
+        }
+      });
+    }
+    kotak.style.display = adaHasil ? "block" : "none";
+  }
+
+  async function tambahMuridPontengBaru() {
+    var nama = document.getElementById("namaMuridPontengBaru").value.trim();
+    var kelas = document.getElementById("kelasMuridPontengBaru").value.trim();
+    if (!nama) {
+      alert("Sila pilih nama murid terlebih dahulu.");
+      return;
+    }
+
+    var wujud = rekodPontengGlobal.some(function(r) {
+      return r.nama.toUpperCase() === nama.toUpperCase();
+    });
+    if (wujud) {
+      alert("Murid ini sudah berada di dalam jadual Status Surat Amaran.");
+      return;
+    }
+
+    var btn = document.getElementById("btnTambahPonteng");
+    btn.disabled = true;
+    btn.innerText = "⏳ Menambah murid...";
+
+    try {
+      await hantarKeAPI({
+        action: "simpanMuridPonteng",
+        nama: nama,
+        kelas: kelas,
+        tidakHadir: 0,
+        bersebab: 0,
+        jenis: "Berturut",
+        amaran1: false,
+        amaran2: false,
+        amaranTerakhir: false,
+        buangSekolah: false,
+        alasan: ""
+      });
+      document.getElementById("namaMuridPontengBaru").value = "";
+      document.getElementById("kelasMuridPontengBaru").value = "";
+      await muatRekodPonteng();
+    } catch (e) {
+      alert("❌ Gagal menambah murid: " + e.message);
+    } finally {
+      btn.disabled = false;
+      btn.innerText = "➕ Tambah Murid ke Jadual Status Surat Amaran";
+    }
+  }
+
+  window.addEventListener("load", muatRekodPonteng);
 </script>
 </body>
 </html>
