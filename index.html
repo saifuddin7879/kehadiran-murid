@@ -271,12 +271,12 @@
     <a href="#bahagian7" onclick="toggleMenuTepi()">7. Kehadiran Murid Mengikut Kelas</a>
     <a href="#boxBorangKeluar" onclick="toggleMenuTepi()">8. Kebenaran Keluar Sekolah</a>
     <a href="#bahagian9" onclick="toggleMenuTepi()">9. Amaran Lisan Salah Laku Murid</a>
-
+    <a href="#bahagian10" onclick="toggleMenuTepi()">10. Status Surat Amaran</a>
     <div class="sidebar-kategori">Pautan Pantas HEM</div>
     <a href="https://sites.google.com/moe-dl.edu.my/hem-smkrpsbanun-2027/utama" target="_blank" onclick="toggleMenuTepi()">🌐 Google Sites HEM ↗</a>
     <a href="https://docs.google.com/forms/d/e/1FAIpQLSdXAwzunZ4CDtDfOOKzunjPHqn8CIeyj2qbvZDY7M4GLA2f-w/viewform" target="_blank" onclick="toggleMenuTepi()">📝 Pautan OPR ↗</a>
     <a href="https://datastudio.google.com/u/0/reporting/d84b5fe8-7fad-4f42-b1a6-e025bcf2375b/page/Hv8EE?s=pqtk12Wlhjc" target="_blank" onclick="toggleMenuTepi()">🔎 Semak OPR ↗</a>
-   <a href="#bahagian10" onclick="toggleMenuTepi()">📋 Status Surat Amaran</a>
+  
     <a href="https://datastudio.google.com/reporting/3675644f-db12-41bf-a511-ff015a2849b4" target="_blank" onclick="toggleMenuTepi()">🚫 Senarai Murid Dibuang Sekolah ↗</a>
     <a href="https://idme.moe.gov.my/" target="_blank" onclick="toggleMenuTepi()">🏫 Sistem MOEIS ↗</a>
   </div>
@@ -557,23 +557,7 @@
   <div class="card amaran">
     <p>Rekod ketidakhadiran murid ponteng dan pemantauan pengeluaran surat amaran. Sel berwarna <span style="background:#fff176; padding:2px 6px; border-radius:4px; font-weight:bold;">kuning</span> menandakan surat amaran perlu dikeluarkan dan ditandakan.</p>
 
-    <!-- BORANG TAMBAH MURID BAHARU KE SENARAI PONTENG -->
-    <div style="background:#fff8e1; padding:12px; border-radius:8px; border:1px solid #ffe082; margin-bottom:15px;">
-      <div class="grid-keluar" style="margin-bottom:8px;">
-        <div>
-          <label class="label-keluar" style="color:#e65100;">TAMBAH MURID KE SENARAI PONTENG</label>
-          <div class="autocomplete-wrapper">
-            <input type="text" id="namaMuridPontengBaru" placeholder="Taip nama murid..." oninput="tunjukCadanganPonteng()" onfocus="tunjukCadanganPonteng()" autocomplete="off">
-            <div class="autocomplete-list" id="cadanganPonteng"></div>
-          </div>
-        </div>
-        <div>
-          <label class="label-keluar" style="color:#e65100;">KELAS</label>
-          <input type="text" id="kelasMuridPontengBaru" readonly style="background:#eee;" placeholder="Auto-isi">
-        </div>
-      </div>
-      <button type="button" class="btn-simpan-amaran" style="width:100%; padding:10px; font-size:14px;" id="btnTambahPonteng" onclick="tambahMuridPontengBaru()">➕ Tambah Murid ke Jadual Status Surat Amaran</button>
-    </div>
+    
 
     <!-- JADUAL STATUS SURAT AMARAN -->
     <div class="tbl-amaran-wrapper">
