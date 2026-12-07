@@ -558,7 +558,26 @@
     <p>Rekod ketidakhadiran murid ponteng dan pemantauan pengeluaran surat amaran. Sel berwarna <span style="background:#fff176; padding:2px 6px; border-radius:4px; font-weight:bold;">kuning</span> menandakan surat amaran perlu dikeluarkan dan ditandakan.</p>
 
     
-
+<!-- FILTER STATUS SURAT AMARAN -->
+    <div style="margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: #fff3e0; padding: 10px 12px; border-radius: 8px; border: 1px solid #ffe0b2;">
+      <label for="filterAmaran" style="font-weight: bold; color: #e65100; font-size: 13.5px;">🔍 Tapis Status:</label>
+      <select id="filterAmaran" onchange="tapisJadualPonteng()" style="padding: 7px 10px; border-radius: 6px; border: 1px solid #ffcc80; font-size: 13.5px; flex: 1; max-width: 340px;">
+        <option value="SEMUA">-- Papar Semua Murid --</option>
+        <optgroup label="⚠️ Perlu Tindakan (Sel Kuning)">
+          <option value="PERLU_SEMUA">Semua Perlu Tindakan (Kuning)</option>
+          <option value="PERLU_A1">Perlu Amaran 1</option>
+          <option value="PERLU_A2">Perlu Amaran 2</option>
+          <option value="PERLU_A3">Perlu Amaran Terakhir</option>
+          <option value="PERLU_BUANG">Perlu Buang Sekolah</option>
+        </optgroup>
+        <optgroup label="✅ Telah Dikeluarkan (Sudah Ditanda)">
+          <option value="SUDAH_A1">Telah Diberi Amaran 1</option>
+          <option value="SUDAH_A2">Telah Diberi Amaran 2</option>
+          <option value="SUDAH_A3">Telah Diberi Amaran Terakhir</option>
+          <option value="SUDAH_BUANG">Telah Dibuang Sekolah</option>
+        </optgroup>
+      </select>
+    </div>
     <!-- JADUAL STATUS SURAT AMARAN -->
     <div class="tbl-amaran-wrapper">
       <table id="tblStatusAmaran">
@@ -1671,6 +1690,37 @@
   }
 
   window.addEventListener("load", muatRekodPonteng);
+function tapisJadualPonteng() {
+    var pilihan = document.getElementById("filterAmaran").value;
+
+    rekodPontengGlobal.forEach(function(r, idx) {
+      var tr = document.getElementById(`baris_ponteng_${idx}`);
+      if (!tr) return;
+
+      var perluA1 = document.getElementById(`sel_a1_${idx}`).classList.contains("sel-kuning");
+      var perluA2 = document.getElementById(`sel_a2_${idx}`).classList.contains("sel-kuning");
+      var perluA3 = document.getElementById(`sel_a3_${idx}`).classList.contains("sel-kuning");
+      var perluBuang = document.getElementById(`sel_bs_${idx}`).classList.contains("sel-kuning");
+
+      var sudahA1 = document.getElementById(`a1_${idx}`).checked;
+      var sudahA2 = document.getElementById(`a2_${idx}`).checked;
+      var sudahA3 = document.getElementById(`a3_${idx}`).checked;
+      var sudahBuang = document.getElementById(`buang_${idx}`).checked;
+
+      var papar = true;
+      if (pilihan === "PERLU_SEMUA") papar = perluA1 || perluA2 || perluA3 || perluBuang;
+      else if (pilihan === "PERLU_A1") papar = perluA1;
+      else if (pilihan === "PERLU_A2") papar = perluA2;
+      else if (pilihan === "PERLU_A3") papar = perluA3;
+      else if (pilihan === "PERLU_BUANG") papar = perluBuang;
+      else if (pilihan === "SUDAH_A1") papar = sudahA1;
+      else if (pilihan === "SUDAH_A2") papar = sudahA2;
+      else if (pilihan === "SUDAH_A3") papar = sudahA3;
+      else if (pilihan === "SUDAH_BUANG") papar = sudahBuang;
+
+      tr.style.display = papar ? "" : "none";
+    });
+  }  
 </script>
 </body>
 </html>
