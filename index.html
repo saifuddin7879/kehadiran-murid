@@ -1493,7 +1493,7 @@
       tr.innerHTML = `
         <td class="sel-nama"><b>${r.nama}</b></td>
         <td>${r.kelas}</td>
-        <td><input type="number" id="th_${idx}" value="${r.tidakHadir}" readonly style="background:#eee; cursor:not-allowed; font-weight:bold;"></td>
+        <td><b>${r.tidakHadir}</b><input type="hidden" id="th_${idx}" value="${r.tidakHadir}"></td>
         <td><input type="number" min="0" id="bs_${idx}" value="${r.bersebab}" oninput="kiraDanWarna(${idx})"></td>
         <td><b id="pt_${idx}" style="font-size:15px; color:#c62828;">${ponteng}</b></td>
         <td>
