@@ -1589,8 +1589,8 @@
         <td>
           <select id="alasan_${idx}">${optAlasan}</select>
         </td>
-        <td>
-          <a href="${pautan}" target="_blank" title="Buka Folder Eviden Surat Ketidakhadiran" style="text-decoration:none; display:inline-block;">${IKON_FOLDER_BIRU}</a>
+       <td>
+          <a href="${pautan}" target="_blank" onclick="bukaFolderDalamChrome(event, '${pautan}')" title="Buka Folder Eviden Surat Ketidakhadiran" style="text-decoration:none; display:inline-block;">${IKON_FOLDER_BIRU}</a>
         </td>
         <td>
           <button type="button" class="btn-simpan-amaran" id="btnSimpan_${idx}" onclick="simpanBarisPonteng(${idx})">💾 Simpan</button>
@@ -1787,7 +1787,15 @@ function tapisJadualPonteng() {
 
       tr.style.display = papar ? "" : "none";
     });
-  }  
+  }
+  function bukaFolderDalamChrome(e, url) {
+    var isAndroid = /Android/i.test(navigator.userAgent);
+    if (isAndroid) {
+      e.preventDefault();
+      var urlTanpaProtokol = url.replace(/^https?:\/\//i, "");
+      window.location.href = "intent://" + urlTanpaProtokol + "#Intent;scheme=https;package=com.android.chrome;end";
+    }
+  }
 </script>
 </body>
 </html>
