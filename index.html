@@ -286,6 +286,11 @@
     <a href="https://sites.google.com/moe-dl.edu.my/hem-smkrpsbanun-2027/utama" target="_blank" class="btn-hem">🌐 Google Sites Pengurusan HEM</a>
     <h1>PENGURUSAN HAL EHWAL MURID</h1>
     <h2 style="margin: -10px 0 15px 0; font-size: 18px; color: var(--text); letter-spacing: 1px;">SMK RPS BANUN</h2>
+    <div style="margin: 15px auto 5px auto; max-width: 750px; text-align: center;">
+      <a href="https://drive.google.com/file/d/1SEe8NNFiM3Dn8pvEw8-HO5Z35ahGtH6T/view?usp=drivesdk" target="_blank" title="Klik untuk paparan penuh">
+        <img src="https://drive.google.com/thumbnail?id=1SEe8NNFiM3Dn8pvEw8-HO5Z35ahGtH6T&sz=w1000" alt="Panduan Aplikasi Pengurusan Murid" style="width: 100%; max-width: 750px; height: auto; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.12); border: 1px solid #c8e6c9;">
+      </a>
+    </div>
     <div class="info-bar">
       <div class="info-item">
         <label for="inputTarikh">Pilih Tarikh Semakan:</label>
@@ -486,11 +491,15 @@
     </div>
 
     <!-- NOTIFIKASI JIKA SUDAH ADA REKOD AMARAN LISAN KALI PERTAMA -->
+    <!-- NOTIFIKASI JIKA SUDAH ADA REKOD AMARAN LISAN -->
     <div id="notifAmaranPertama" class="amaran-notif">
-      <h4 style="margin-top:0;">⚠️ PERHATIAN: MURID TELAH MENERIMA AMARAN LISAN KALI PERTAMA</h4>
-      <p id="butiranRekodLama" style="margin-bottom:8px;"></p>
-      <p style="margin-bottom:8px;"><b>Tindakan Guru:</b> Sila daftarkan <b>Surat Amaran Pertama</b> terus di dalam Sistem Salah Laku dan Disiplin Murid (MOEIS).</p>
-      <a href="https://idme.moe.gov.my/" target="_blank" class="btn-moeis">🔗 Buka Sistem Salah Laku & Disiplin Murid (MOEIS)</a>
+      <h4 id="tajukNotifAmaran" style="margin-top:0;">⚠️ PERHATIAN: MURID TELAH MENERIMA AMARAN LISAN</h4>
+      <div id="butiranRekodLama" style="margin-bottom:10px; font-size:13.5px;"></div>
+      <p style="margin-bottom:10px;"><b>Pilihan Tindakan Guru:</b> Sila pilih sama ada ingin menambah rekod amaran lisan baharu atau terus mendaftar pelaporan salah laku di dalam MOEIS.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:10px;">
+        <button type="button" onclick="bukaBorangTambahAmaranLisan()" style="background-color:#ef6c00; color:#ffffff; border:none; padding:10px 16px; border-radius:6px; font-weight:bold; cursor:pointer;">➕ Tambah Amaran Lisan</button>
+        <a href="https://idme.moe.gov.my/" target="_blank" class="btn-moeis" style="margin-top:0;">🔗 Pelaporan Salah Laku (MOEIS)</a>
+      </div>
     </div>
 
     <!-- BORANG DAFTAR AMARAN LISAN -->
@@ -594,11 +603,19 @@
             <th>Amaran Terakhir</th>
             <th>Buang Sekolah</th>
             <th>Alasan Tidak Hadir<br>Bersebab</th>
+            <th>Eviden Surat<br>Ketidakhadiran</th>
             <th>Tindakan</th>
           </tr>
         </thead>
         <tbody></tbody>
       </table>
+    </div>
+    <!-- IMEJ CARTA ALIR SURAT AMARAN -->
+    <div style="margin-top: 25px; padding-top: 20px; border-top: 2px dashed #ffe0b2; text-align: center;">
+      <h3 style="margin-top: 0; color: #e65100;">Carta Alir Pengeluaran Surat Amaran</h3>
+      <a href="https://drive.google.com/file/d/1-tqFPcLhs2yQt7VmjhcQSTVaZr8sNiem/view?usp=drivesdk" target="_blank" title="Klik untuk paparan penuh">
+        <img src="https://drive.google.com/thumbnail?id=1-tqFPcLhs2yQt7VmjhcQSTVaZr8sNiem&sz=w1000" alt="Carta Alir Surat Amaran" style="width: 100%; max-width: 800px; height: auto; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.12); border: 1px solid #ffe0b2;">
+      </a>
     </div>
   </div>
 <!-- MODAL UNTUK BESARKAN FOTO -->
@@ -1392,22 +1409,38 @@
     document.getElementById("kelasMuridDisiplin").value = kelas || "";
     document.getElementById("cadanganDisiplin").style.display = "none";
 
-    var rekodLama = rekodAmaranLisanGlobal.find(function(r) {
+    var senaraiRekodLama = rekodAmaranLisanGlobal.filter(function(r) {
       return r.nama.toUpperCase() === nama.toUpperCase();
     });
 
     var boxNotif = document.getElementById("notifAmaranPertama");
     var boxBorang = document.getElementById("borangAmaranLisan");
+    var btnHantar = document.getElementById("btnHantarDisiplin");
 
-    if (rekodLama) {
-      document.getElementById("butiranRekodLama").innerHTML =
-        `Rekod terdahulu: <b>${rekodLama.salahLaku}</b> pada <b>${rekodLama.tarikh}</b> di <b>${rekodLama.lokasi}</b> (Pelapor: ${rekodLama.pelapor}).`;
+    if (senaraiRekodLama.length > 0) {
+      document.getElementById("tajukNotifAmaran").innerText =
+        `⚠️ PERHATIAN: MURID TELAH MENERIMA ${senaraiRekodLama.length} REKOD AMARAN LISAN`;
+
+      var htmlRekod = "<ul style='margin:6px 0; padding-left:18px;'>";
+      senaraiRekodLama.forEach(function(rk, i) {
+        htmlRekod += `<li><b>Kali ke-${i + 1}:</b> ${rk.salahLaku} pada <b>${rk.tarikh}</b> di <b>${rk.lokasi}</b> (Pelapor: ${rk.pelapor})</li>`;
+      });
+      htmlRekod += "</ul>";
+
+      document.getElementById("butiranRekodLama").innerHTML = htmlRekod;
       boxNotif.style.display = "block";
       boxBorang.style.display = "none";
+      btnHantar.innerText = `💾 Daftar Amaran Lisan (Kali ke-${senaraiRekodLama.length + 1})`;
     } else {
       boxNotif.style.display = "none";
       boxBorang.style.display = "block";
+      btnHantar.innerText = "💾 Daftar Amaran Lisan Kali Pertama";
     }
+  }
+
+  function bukaBorangTambahAmaranLisan() {
+    document.getElementById("borangAmaranLisan").style.display = "block";
+    document.getElementById("borangAmaranLisan").scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
   async function hantarAmaranLisan() {
@@ -1487,12 +1520,15 @@
     }
   }
 
+  const IKON_FOLDER_BIRU = `<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="#1976d2" style="vertical-align:middle;"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>`;
+  const PAUTAN_FOLDER_EVIDEN = "https://tinyurl.com/2p9mtj29";
+
   function paparJadualPonteng() {
     var tbody = document.querySelector("#tblStatusAmaran tbody");
     tbody.innerHTML = "";
 
     if (rekodPontengGlobal.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="12" style="text-align:center; padding:15px;">Tiada rekod murid ponteng buat masa ini.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="13" style="text-align:center; padding:15px;">Tiada rekod murid ponteng buat masa ini.</td></tr>`;
       return;
     }
 
@@ -1502,6 +1538,7 @@
 
       var ponteng = (Number(r.tidakHadir) || 0) - (Number(r.bersebab) || 0);
       var syarat = dapatkanSyaratHari(r.jenis);
+      var pautan = r.pautanEviden || PAUTAN_FOLDER_EVIDEN;
 
       var optAlasan = `<option value="">-- Pilih Alasan --</option>`;
       SENARAI_ALASAN_BERSEBAB.forEach(function(al) {
@@ -1522,23 +1559,38 @@
           </select>
         </td>
         <td id="sel_a1_${idx}">
-          <span class="label-hari-syarat" id="lbl_a1_${idx}">Hari ke-${syarat.a1}</span>
-          <input type="checkbox" id="a1_${idx}" ${r.amaran1 ? "checked" : ""} onchange="kiraDanWarna(${idx})">
+          <div id="wrap_a1_${idx}">
+            <span class="label-hari-syarat" id="lbl_a1_${idx}">Hari ke-${syarat.a1}</span>
+            <input type="checkbox" id="a1_${idx}" ${r.amaran1 ? "checked" : ""} onchange="kiraDanWarna(${idx})">
+          </div>
+          <span id="tb_a1_${idx}" style="display:none; color:#888; font-size:12px; font-style:italic;">Tidak berkaitan</span>
         </td>
         <td id="sel_a2_${idx}">
-          <span class="label-hari-syarat" id="lbl_a2_${idx}">Hari ke-${syarat.a2}</span>
-          <input type="checkbox" id="a2_${idx}" ${r.amaran2 ? "checked" : ""} onchange="kiraDanWarna(${idx})">
+          <div id="wrap_a2_${idx}">
+            <span class="label-hari-syarat" id="lbl_a2_${idx}">Hari ke-${syarat.a2}</span>
+            <input type="checkbox" id="a2_${idx}" ${r.amaran2 ? "checked" : ""} onchange="kiraDanWarna(${idx})">
+          </div>
+          <span id="tb_a2_${idx}" style="display:none; color:#888; font-size:12px; font-style:italic;">Tidak berkaitan</span>
         </td>
         <td id="sel_a3_${idx}">
-          <span class="label-hari-syarat" id="lbl_a3_${idx}">Hari ke-${syarat.a3}</span>
-          <input type="checkbox" id="a3_${idx}" ${r.amaranTerakhir ? "checked" : ""} onchange="kiraDanWarna(${idx})">
+          <div id="wrap_a3_${idx}">
+            <span class="label-hari-syarat" id="lbl_a3_${idx}">Hari ke-${syarat.a3}</span>
+            <input type="checkbox" id="a3_${idx}" ${r.amaranTerakhir ? "checked" : ""} onchange="kiraDanWarna(${idx})">
+          </div>
+          <span id="tb_a3_${idx}" style="display:none; color:#888; font-size:12px; font-style:italic;">Tidak berkaitan</span>
         </td>
         <td id="sel_bs_${idx}">
-          <span class="label-hari-syarat" id="lbl_bs_${idx}">Hari ke-${syarat.buang}</span>
-          <input type="checkbox" id="buang_${idx}" ${r.buangSekolah ? "checked" : ""} onchange="kiraDanWarna(${idx})">
+          <div id="wrap_bs_${idx}">
+            <span class="label-hari-syarat" id="lbl_bs_${idx}">Hari ke-${syarat.buang}</span>
+            <input type="checkbox" id="buang_${idx}" ${r.buangSekolah ? "checked" : ""} onchange="kiraDanWarna(${idx})">
+          </div>
+          <span id="tb_bs_${idx}" style="display:none; color:#888; font-size:12px; font-style:italic;">Tidak berkaitan</span>
         </td>
         <td>
           <select id="alasan_${idx}">${optAlasan}</select>
+        </td>
+        <td>
+          <a href="${pautan}" target="_blank" title="Buka Folder Eviden Surat Ketidakhadiran" style="text-decoration:none; display:inline-block;">${IKON_FOLDER_BIRU}</a>
         </td>
         <td>
           <button type="button" class="btn-simpan-amaran" id="btnSimpan_${idx}" onclick="simpanBarisPonteng(${idx})">💾 Simpan</button>
@@ -1564,19 +1616,33 @@
     document.getElementById(`lbl_bs_${idx}`).innerText = `Hari ke-${syarat.buang}`;
 
     var semak = [
-      { sel: `sel_a1_${idx}`, cb: `a1_${idx}`, had: syarat.a1 },
-      { sel: `sel_a2_${idx}`, cb: `a2_${idx}`, had: syarat.a2 },
-      { sel: `sel_a3_${idx}`, cb: `a3_${idx}`, had: syarat.a3 },
-      { sel: `sel_bs_${idx}`, cb: `buang_${idx}`, had: syarat.buang }
+      { sel: `sel_a1_${idx}`, cb: `a1_${idx}`, wrap: `wrap_a1_${idx}`, tb: `tb_a1_${idx}`, had: syarat.a1 },
+      { sel: `sel_a2_${idx}`, cb: `a2_${idx}`, wrap: `wrap_a2_${idx}`, tb: `tb_a2_${idx}`, had: syarat.a2 },
+      { sel: `sel_a3_${idx}`, cb: `a3_${idx}`, wrap: `wrap_a3_${idx}`, tb: `tb_a3_${idx}`, had: syarat.a3 },
+      { sel: `sel_bs_${idx}`, cb: `buang_${idx}`, wrap: `wrap_bs_${idx}`, tb: `tb_bs_${idx}`, had: syarat.buang }
     ];
 
     semak.forEach(function(item) {
       var td = document.getElementById(item.sel);
       var ditanda = document.getElementById(item.cb).checked;
+      var wrap = document.getElementById(item.wrap);
+      var tb = document.getElementById(item.tb);
+
       if (ponteng >= item.had && !ditanda) {
+        // Perlu tindakan: warna kuning + tunjuk checkbox
         td.classList.add("sel-kuning");
-      } else {
+        wrap.style.display = "block";
+        tb.style.display = "none";
+      } else if (ditanda) {
+        // Sudah ditanda: tiada warna kuning + tunjuk checkbox bertanda
         td.classList.remove("sel-kuning");
+        wrap.style.display = "block";
+        tb.style.display = "none";
+      } else {
+        // Belum mencapai syarat hari & belum ditanda: paparkan "Tidak berkaitan"
+        td.classList.remove("sel-kuning");
+        wrap.style.display = "none";
+        tb.style.display = "inline";
       }
     });
   }
@@ -1600,7 +1666,8 @@
         amaran2: document.getElementById(`a2_${idx}`).checked,
         amaranTerakhir: document.getElementById(`a3_${idx}`).checked,
         buangSekolah: document.getElementById(`buang_${idx}`).checked,
-        alasan: document.getElementById(`alasan_${idx}`).value
+        alasan: document.getElementById(`alasan_${idx}`).value,
+        pautanEviden: rekod.pautanEviden || PAUTAN_FOLDER_EVIDEN
       });
       btn.innerText = "✅ Disimpan";
       setTimeout(function() {
