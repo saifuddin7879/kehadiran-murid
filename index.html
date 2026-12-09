@@ -177,6 +177,29 @@
     }
     .sidebar-links a:hover { background: #e8f5e9; color: var(--primary); padding-left: 24px; }
 
+    /* AUTOCOMPLETE BAHAGIAN 9 */
+    .autocomplete-wrapper { position: relative; width: 100%; }
+    .autocomplete-list {
+      display: none;
+      position: absolute;
+      top: 100%; left: 0; right: 0;
+      background: #ffffff;
+      border: 1px solid #ccc;
+      border-top: none;
+      max-height: 200px;
+      overflow-y: auto;
+      z-index: 999;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      border-radius: 0 0 6px 6px;
+    }
+    .autocomplete-item {
+      padding: 10px 12px;
+      cursor: pointer;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 13.5px;
+    }
+    .autocomplete-item:hover { background-color: #ffebee; color: #b71c1c; font-weight: bold; }
+
     /* BAHAGIAN 9: AMARAN LISAN DISIPLIN */
     .section-title.disiplin { color: #c62828; border-color: #ffcdd2; }
     .card.disiplin { border-top: 4px solid #c62828; }
@@ -210,7 +233,8 @@
       text-decoration: none;
       font-weight: bold;
     }
-  /* BAHAGIAN 10: STATUS SURAT AMARAN */
+
+    /* BAHAGIAN 10: STATUS SURAT AMARAN */
     .section-title.amaran { color: #e65100; border-color: #ffe0b2; }
     .card.amaran { border-top: 4px solid #e65100; }
     .tbl-amaran-wrapper { overflow-x: auto; width: 100%; margin-top: 15px; }
@@ -246,11 +270,20 @@
       font-weight: bold;
       cursor: pointer;
     }
-    .btn-simpan-amaran:hover { background-color: #bf360c; }  
+    .btn-simpan-amaran:hover { background-color: #bf360c; }
+
+    /* BAHAGIAN 11: PELAPORAN GURU BERTUGAS MINGGUAN */
+    .section-title.mingguan { color: #00695c; border-color: #b2dfdb; }
+    .card.mingguan { border-top: 4px solid #00695c; }
+    .btn-jana-mingguan { width: 100%; padding: 14px; font-size: 15px; background-color: #00796b; border-radius: 8px; margin-bottom: 15px; }
+    .btn-jana-mingguan:hover { background-color: #004d40; }
+    .btn-simpan-pdf { width: 100%; padding: 15px; font-size: 16px; background-color: #004d40; border-radius: 8px; margin-top: 15px; }
+    .ringkasan-box { background: #e0f2f1; border: 1px solid #80cbc4; border-radius: 8px; padding: 15px; margin-bottom: 15px; }
+    textarea.input-laporan { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-family: inherit; font-size: 14px; box-sizing: border-box; resize: vertical; }
   </style>
-  
 </head>
 <body>
+
 <!-- BUTANG & PANEL MENU TEPI -->
 <button type="button" class="btn-menu-tepi" onclick="toggleMenuTepi()">☰ Menu</button>
 <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleMenuTepi()"></div>
@@ -258,7 +291,7 @@
 <nav class="sidebar-menu" id="sidebarMenu">
   <div class="sidebar-header">
     <span>📌 MENU PENGURUSAN HEM</span>
-    <button type="button" class="btn-tutup-menu" onclick="toggleMenuTepi()">&times;</button>
+    <button type="button" class="btn-tutup-menu" onclick="toggleMenuTepi()">×</button>
   </div>
   <div class="sidebar-links">
     <div class="sidebar-kategori">Bahagian Sistem</div>
@@ -272,15 +305,16 @@
     <a href="#boxBorangKeluar" onclick="toggleMenuTepi()">8. Kebenaran Keluar Sekolah</a>
     <a href="#bahagian9" onclick="toggleMenuTepi()">9. Amaran Lisan Salah Laku Murid</a>
     <a href="#bahagian10" onclick="toggleMenuTepi()">10. Status Surat Amaran</a>
+    <a href="#bahagian11" onclick="toggleMenuTepi()">11. Pelaporan Guru Bertugas Mingguan</a>
     <div class="sidebar-kategori">Pautan Pantas HEM</div>
     <a href="https://sites.google.com/moe-dl.edu.my/hem-smkrpsbanun-2027/utama" target="_blank" onclick="toggleMenuTepi()">🌐 Google Sites HEM ↗</a>
     <a href="https://docs.google.com/forms/d/e/1FAIpQLSdXAwzunZ4CDtDfOOKzunjPHqn8CIeyj2qbvZDY7M4GLA2f-w/viewform" target="_blank" onclick="toggleMenuTepi()">📝 Pautan OPR ↗</a>
     <a href="https://datastudio.google.com/u/0/reporting/d84b5fe8-7fad-4f42-b1a6-e025bcf2375b/page/Hv8EE?s=pqtk12Wlhjc" target="_blank" onclick="toggleMenuTepi()">🔎 Semak OPR ↗</a>
-  
     <a href="https://datastudio.google.com/reporting/3675644f-db12-41bf-a511-ff015a2849b4" target="_blank" onclick="toggleMenuTepi()">🚫 Senarai Murid Dibuang Sekolah ↗</a>
     <a href="https://idme.moe.gov.my/" target="_blank" onclick="toggleMenuTepi()">🏫 Sistem MOEIS ↗</a>
   </div>
 </nav>
+
 <div class="container">
   <div class="header">
     <a href="https://sites.google.com/moe-dl.edu.my/hem-smkrpsbanun-2027/utama" target="_blank" class="btn-hem">🌐 Google Sites Pengurusan HEM</a>
@@ -355,7 +389,7 @@
     </div>
   </div>
 
- <!-- BAHAGIAN 5 -->
+  <!-- BAHAGIAN 5 -->
   <h2 class="section-title pagi" id="bahagian5">Bahagian 5: Senarai Ketidakhadiran Murid Asrama <span class="tarikh-label" id="labelTarikhPagi3"></span></h2>
   <div class="card senarai-rekod">
     <table id="tblTidakHadirHariIni"><thead><tr><th>Kelas</th><th>Nama Murid</th><th>Sebab</th></tr></thead><tbody></tbody></table>
@@ -471,6 +505,7 @@
       </table>
     </div>
   </div>
+
   <!-- BAHAGIAN 9 -->
   <h2 class="section-title disiplin" id="bahagian9">Bahagian 9: Amaran Lisan Salah Laku Murid</h2>
   <div class="card disiplin">
@@ -490,7 +525,6 @@
       </div>
     </div>
 
-    <!-- NOTIFIKASI JIKA SUDAH ADA REKOD AMARAN LISAN KALI PERTAMA -->
     <!-- NOTIFIKASI JIKA SUDAH ADA REKOD AMARAN LISAN -->
     <div id="notifAmaranPertama" class="amaran-notif">
       <h4 id="tajukNotifAmaran" style="margin-top:0;">⚠️ PERHATIAN: MURID TELAH MENERIMA AMARAN LISAN</h4>
@@ -560,14 +594,13 @@
       </div>
     </div>
   </div>
-</div>
-<!-- BAHAGIAN 10 -->
+
+  <!-- BAHAGIAN 10 -->
   <h2 class="section-title amaran" id="bahagian10">Bahagian 10: Status Surat Amaran</h2>
   <div class="card amaran">
     <p>Rekod ketidakhadiran murid ponteng dan pemantauan pengeluaran surat amaran. Sel berwarna <span style="background:#fff176; padding:2px 6px; border-radius:4px; font-weight:bold;">kuning</span> menandakan surat amaran perlu dikeluarkan dan ditandakan.</p>
 
-    
-<!-- FILTER STATUS SURAT AMARAN -->
+    <!-- FILTER STATUS SURAT AMARAN -->
     <div style="margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: #fff3e0; padding: 10px 12px; border-radius: 8px; border: 1px solid #ffe0b2;">
       <label for="filterAmaran" style="font-weight: bold; color: #e65100; font-size: 13.5px;">🔍 Tapis Status:</label>
       <select id="filterAmaran" onchange="tapisJadualPonteng()" style="padding: 7px 10px; border-radius: 6px; border: 1px solid #ffcc80; font-size: 13.5px; flex: 1; max-width: 340px;">
@@ -587,6 +620,7 @@
         </optgroup>
       </select>
     </div>
+
     <!-- JADUAL STATUS SURAT AMARAN -->
     <div class="tbl-amaran-wrapper">
       <table id="tblStatusAmaran">
@@ -610,6 +644,7 @@
         <tbody></tbody>
       </table>
     </div>
+
     <!-- IMEJ CARTA ALIR SURAT AMARAN -->
     <div style="margin-top: 25px; padding-top: 20px; border-top: 2px dashed #ffe0b2; text-align: center;">
       <h3 style="margin-top: 0; color: #e65100;">Carta Alir Pengeluaran Surat Amaran</h3>
@@ -618,16 +653,125 @@
       </a>
     </div>
   </div>
+
+  <!-- BAHAGIAN 11: PELAPORAN GURU BERTUGAS MINGGUAN -->
+  <h2 class="section-title mingguan" id="bahagian11">Bahagian 11: Pelaporan Guru Bertugas Mingguan</h2>
+  <div class="card mingguan">
+    <p>Lengkapkan laporan mingguan. Sistem akan menarik data kehadiran kelas (peratus) dan rekod salah laku (Bahagian 9) secara automatik mengikut julat tarikh bertugas.</p>
+
+    <div class="grid-keluar" style="margin-bottom: 12px;">
+      <div>
+        <label class="label-keluar" style="color:#00695c;">MINGGU PERSEKOLAHAN</label>
+        <select id="mingguBertugas"></select>
+      </div>
+      <div>
+        <label class="label-keluar" style="color:#00695c;">JULAT TARIKH BERTUGAS (ISNIN - JUMAAT)</label>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <input type="date" id="tkhMulaMinggu">
+          <span>hingga</span>
+          <input type="date" id="tkhTamatMinggu">
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-keluar" style="margin-bottom: 15px;">
+      <div>
+        <label class="label-keluar" style="color:#00695c;">GURU BERTUGAS 1 (KETUA)</label>
+        <select id="guruBertugas1" class="dropdown-guru"><option value="">-- Pilih Ketua Guru Bertugas --</option></select>
+      </div>
+      <div>
+        <label class="label-keluar" style="color:#00695c;">GURU BERTUGAS 2</label>
+        <select id="guruBertugas2" class="dropdown-guru"><option value="">-- Pilih Guru (Jika ada) --</option></select>
+      </div>
+      <div>
+        <label class="label-keluar" style="color:#00695c;">GURU BERTUGAS 3</label>
+        <select id="guruBertugas3" class="dropdown-guru"><option value="">-- Pilih Guru (Jika ada) --</option></select>
+      </div>
+      <div>
+        <label class="label-keluar" style="color:#00695c;">GURU BERTUGAS 4</label>
+        <select id="guruBertugas4" class="dropdown-guru"><option value="">-- Pilih Guru (Jika ada) --</option></select>
+      </div>
+    </div>
+
+    <button type="button" class="btn-jana-mingguan" id="btnTarikDataMinggu" onclick="tarikDataMingguan()">🔄 Tarik Data Kehadiran & Salah Laku Minggu Ini</button>
+
+    <!-- PAPARAN AUTO-JANA KEHADIRAN & DISIPLIN -->
+    <div id="bekasPreviewMingguan" class="ringkasan-box" style="display:none;">
+      <h3 style="margin-top:0; color:#004d40;">📊 Ringkasan Automatik Minggu Ini</h3>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div style="background:#fff; padding:12px; border-radius:8px; text-align:center; border:1px solid #b2dfdb;">
+          <div style="font-size:12px; color:#555;">PURATA KEHADIRAN KELAS</div>
+          <div id="paparPurataKelas" style="font-size:22px; font-weight:bold; color:#00695c;">-</div>
+        </div>
+        <div style="background:#fff; padding:12px; border-radius:8px; text-align:center; border:1px solid #b2dfdb;">
+          <div style="font-size:12px; color:#555;">PURATA KEHADIRAN ASRAMA</div>
+          <div id="paparPurataAsrama" style="font-size:22px; font-weight:bold; color:#00695c;">-</div>
+        </div>
+      </div>
+
+      <h4 style="margin:10px 0 5px 0; color:#004d40;">1. Perincian Kehadiran Harian (%)</h4>
+      <div class="senarai-rekod" style="background:#fff; margin-bottom:15px;">
+        <table id="tblMingguanKehadiran">
+          <thead><tr style="background:#b2dfdb; color:#004d40;"><th>Tarikh</th><th>Kehadiran Kelas</th><th>Kehadiran Asrama</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <h4 style="margin:10px 0 5px 0; color:#c62828;">2. Rekod Salah Laku & Amaran Lisan (Rujukan Bahagian 9)</h4>
+      <div class="senarai-rekod" style="background:#fff;">
+        <table id="tblMingguanDisiplin">
+          <thead><tr style="background:#ffcdd2; color:#b71c1c;"><th>Tarikh</th><th>Nama & Kelas</th><th>Jenis Salah Laku</th><th>Lokasi</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- INPUT LAPORAN BERTULIS GURU -->
+    <div style="margin-bottom: 12px;">
+      <label class="label-keluar" style="color:#00695c;">LAPORAN PERHIMPUNAN RASMI / HARIAN & AKTIVITI SEKOLAH</label>
+      <textarea id="lapPerhimpunan" class="input-laporan" rows="3" placeholder="Catatkan tema ucapan pentadbir, pengumuman, atau program sekolah sepanjang minggu..."></textarea>
+    </div>
+
+    <div class="grid-keluar" style="margin-bottom: 12px;">
+      <div>
+        <label class="label-keluar" style="color:#00695c;">TAHAP KEBERSIHAN, KECERIAAN & KESELAMATAN (3K)</label>
+        <select id="lapTahap3K">
+          <option value="Cemerlang">Cemerlang</option>
+          <option value="Baik" selected>Baik</option>
+          <option value="Memuaskan">Memuaskan</option>
+          <option value="Perlu Perhatian Segera">Perlu Perhatian Segera</option>
+        </select>
+      </div>
+      <div>
+        <label class="label-keluar" style="color:#00695c;">CATATAN 3K (KAWASAN SEKOLAH / TANDAS / KANTIN / ASRAMA)</label>
+        <input type="text" id="lapCatatan3K" placeholder="Cth: Persekitaran bersih dan selamat">
+      </div>
+    </div>
+
+    <div style="margin-bottom: 12px;">
+      <label class="label-keluar" style="color:#00695c;">ISU / CADANGAN PENAMBAHBAIKAN</label>
+      <textarea id="lapCadangan" class="input-laporan" rows="2" placeholder="Nyatakan sebarang isu atau cadangan tindakan untuk perhatian pentadbir..."></textarea>
+    </div>
+
+    <button type="button" class="btn-simpan-pdf" id="btnSimpanPdfMingguan" onclick="simpanDanCetakPdfMingguan()">📄 Simpan Laporan & Jana PDF ke Google Drive</button>
+
+    <!-- PAPARAN PAUTAN PDF SELEPAS DIJANA -->
+    <div id="kotakHasilPdf" style="display:none; margin-top:15px; background:#e8f5e9; border:2px solid #2e7d32; border-radius:8px; padding:15px; text-align:center;">
+      <p style="margin:0 0 10px 0; font-weight:bold; color:#1b5e20;" id="teksBerjayaPdf"></p>
+      <a id="pautanMuatTurunPdf" href="#" target="_blank" style="display:inline-block; background:#d32f2f; color:#fff; padding:10px 18px; border-radius:6px; text-decoration:none; font-weight:bold;">📥 Buka / Cetak Fail PDF</a>
+    </div>
+  </div>
+</div>
+
 <!-- MODAL UNTUK BESARKAN FOTO -->
-  
 <div id="modalGambar" class="modal" onclick="tutupModal()">
-  <span class="close-modal">&times;</span>
+  <span class="close-modal">×</span>
   <img class="modal-content" id="imejBesar">
 </div>
 
 <script>
   // ==========================================================
-  // TAMPAL URL WEB APP APPS SCRIPT CIKGU DI BAWAH INI
+  // URL WEB APP APPS SCRIPT
   // ==========================================================
   const API_URL = "https://script.google.com/macros/s/AKfycbzUI1fmKIwmVDrO_-Us54WUTrZlR1frHK_-v-9Fby4y2SlwxVXUNBV59a9X4enuAp_K/exec";
 
@@ -636,11 +780,10 @@
   var rowCountPetang = 0;
   var rowCountKeluar = 0;
 
-  // Fungsi penghubung ke Google Apps Script (menggantikan google.script.run)
   async function hantarKeAPI(payload) {
     const res = await fetch(API_URL, {
       method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" }, // Elak sekatan CORS
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(payload)
     });
     if (!res.ok) throw new Error("Gagal berhubung dengan pelayan (" + res.status + ")");
@@ -664,10 +807,16 @@
 
   window.onload = function() {
     try {
-      document.getElementById('inputTarikh').value = getLocalTodayISO();
-      document.getElementById('tkhMasukUpdate').value = getLocalTodayISO();
+      var hariIni = getLocalTodayISO();
+      document.getElementById('inputTarikh').value = hariIni;
+      document.getElementById('tkhMasukUpdate').value = hariIni;
       document.getElementById('msMasukUpdate').value = getCurrentTime();
+      document.getElementById('tarikhDisiplin').value = hariIni;
+
+      sediakanBorangMingguan();
       muatDataIkutTarikh();
+      muatRekodAmaranLisan();
+      muatRekodPonteng();
     } catch (e) {
       paparRalat("Ralat Permulaan: " + e.message);
     }
@@ -765,6 +914,7 @@
 
   function paparData(data) {
     dataMuridGlobal = data.senaraiMurid;
+    isiDropdownGuru(data.senaraiGuru);
     
     document.getElementById('labelTarikhPagi1').innerText = "(" + data.tarikhDipapar + ")";
     document.getElementById('labelTarikhPagi2').innerText = "(" + data.tarikhDipapar + ")";
@@ -856,7 +1006,7 @@
     }
   }
 
-    const PILIHAN_KUMPULAN = [
+  const PILIHAN_KUMPULAN = [
     { label: "★ Semua Prasekolah", kataKunci: ["PRASEKOLAH", "PRA "] },
     { label: "★ Semua Tahun 1", kataKunci: ["TAHUN SATU", "TAHUN 1"] },
     { label: "★ Semua Tahun 2", kataKunci: ["TAHUN DUA", "TAHUN 2"] },
@@ -924,7 +1074,6 @@
     document.getElementById(`dynamicForm${sesi}`).appendChild(div);
   }
 
-
   function tambahBarisKeluar() {
     rowCountKeluar++;
     var div = document.createElement('div');
@@ -988,70 +1137,69 @@
     if(row) row.remove();
   }
 
-    function autoIsiKelas(sesi, rowId) {
+  function autoIsiKelas(sesi, rowId) {
     var selNama = document.getElementById(`nama_${sesi}_${rowId}`);
     var val = selNama.value.trim();
     var inputKelas = document.getElementById(`kelas_${sesi}_${rowId}`);
 
-    // Semak jika pilihan pukal ("★ Semua ...") dipilih
-    var kumpulan = PILIHAN_KUMPULAN.find(function(k) { return k.label === val; });
-    if (kumpulan) {
-      var muridKumpulan = dataMuridGlobal.filter(function(m) {
-        var kelasUp = (m.kelas || "").toUpperCase().trim();
-        return kumpulan.kataKunci.some(function(kk) {
-          return kelasUp.indexOf(kk) !== -1;
+    if (sesi !== 'Keluar') {
+      var kumpulan = PILIHAN_KUMPULAN.find(function(k) { return k.label === val; });
+      if (kumpulan) {
+        var muridKumpulan = dataMuridGlobal.filter(function(m) {
+          var kelasUp = (m.kelas || "").toUpperCase().trim();
+          return kumpulan.kataKunci.some(function(kk) {
+            return kelasUp.indexOf(kk) !== -1;
+          });
+        }).sort(function(a, b) {
+          return a.nama.localeCompare(b.nama);
         });
-      }).sort(function(a, b) {
-        return a.nama.localeCompare(b.nama);
-      });
 
-      if (muridKumpulan.length === 0) {
-        alert("Tiada murid dijumpai untuk " + kumpulan.label.replace("★ ", "") + ".");
-        selNama.value = "";
-        inputKelas.value = "";
-        return;
-      }
-
-      var sediaAda = [];
-      document.querySelectorAll(`.input-nama-${sesi}`).forEach(function(el) {
-        if (el.value && el.value !== val) {
-          sediaAda.push(el.value.trim());
+        if (muridKumpulan.length === 0) {
+          alert("Tiada murid dijumpai untuk " + kumpulan.label.replace("★ ", "") + ".");
+          selNama.value = "";
+          inputKelas.value = "";
+          return;
         }
-      });
 
-      var muridBaharu = muridKumpulan.filter(function(m) {
-        return sediaAda.indexOf(m.nama) === -1;
-      });
+        var sediaAda = [];
+        document.querySelectorAll(`.input-nama-${sesi}`).forEach(function(el) {
+          if (el.value && el.value !== val) {
+            sediaAda.push(el.value.trim());
+          }
+        });
 
-      if (muridBaharu.length === 0) {
-        alert("Semua murid bagi kumpulan ini sudah berada dalam senarai.");
-        selNama.value = "";
-        inputKelas.value = "";
+        var muridBaharu = muridKumpulan.filter(function(m) {
+          return sediaAda.indexOf(m.nama) === -1;
+        });
+
+        if (muridBaharu.length === 0) {
+          alert("Semua murid bagi kumpulan ini sudah berada dalam senarai.");
+          selNama.value = "";
+          inputKelas.value = "";
+          return;
+        }
+
+        var selSebabAsal = document.getElementById(`sebab_${sesi}_${rowId}`);
+        var sebabDipilih = selSebabAsal.value || "Aktiviti Sekolah";
+
+        selNama.value = muridBaharu[0].nama;
+        inputKelas.value = muridBaharu[0].kelas;
+        selSebabAsal.value = sebabDipilih;
+
+        for (var i = 1; i < muridBaharu.length; i++) {
+          tambahBaris(sesi);
+          var idBaru = (sesi === 'Pagi') ? rowCountPagi : rowCountPetang;
+          document.getElementById(`nama_${sesi}_${idBaru}`).value = muridBaharu[i].nama;
+          document.getElementById(`kelas_${sesi}_${idBaru}`).value = muridBaharu[i].kelas;
+          document.getElementById(`sebab_${sesi}_${idBaru}`).value = sebabDipilih;
+        }
         return;
       }
-
-      var selSebabAsal = document.getElementById(`sebab_${sesi}_${rowId}`);
-      var sebabDipilih = selSebabAsal.value || "Aktiviti Sekolah";
-
-      selNama.value = muridBaharu[0].nama;
-      inputKelas.value = muridBaharu[0].kelas;
-      selSebabAsal.value = sebabDipilih;
-
-      for (var i = 1; i < muridBaharu.length; i++) {
-        tambahBaris(sesi);
-        var idBaru = (sesi === 'Pagi') ? rowCountPagi : rowCountPetang;
-        document.getElementById(`nama_${sesi}_${idBaru}`).value = muridBaharu[i].nama;
-        document.getElementById(`kelas_${sesi}_${idBaru}`).value = muridBaharu[i].kelas;
-        document.getElementById(`sebab_${sesi}_${idBaru}`).value = sebabDipilih;
-      }
-      return;
     }
 
-    // Pilihan murid individu
     var murid = dataMuridGlobal.find(function(m) { return m.nama === val; });
     inputKelas.value = murid ? murid.kelas : "";
   }
-
 
   async function hantarBorangPagi() {
     var warden = document.getElementById('namaWarden').value.trim();
@@ -1187,13 +1335,12 @@
     }
   }
 
-    function bukaModal(srcImage) {
+  function bukaModal(srcImage) {
     var modal = document.getElementById("modalGambar");
     var imgBesar = document.getElementById("imejBesar");
     modal.style.display = "block";
     imgBesar.src = srcImage.replace("sz=w1000", "sz=w2000");
   }
-
 
   function tutupModal() {
     document.getElementById("modalGambar").style.display = "none";
@@ -1210,8 +1357,6 @@
           try {
             var canvas = document.createElement('canvas');
             var ctx = canvas.getContext('2d');
-            
-            // TINGKATKAN RESOLUSI: Dari 800px kepada 1600px supaya tulisan/wajah sangat jelas
             var MAX_WIDTH = 2200;
             var MAX_HEIGHT = 2200;
             var width = img.width;
@@ -1227,7 +1372,6 @@
             canvas.height = height;
             ctx.drawImage(img, 0, 0, width, height);
 
-            // TINGKATKAN KUALITI: Dari 0.6 kepada 0.9 (90% kualiti asal tanpa pecah)
             var dataUrl = canvas.toDataURL('image/jpeg', 0.9); 
             var base64Data = dataUrl.split(',')[1];
             
@@ -1321,7 +1465,8 @@
       }
     }, 100);
   }
- // ==========================================================
+
+  // ==========================================================
   // MENU TEPI (SIDEBAR)
   // ==========================================================
   function toggleMenuTepi() {
@@ -1348,7 +1493,6 @@
 
   async function muatRekodAmaranLisan() {
     try {
-      document.getElementById('tarikhDisiplin').value = getLocalTodayISO();
       var res = await hantarKeAPI({ action: "dapatkanAmaranLisan" });
       rekodAmaranLisanGlobal = Array.isArray(res) ? res : [];
       paparJadualAmaranLisan();
@@ -1403,6 +1547,14 @@
     }
     kotak.style.display = adaHasil ? "block" : "none";
   }
+
+  document.addEventListener("click", function(e) {
+    var kotak = document.getElementById("cadanganDisiplin");
+    var input = document.getElementById("namaMuridDisiplin");
+    if (kotak && e.target !== input && !kotak.contains(e.target)) {
+      kotak.style.display = "none";
+    }
+  });
 
   function pilihMuridDisiplin(nama, kelas) {
     document.getElementById("namaMuridDisiplin").value = nama;
@@ -1477,6 +1629,7 @@
       document.getElementById("lokasiDisiplin").value = "";
       document.getElementById("pelaporDisiplin").value = "";
       document.getElementById("borangAmaranLisan").style.display = "none";
+      document.getElementById("notifAmaranPertama").style.display = "none";
       await muatRekodAmaranLisan();
     } catch (e) {
       alert("❌ Ralat menyimpan rekod: " + e.message);
@@ -1486,8 +1639,7 @@
     }
   }
 
-  window.addEventListener("load", muatRekodAmaranLisan); 
-// ==========================================================
+  // ==========================================================
   // BAHAGIAN 10: STATUS SURAT AMARAN (MURID PONTENG)
   // ==========================================================
   var rekodPontengGlobal = [];
@@ -1589,7 +1741,7 @@
         <td>
           <select id="alasan_${idx}">${optAlasan}</select>
         </td>
-       <td>
+        <td>
           <a href="${pautan}" target="_blank" onclick="bukaFolderDalamChrome(event, '${pautan}')" title="Buka Folder Eviden Surat Ketidakhadiran" style="text-decoration:none; display:inline-block;">${IKON_FOLDER_BIRU}</a>
         </td>
         <td>
@@ -1629,17 +1781,14 @@
       var tb = document.getElementById(item.tb);
 
       if (ponteng >= item.had && !ditanda) {
-        // Perlu tindakan: warna kuning + tunjuk checkbox
         td.classList.add("sel-kuning");
         wrap.style.display = "block";
         tb.style.display = "none";
       } else if (ditanda) {
-        // Sudah ditanda: tiada warna kuning + tunjuk checkbox bertanda
         td.classList.remove("sel-kuning");
         wrap.style.display = "block";
         tb.style.display = "none";
       } else {
-        // Belum mencapai syarat hari & belum ditanda: paparkan "Tidak berkaitan"
         td.classList.remove("sel-kuning");
         wrap.style.display = "none";
         tb.style.display = "inline";
@@ -1681,83 +1830,7 @@
     }
   }
 
-  function tunjukCadanganPonteng() {
-    var input = document.getElementById("namaMuridPontengBaru");
-    var kotak = document.getElementById("cadanganPonteng");
-    var carian = input.value.trim().toUpperCase();
-    kotak.innerHTML = "";
-    var adaHasil = false;
-
-    if (dataMuridGlobal.length > 0) {
-      var senaraiSusun = dataMuridGlobal.slice().sort(function(a, b) {
-        return a.nama.localeCompare(b.nama);
-      });
-      senaraiSusun.forEach(function(m) {
-        if (carian === "" || m.nama.toUpperCase().indexOf(carian) !== -1) {
-          var item = document.createElement("div");
-          item.className = "autocomplete-item";
-          item.innerText = m.nama + (m.kelas ? " (" + m.kelas + ")" : "");
-          item.onmousedown = function(e) {
-            e.preventDefault();
-            document.getElementById("namaMuridPontengBaru").value = m.nama;
-            document.getElementById("kelasMuridPontengBaru").value = m.kelas || "";
-            kotak.style.display = "none";
-          };
-          kotak.appendChild(item);
-          adaHasil = true;
-        }
-      });
-    }
-    kotak.style.display = adaHasil ? "block" : "none";
-  }
-
-  async function tambahMuridPontengBaru() {
-    var nama = document.getElementById("namaMuridPontengBaru").value.trim();
-    var kelas = document.getElementById("kelasMuridPontengBaru").value.trim();
-    if (!nama) {
-      alert("Sila pilih nama murid terlebih dahulu.");
-      return;
-    }
-
-    var wujud = rekodPontengGlobal.some(function(r) {
-      return r.nama.toUpperCase() === nama.toUpperCase();
-    });
-    if (wujud) {
-      alert("Murid ini sudah berada di dalam jadual Status Surat Amaran.");
-      return;
-    }
-
-    var btn = document.getElementById("btnTambahPonteng");
-    btn.disabled = true;
-    btn.innerText = "⏳ Menambah murid...";
-
-    try {
-      await hantarKeAPI({
-        action: "simpanMuridPonteng",
-        nama: nama,
-        kelas: kelas,
-        tidakHadir: 0,
-        bersebab: 0,
-        jenis: "Berturut",
-        amaran1: false,
-        amaran2: false,
-        amaranTerakhir: false,
-        buangSekolah: false,
-        alasan: ""
-      });
-      document.getElementById("namaMuridPontengBaru").value = "";
-      document.getElementById("kelasMuridPontengBaru").value = "";
-      await muatRekodPonteng();
-    } catch (e) {
-      alert("❌ Gagal menambah murid: " + e.message);
-    } finally {
-      btn.disabled = false;
-      btn.innerText = "➕ Tambah Murid ke Jadual Status Surat Amaran";
-    }
-  }
-
-  window.addEventListener("load", muatRekodPonteng);
-function tapisJadualPonteng() {
+  function tapisJadualPonteng() {
     var pilihan = document.getElementById("filterAmaran").value;
 
     rekodPontengGlobal.forEach(function(r, idx) {
@@ -1788,12 +1861,180 @@ function tapisJadualPonteng() {
       tr.style.display = papar ? "" : "none";
     });
   }
+
   function bukaFolderDalamChrome(e, url) {
     var isAndroid = /Android/i.test(navigator.userAgent);
     if (isAndroid) {
       e.preventDefault();
       var urlTanpaProtokol = url.replace(/^https?:\/\//i, "");
       window.location.href = "intent://" + urlTanpaProtokol + "#Intent;scheme=https;package=com.android.chrome;end";
+    }
+  }
+
+  // ==========================================================
+  // BAHAGIAN 11: PELAPORAN GURU BERTUGAS MINGGUAN
+  // ==========================================================
+  var dataMingguanSemasa = {
+    purataKelas: "0%",
+    purataAsrama: "0%",
+    rekodKehadiran: [],
+    senaraiDisiplin: []
+  };
+
+  function sediakanBorangMingguan() {
+    var selMinggu = document.getElementById("mingguBertugas");
+    selMinggu.innerHTML = "";
+    for (var m = 1; m <= 45; m++) {
+      var opt = document.createElement("option");
+      opt.value = m;
+      opt.innerText = "Minggu " + m;
+      selMinggu.appendChild(opt);
+    }
+
+    var kini = new Date();
+    var hari = kini.getDay();
+    var bezaIsnin = (hari === 0 ? -6 : 1) - hari;
+    var isnin = new Date(kini);
+    isnin.setDate(kini.getDate() + bezaIsnin);
+    var jumaat = new Date(isnin);
+    jumaat.setDate(isnin.getDate() + 4);
+
+    document.getElementById("tkhMulaMinggu").value = formatDateISO(isnin);
+    document.getElementById("tkhTamatMinggu").value = formatDateISO(jumaat);
+  }
+
+  function formatDateISO(d) {
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+
+  function isiDropdownGuru(senaraiGuru) {
+    if (!senaraiGuru || senaraiGuru.length === 0) return;
+    document.querySelectorAll(".dropdown-guru").forEach(function(sel, index) {
+      var pilihanAsal = sel.value;
+      sel.innerHTML = index === 0
+        ? '<option value="">-- Pilih Ketua Guru Bertugas --</option>'
+        : '<option value="">-- Pilih Guru (Jika ada) --</option>';
+      senaraiGuru.forEach(function(nama) {
+        var opt = document.createElement("option");
+        opt.value = nama;
+        opt.innerText = nama;
+        sel.appendChild(opt);
+      });
+      if (pilihanAsal) sel.value = pilihanAsal;
+    });
+  }
+
+  async function tarikDataMingguan() {
+    var mula = document.getElementById("tkhMulaMinggu").value;
+    var tamat = document.getElementById("tkhTamatMinggu").value;
+    if (!mula || !tamat) {
+      alert("Sila pilih tarikh mula dan tarikh tamat bertugas.");
+      return;
+    }
+
+    var btn = document.getElementById("btnTarikDataMinggu");
+    btn.disabled = true;
+    btn.innerText = "⏳ Sedang menarik data kehadiran & disiplin...";
+
+    try {
+      var res = await hantarKeAPI({
+        action: "dapatkanDataMingguan",
+        tarikhMula: mula,
+        tarikhTamat: tamat
+      });
+
+      dataMingguanSemasa = res;
+      document.getElementById("bekasPreviewMingguan").style.display = "block";
+      document.getElementById("paparPurataKelas").innerText = res.purataKelas;
+      document.getElementById("paparPurataAsrama").innerText = res.purataAsrama;
+
+      var tbodyHadir = document.querySelector("#tblMingguanKehadiran tbody");
+      tbodyHadir.innerHTML = "";
+      if (res.rekodKehadiran.length > 0) {
+        res.rekodKehadiran.forEach(function(h) {
+          tbodyHadir.innerHTML += `<tr><td>${h.tarikh}</td><td><b>${h.peratusKelas}</b></td><td><b>${h.peratusAsrama}</b></td></tr>`;
+        });
+      } else {
+        tbodyHadir.innerHTML = `<tr><td colspan="3" style="text-align:center;">Tiada rekod rumusan harian pada julat tarikh ini.</td></tr>`;
+      }
+
+      var tbodyDis = document.querySelector("#tblMingguanDisiplin tbody");
+      tbodyDis.innerHTML = "";
+      if (res.senaraiDisiplin.length > 0) {
+        res.senaraiDisiplin.forEach(function(d) {
+          tbodyDis.innerHTML += `<tr><td>${d.tarikh}</td><td><b>${d.nama}</b><br><small>${d.kelas}</small></td><td>${d.salahLaku}</td><td>${d.lokasi}</td></tr>`;
+        });
+      } else {
+        tbodyDis.innerHTML = `<tr><td colspan="4" style="text-align:center;">Tiada kes salah laku direkodkan pada julat tarikh ini.</td></tr>`;
+      }
+    } catch (e) {
+      alert("❌ Gagal menarik data mingguan: " + e.message);
+    } finally {
+      btn.disabled = false;
+      btn.innerText = "🔄 Tarik Data Kehadiran & Salah Laku Minggu Ini";
+    }
+  }
+
+  async function simpanDanCetakPdfMingguan() {
+    var minggu = document.getElementById("mingguBertugas").value;
+    var tarikhMula = document.getElementById("tkhMulaMinggu").value;
+    var tarikhTamat = document.getElementById("tkhTamatMinggu").value;
+
+    var guruBertugas = [];
+    document.querySelectorAll(".dropdown-guru").forEach(function(sel) {
+      if (sel.value && guruBertugas.indexOf(sel.value) === -1) {
+        guruBertugas.push(sel.value);
+      }
+    });
+
+    if (!tarikhMula || !tarikhTamat) {
+      alert("Sila lengkapkan tarikh mula dan tamat bertugas.");
+      return;
+    }
+    if (guruBertugas.length === 0) {
+      alert("Sila pilih sekurang-kurangnya seorang Guru Bertugas.");
+      return;
+    }
+
+    if (document.getElementById("bekasPreviewMingguan").style.display === "none") {
+      await tarikDataMingguan();
+    }
+
+    var btn = document.getElementById("btnSimpanPdfMingguan");
+    btn.disabled = true;
+    btn.innerText = "⏳ Sedang menjana PDF & menyimpan ke Google Drive...";
+
+    try {
+      var dataLaporan = {
+        minggu: minggu,
+        tarikhMula: tarikhMula,
+        tarikhTamat: tarikhTamat,
+        guruBertugas: guruBertugas,
+        purataKelas: dataMingguanSemasa.purataKelas,
+        purataAsrama: dataMingguanSemasa.purataAsrama,
+        rekodKehadiran: dataMingguanSemasa.rekodKehadiran,
+        senaraiDisiplin: dataMingguanSemasa.senaraiDisiplin,
+        perhimpunan: document.getElementById("lapPerhimpunan").value.trim(),
+        tahap3K: document.getElementById("lapTahap3K").value,
+        catatan3K: document.getElementById("lapCatatan3K").value.trim(),
+        cadangan: document.getElementById("lapCadangan").value.trim()
+      };
+
+      var hasil = await hantarKeAPI({
+        action: "simpanLaporanMingguan",
+        dataLaporan: dataLaporan
+      });
+
+      document.getElementById("teksBerjayaPdf").innerText = "✅ " + hasil.mesej + " (" + hasil.namaFail + ")";
+      var linkPdf = document.getElementById("pautanMuatTurunPdf");
+      linkPdf.href = hasil.pdfUrl;
+      document.getElementById("kotakHasilPdf").style.display = "block";
+      document.getElementById("kotakHasilPdf").scrollIntoView({ behavior: "smooth" });
+    } catch (e) {
+      alert("❌ Ralat menjana PDF: " + e.message);
+    } finally {
+      btn.disabled = false;
+      btn.innerText = "📄 Simpan Laporan & Jana PDF ke Google Drive";
     }
   }
 </script>
