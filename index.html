@@ -51,6 +51,14 @@
     .table-petang tfoot th { background-color: #ffe0b2; border-top: 2px solid var(--petang-color); }
     .ratio { font-weight: bold; text-align: right; }
     .perc { color: #455a64; font-size: 0.9em; margin-left: 5px; }
+
+    /* BORDER PENUH UNTUK JADUAL GURU BERTUGAS MINGGUAN & WARDEN (FOTO 2) */
+    #tblSenaraiGuruBertugas th, #tblSenaraiGuruBertugas td,
+    #tblJadualGuruBawahImej th, #tblJadualGuruBawahImej td,
+    #tblSenaraiWardenHarian th, #tblSenaraiWardenHarian td {
+      border: 1px solid #78909c;
+      vertical-align: top;
+    }
     
     .form-row { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 10px; margin-bottom: 10px; }
     .form-keluar-row { background: var(--keluar-bg); padding: 15px; border-radius: 8px; border: 1px solid var(--keluar-color); margin-bottom: 15px;}
@@ -611,7 +619,7 @@
     </div>
   </div>
 
-  <!-- REKOD PENGGUNAAN BILIK KHAS ASRAMA (TANPA MUKA HADAPAN) -->
+  <!-- REKOD PENGGUNAAN BILIK KHAS ASRAMA -->
   <div class="blok-bahagian" data-kumpulan="failPengurusanAsrama" id="failPengurusanAsrama">
     <h2 class="section-title pagi">Rekod Penggunaan Bilik Khas Asrama</h2>
     <div class="card">
@@ -838,7 +846,7 @@
     <h2 class="section-title mingguan">Bahagian 11: Pelaporan Guru Bertugas Mingguan</h2>
     <div class="card mingguan">
       <div class="grid-keluar" style="margin-bottom: 12px;">
-        <div><label class="label-keluar" style="color:#00695c;">MINGGU PERSEKOLAHAN</label><select id="mingguBertugas" onchange="tukarMingguBertugas()"></select></div>
+        <div><label class="label-keluar" style="color:#00695c;">MINGGU PERSEKOLAHAN</label><select id="mingguBertugas" onchange="tukarMingguBertugas(false)"></select></div>
         <div><label class="label-keluar" style="color:#00695c;">JULAT TARIKH BERTUGAS</label><div style="display:flex; gap:6px; align-items:center;"><input type="date" id="tkhMulaMinggu" onchange="tarikDataMingguanAuto()"><span>hingga</span><input type="date" id="tkhTamatMinggu" onchange="tarikDataMingguanAuto()"></div></div>
       </div>
       <div class="grid-keluar" style="margin-bottom: 15px;">
@@ -952,7 +960,6 @@
     document.getElementById('msMasukUpdate').value = getCurrentTime();
     kemaskiniPilihanBilikKhas();
     sediakanBorangMingguan();
-    // Paparan awal: Bahagian A (Infografik Pengurusan HEM)
     pilihBahagianMenu(null, 'infografikHEM', false);
     await Promise.all([
       muatDataIkutTarikh(),
@@ -1035,7 +1042,7 @@
     document.getElementById("bekasBilikLainPBK").style.display = (val === "Bilik-Bilik Lain") ? "block" : "none";
   }
 
-  // MUAT SENARAI GURU BERTUGAS MINGGUAN & WARDEN BERTUGAS HARIAN
+  // MUAT SENARAI GURU BERTUGAS MINGGUAN & WARDEN BERTUGAS HARIAN (DENGAN BORDER)
   function renderJadualDinamik(tableId, dataObj) {
     var thead = document.querySelector("#" + tableId + " thead");
     var tbody = document.querySelector("#" + tableId + " tbody");
@@ -1044,13 +1051,13 @@
       tbody.innerHTML = "<tr><td style='text-align:center;'>Tiada data dijumpai dalam sheet '" + (dataObj ? dataObj.namaSheet : "") + "'.</td></tr>";
       return;
     }
-    thead.innerHTML = "<tr style='background:#a5d6a7; color:#1b5e20;'>" + dataObj.headers.map(function(h) { return "<th>" + h + "</th>"; }).join("") + "</tr>";
+    thead.innerHTML = "<tr style='background:#a5d6a7; color:#1b5e20;'>" + dataObj.headers.map(function(h) { return "<th style='border:1px solid #78909c;'>" + h + "</th>"; }).join("") + "</tr>";
     if (!dataObj.rows || dataObj.rows.length === 0) {
-      tbody.innerHTML = "<tr><td colspan='" + dataObj.headers.length + "' style='text-align:center;'>Tiada rekod.</td></tr>";
+      tbody.innerHTML = "<tr><td colspan='" + dataObj.headers.length + "' style='text-align:center; border:1px solid #78909c;'>Tiada rekod.</td></tr>";
       return;
     }
     tbody.innerHTML = dataObj.rows.map(function(row) {
-      return "<tr>" + row.map(function(cell) { return "<td>" + (cell || "-") + "</td>"; }).join("") + "</tr>";
+      return "<tr>" + row.map(function(cell) { return "<td style='border:1px solid #78909c;'>" + (cell || "-") + "</td>"; }).join("") + "</tr>";
     }).join("");
   }
 
@@ -1407,11 +1414,119 @@
   }
   async function hantarAmaranLisan() { try{ alert(await hantarKeAPI({action:"simpanAmaranLisan",nama:document.getElementById("namaMuridDisiplin").value,kelas:document.getElementById("kelasMuridDisiplin").value,salahLaku:document.getElementById("jenisSalahLaku").value,tarikh:document.getElementById("tarikhDisiplin").value,lokasi:document.getElementById("lokasiDisiplin").value,pelapor:document.getElementById("pelaporDisiplin").value})); muatRekodAmaranLisan(); }catch(e){alert(e.message);} }
 
-  async function muatRekodPonteng() {
-    try{ rekodPontengGlobal=await hantarKeAPI({action:"dapatkanMuridPonteng"})||[]; document.querySelector("#tblStatusAmaran tbody").innerHTML=rekodPontengGlobal.map(function(r,i){ return `<tr><td class="sel-nama"><b>${r.nama}</b></td><td>${r.kelas}</td><td>${r.tidakHadir}</td><td>${r.bersebab}</td><td><b>${r.tidakHadir-r.bersebab}</b></td><td>${r.jenis}</td><td><input type="checkbox" ${r.amaran1?"checked":""}></td><td><input type="checkbox" ${r.amaran2?"checked":""}></td><td><input type="checkbox" ${r.amaranTerakhir?"checked":""}></td><td><input type="checkbox" ${r.buangSekolah?"checked":""}></td><td>${r.alasan}</td><td><a href="${r.pautanEviden}" target="_blank">📁</a></td><td><button type="button" class="btn-simpan-amaran">Simpan</button></td></tr>`; }).join(""); }catch(e){}
-  }
-  function tapisJadualPonteng() {}
+  // BAHAGIAN 10: WARNA KUNING AUTOMATIK IKUT CARTA ALIR SURAT AMARAN PONTENG (FOTO 5)
+  function kiraStatusAmaranPerlu(r) {
+    var ponteng = Number(r.tidakHadir || 0) - Number(r.bersebab || 0);
+    var jenis = String(r.jenis || "Berturut").toLowerCase();
+    var isTidakBerturut = jenis.indexOf("tidak") !== -1;
 
+    var ambangA1 = isTidakBerturut ? 10 : 3;
+    var ambangA2 = isTidakBerturut ? 20 : 10;
+    var ambangA3 = isTidakBerturut ? 40 : 17;
+    var ambangBuang = isTidakBerturut ? 60 : 31;
+
+    return {
+      ponteng: ponteng,
+      perluA1: ponteng >= ambangA1 && !r.amaran1,
+      perluA2: ponteng >= ambangA2 && !r.amaran2,
+      perluA3: ponteng >= ambangA3 && !r.amaranTerakhir,
+      perluBuang: ponteng >= ambangBuang && !r.buangSekolah
+    };
+  }
+
+  function renderJadualPonteng(senarai) {
+    var tbody = document.querySelector("#tblStatusAmaran tbody");
+    if (!senarai || senarai.length === 0) {
+      tbody.innerHTML = "<tr><td colspan='13' style='text-align:center;'>Tiada rekod murid ponteng.</td></tr>";
+      return;
+    }
+    tbody.innerHTML = senarai.map(function(r, idx) {
+      var st = kiraStatusAmaranPerlu(r);
+      var kA1 = st.perluA1 ? "sel-kuning" : "";
+      var kA2 = st.perluA2 ? "sel-kuning" : "";
+      var kA3 = st.perluA3 ? "sel-kuning" : "";
+      var kBuang = st.perluBuang ? "sel-kuning" : "";
+      return `<tr>
+        <td class="sel-nama"><b>${r.nama}</b></td>
+        <td>${r.kelas}</td>
+        <td>${r.tidakHadir}</td>
+        <td>${r.bersebab}</td>
+        <td><b>${st.ponteng}</b></td>
+        <td>${r.jenis}</td>
+        <td class="${kA1}"><input type="checkbox" id="chk_a1_${r.rowIndex}" ${r.amaran1?"checked":""} onchange="kemaskiniWarnaKuningBaris(${r.rowIndex})"></td>
+        <td class="${kA2}"><input type="checkbox" id="chk_a2_${r.rowIndex}" ${r.amaran2?"checked":""} onchange="kemaskiniWarnaKuningBaris(${r.rowIndex})"></td>
+        <td class="${kA3}"><input type="checkbox" id="chk_a3_${r.rowIndex}" ${r.amaranTerakhir?"checked":""} onchange="kemaskiniWarnaKuningBaris(${r.rowIndex})"></td>
+        <td class="${kBuang}"><input type="checkbox" id="chk_b_${r.rowIndex}" ${r.buangSekolah?"checked":""} onchange="kemaskiniWarnaKuningBaris(${r.rowIndex})"></td>
+        <td>${r.alasan || "-"}</td>
+        <td><a href="${r.pautanEviden}" target="_blank">📁</a></td>
+        <td><button type="button" class="btn-simpan-amaran" onclick="simpanBarisPonteng(${r.rowIndex})">Simpan</button></td>
+      </tr>`;
+    }).join("");
+  }
+
+  function kemaskiniWarnaKuningBaris(rowIndex) {
+    var r = rekodPontengGlobal.find(function(x) { return x.rowIndex === rowIndex; });
+    if (!r) return;
+    r.amaran1 = document.getElementById("chk_a1_" + rowIndex).checked;
+    r.amaran2 = document.getElementById("chk_a2_" + rowIndex).checked;
+    r.amaranTerakhir = document.getElementById("chk_a3_" + rowIndex).checked;
+    r.buangSekolah = document.getElementById("chk_b_" + rowIndex).checked;
+    tapisJadualPonteng();
+  }
+
+  async function simpanBarisPonteng(rowIndex) {
+    var r = rekodPontengGlobal.find(function(x) { return x.rowIndex === rowIndex; });
+    if (!r) return;
+    try {
+      var msg = await hantarKeAPI({
+        action: "simpanMuridPonteng",
+        rowIndex: r.rowIndex,
+        nama: r.nama,
+        kelas: r.kelas,
+        tidakHadir: r.tidakHadir,
+        bersebab: r.bersebab,
+        jenis: r.jenis,
+        amaran1: document.getElementById("chk_a1_" + rowIndex).checked,
+        amaran2: document.getElementById("chk_a2_" + rowIndex).checked,
+        amaranTerakhir: document.getElementById("chk_a3_" + rowIndex).checked,
+        buangSekolah: document.getElementById("chk_b_" + rowIndex).checked,
+        alasan: r.alasan,
+        pautanEviden: r.pautanEviden
+      });
+      alert("✅ " + msg);
+      await muatRekodPonteng();
+    } catch (e) {
+      alert("❌ Ralat: " + e.message);
+    }
+  }
+
+  async function muatRekodPonteng() {
+    try {
+      rekodPontengGlobal = await hantarKeAPI({ action: "dapatkanMuridPonteng" }) || [];
+      tapisJadualPonteng();
+    } catch(e) {}
+  }
+
+  function tapisJadualPonteng() {
+    var filter = document.getElementById("filterAmaran") ? document.getElementById("filterAmaran").value : "SEMUA";
+    var senarai = rekodPontengGlobal.filter(function(r) {
+      var st = kiraStatusAmaranPerlu(r);
+      if (filter === "SEMUA") return true;
+      if (filter === "PERLU_SEMUA") return st.perluA1 || st.perluA2 || st.perluA3 || st.perluBuang;
+      if (filter === "PERLU_A1") return st.perluA1;
+      if (filter === "PERLU_A2") return st.perluA2;
+      if (filter === "PERLU_A3") return st.perluA3;
+      if (filter === "PERLU_BUANG") return st.perluBuang;
+      if (filter === "SUDAH_A1") return r.amaran1;
+      if (filter === "SUDAH_A2") return r.amaran2;
+      if (filter === "SUDAH_A3") return r.amaranTerakhir;
+      if (filter === "SUDAH_BUANG") return r.buangSekolah;
+      return true;
+    });
+    renderJadualPonteng(senarai);
+  }
+
+  // BAHAGIAN 11: AUTO-ISI TARIKH & 5 NAMA GURU BERTUGAS MENGIKUT MINGGU (FOTO 1)
   function sediakanBorangMingguan() {
     var s=document.getElementById("mingguBertugas"); s.innerHTML=""; for(var i=1;i<=45;i++) s.innerHTML+=`<option value="${i}">Minggu ${i}</option>`;
     var iso=getLocalTodayISO(); document.getElementById("tkhMulaMinggu").value=iso; document.getElementById("tkhTamatMinggu").value=iso;
@@ -1419,8 +1534,53 @@
   }
   function tambahBarisCatatan(id, ph) { var b=document.getElementById(id), d=document.createElement("div"); d.className="catatan-dinamik-row"; d.innerHTML=`<input type="text" placeholder="${ph}"><button type="button" class="btn-buang" onclick="this.parentElement.remove()">X</button>`; b.appendChild(d); }
   function ambilSenaraiCatatan(id) { var a=[]; document.querySelectorAll("#"+id+" input").forEach(function(i){if(i.value.trim()) a.push(i.value.trim());}); return a; }
-  function isiDropdownGuru(senarai) { document.querySelectorAll(".dropdown-guru").forEach(function(sel){ sel.innerHTML='<option value="">-- Pilih Guru --</option>'+senarai.map(function(g){return `<option value="${g}">${g}</option>`;}).join(""); }); }
-  function tukarMingguBertugas(skip) { if(!skip) tarikDataMingguanAuto(); }
+
+  function isiDropdownGuru(senarai) {
+    document.querySelectorAll(".dropdown-guru").forEach(function(sel) {
+      var valLama = sel.value;
+      sel.innerHTML = '<option value="">-- Pilih Guru --</option>' + (senarai || []).map(function(g) { return `<option value="${g}">${g}</option>`; }).join("");
+      if (valLama) sel.value = valLama;
+    });
+  }
+
+  function tetapkanNilaiDropdownGuru(selId, namaGuru) {
+    var sel = document.getElementById(selId);
+    if (!sel) return;
+    if (!namaGuru) { sel.value = ""; return; }
+    var wujud = false;
+    var namaUpper = namaGuru.trim().toUpperCase();
+    for (var i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].value.trim().toUpperCase() === namaUpper) {
+        sel.selectedIndex = i;
+        wujud = true;
+        break;
+      }
+    }
+    if (!wujud) {
+      var opt = document.createElement("option");
+      opt.value = namaGuru.trim();
+      opt.text = namaGuru.trim();
+      sel.appendChild(opt);
+      sel.value = namaGuru.trim();
+    }
+  }
+
+  function tukarMingguBertugas(skipTarik) {
+    var mingguDipilih = String(document.getElementById("mingguBertugas").value).trim();
+    var rekodMinggu = (jadualGuruBertugasGlobal || []).find(function(item) {
+      return String(item.minggu).trim() === mingguDipilih;
+    });
+
+    if (rekodMinggu) {
+      if (rekodMinggu.tarikhMulaISO) document.getElementById("tkhMulaMinggu").value = rekodMinggu.tarikhMulaISO;
+      if (rekodMinggu.tarikhTamatISO) document.getElementById("tkhTamatMinggu").value = rekodMinggu.tarikhTamatISO;
+      for (var i = 0; i < 5; i++) {
+        tetapkanNilaiDropdownGuru("guruBertugas" + (i + 1), (rekodMinggu.guru && rekodMinggu.guru[i]) ? rekodMinggu.guru[i] : "");
+      }
+    }
+    if (!skipTarik) tarikDataMingguanAuto();
+  }
+
   function paparPerincianTugasGuru(i) {}
   async function tarikDataMingguanAuto() {
     var m=document.getElementById("tkhMulaMinggu").value, t=document.getElementById("tkhTamatMinggu").value;
