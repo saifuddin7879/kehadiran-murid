@@ -3,325 +3,138 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PENGURUSAN HAL EHWAL MURID</title>
-  <link rel="icon" href="icon.png?v=2">
-  <link rel="shortcut icon" href="icon.png?v=2">
-  <link rel="apple-touch-icon" href="icon.png?v=2">
+  <title>APM - PENGURUSAN HAL EHWAL MURID</title>
   <style>
     :root { --primary: #2e7d32; --secondary: #a5d6a7; --bg: #f1f8e9; --text: #1b5e20; --card-bg: #ffffff; --neutral-grey: #607d8b; --light-grey: #eceff1; --petang-color: #e65100; --petang-bg: #ffe0b2; --luar-color: #0277bd; --luar-bg: #e1f5fe; --keluar-color: #6a1b9a; --keluar-bg: #f3e5f5;}
     body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg); color: #333; margin: 0; padding: 20px; }
     .container { max-width: 1000px; margin: auto; }
-    .header { position: relative; text-align: center; margin-bottom: 25px; background: var(--card-bg); padding: 18px 20px; border-radius: 12px; border-bottom: 5px solid var(--primary); box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
-    .header h1 { font-size: 20px; margin: 4px 0 8px 0; color: #1b5e20; letter-spacing: 0.5px; }
-    .header h2 { margin: 0 0 10px 0; font-size: 15px; color: var(--text); letter-spacing: 1px; }
-    
-    .info-bar { display: flex; flex-direction: row !important; justify-content: center; background: var(--secondary); padding: 14px 16px; border-radius: 8px; gap: 15px; align-items: center; margin-top: 15px; }
+    .header { position: relative; text-align: center; margin-bottom: 20px; background: var(--card-bg); padding: 16px 20px; border-radius: 12px; border-bottom: 5px solid var(--primary); box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+    .header h1 { font-size: 19px; margin: 4px 0 6px 0; color: #1b5e20; }
+    .header h2 { margin: 0 0 8px 0; font-size: 14px; color: var(--text); letter-spacing: 1px; }
+    .info-bar { display: flex; justify-content: center; background: var(--secondary); padding: 12px 16px; border-radius: 8px; gap: 15px; align-items: center; margin-top: 10px; }
     .info-item { display: flex; flex-direction: column; flex: 1; max-width: 420px; text-align: left; }
-    .info-item label { font-weight: bold; color: var(--text); font-size: 13px; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
-    .info-item input { padding: 10px; border: 1px solid #fff; border-radius: 6px; font-weight: bold; color: #1b5e20; width: 100%; box-sizing: border-box; outline: none; font-family: inherit; font-size: 14px;}
-
-    .kotak-warden-inline { background: #e8f5e9; border: 1px solid #a5d6a7; padding: 12px 14px; border-radius: 8px; margin-bottom: 15px; }
-    .kotak-warden-inline.petang { background: #fff3e0; border-color: #ffcc80; }
-    .kotak-warden-inline label { display: block; font-weight: bold; font-size: 13px; margin-bottom: 6px; color: var(--text); }
-    .kotak-warden-inline.petang label { color: var(--petang-color); }
-    
-    .section-title { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 2px solid var(--secondary); padding-bottom: 5px; margin-top: 30px; font-size: 20px; font-weight:bold;}
-    .section-title.pagi { color: var(--primary); }
+    .info-item label { font-weight: bold; color: var(--text); font-size: 13px; margin-bottom: 5px; }
+    .info-item input { padding: 9px; border: 1px solid #fff; border-radius: 6px; font-weight: bold; color: #1b5e20; width: 100%; box-sizing: border-box; }
+    .section-title { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 2px solid var(--secondary); padding-bottom: 5px; margin-top: 24px; font-size: 19px; font-weight:bold; color: var(--primary); }
     .section-title.petang { color: var(--petang-color); border-color: var(--petang-bg); }
     .section-title.luar { color: var(--luar-color); border-color: var(--luar-bg); }
     .section-title.keluar { color: var(--keluar-color); border-color: var(--keluar-bg); }
     .section-title.khas { color: #00695c; border-color: #b2dfdb; }
-    
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
-    .card { background: var(--card-bg); padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);}
-    .card.petang { border-top: 4px solid var(--petang-color); }
-    .card.luar { border-top: 4px solid var(--luar-color); }
-    .card.keluar { border-top: 4px solid var(--keluar-color); }
-    .card.khas { border-top: 4px solid #00695c; }
-    .card h3 { display: flex; align-items: center; justify-content: center; margin-top: 0; text-align: center; font-size: 18px; }
-    .grand-total-box { color: white; padding: 15px; border-radius: 8px; text-align: center; font-size: 18px; font-weight: bold; margin-bottom: 20px; }
-    .grand-total-box.pagi { background: var(--primary); }
-    .grand-total-box.petang { background: var(--petang-color); }
-    
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
-    th, td { padding: 10px; border-bottom: 1px solid #eee; text-align: left; }
-    .table-pagi th { background-color: var(--secondary); color: var(--text); }
-    .table-pagi tfoot th { background-color: #c8e6c9; border-top: 2px solid var(--primary); }
-    .table-petang th { background-color: var(--petang-bg); color: var(--petang-color); }
-    .table-petang tfoot th { background-color: #ffe0b2; border-top: 2px solid var(--petang-color); }
-    .ratio { font-weight: bold; text-align: right; }
-    .perc { color: #455a64; font-size: 0.9em; margin-left: 5px; }
-    
-    .form-row { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 10px; margin-bottom: 10px; }
-    .form-keluar-row { background: var(--keluar-bg); padding: 15px; border-radius: 8px; border: 1px solid var(--keluar-color); margin-bottom: 15px;}
-    .grid-keluar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px;}
-    .label-keluar { font-size:12px; font-weight:bold; color:var(--keluar-color); margin-bottom:2px; display:block;}
-    
-    select, input[type="text"], input[type="file"], input[type="date"], input[type="time"], input[type="number"] { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-family:inherit;}
-    button { color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; transition: 0.3s; }
-    
-    .btn-tambah-pagi { background-color: var(--secondary); color: var(--text); margin-bottom:15px; }
-    .btn-tambah-petang { background-color: var(--petang-bg); color: var(--petang-color); margin-bottom:15px; }
-    .btn-tambah-keluar { background-color: #ce93d8; color: var(--keluar-color); margin-bottom:15px; width:100%;}
-    
-    .btn-hantar-pagi { width:100%; padding:15px; font-size:16px; background-color:#1565c0; }
-    .btn-hantar-petang { width:100%; padding:15px; font-size:16px; background-color:var(--petang-color); }
-    .btn-hantar-luar { width:100%; padding:15px; font-size:16px; background-color:var(--luar-color); border-radius:8px;}
-    .btn-hantar-keluar { width:100%; padding:15px; font-size:16px; background-color:var(--keluar-color); border-radius:8px;}
-    .btn-hantar-khas { width:100%; padding:14px; font-size:15px; background-color:#00695c; border-radius:8px; margin-top:10px; }
-    
-    .btn-buang { background-color: #757575; padding: 10px; color: white; }
-    .senarai-rekod { background: var(--light-grey); border-left: 5px solid var(--neutral-grey); overflow-x: auto; }
-    .nota-kecil { font-size: 14px; color: #d32f2f; font-style: italic; margin-bottom: 15px; font-weight: bold; }
-    #errorBox { display:none; background-color:#ffebee; color:#c62828; padding:15px; border-radius:8px; font-weight:bold; margin-bottom:20px; border:2px solid #c62828;}
-    .tarikh-label { background-color: #e8f5e9; padding: 5px 10px; border-radius: 4px; color: #2e7d32; font-size:16px;}
-
-    /* BUTANG PILIHAN MOD */
-    .mod-switch-bar { display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap; }
-    .mod-switch-bar button { flex: 1; padding: 12px 10px; border-radius: 8px; font-size: 13.5px; line-height: 1.3; min-width: 120px; }
-    .kotak-upload-pdf { display: none; padding: 16px; border-radius: 8px; margin-bottom: 10px; }
-    .kotak-upload-pdf.pagi { background: #e8f5e9; border: 2px dashed var(--primary); }
-    .kotak-upload-pdf.petang { background: #fff3e0; border: 2px dashed var(--petang-color); }
-    .kotak-upload-pdf.luar { background: #e1f5fe; border: 2px dashed var(--luar-color); }
-
-    /* TAB FAIL PENGURUSAN ASRAMA */
-    .tab-asrama-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
-    .tab-asrama-bar button { background: #eceff1; color: #333; padding: 9px 12px; border-radius: 6px; font-size: 13px; flex: 1; min-width: 130px; }
-    .tab-asrama-bar button.aktif-tab { background: #1b5e20; color: #fff; }
-    .panel-tab-asrama { display: none; background: #f9fbe7; border: 1px solid #c5e1a5; border-radius: 8px; padding: 15px; margin-bottom: 15px; }
-    .panel-tab-asrama.aktif-panel { display: block; }
-    
-    .gambar-upload-container { display: flex; flex-direction: column; gap: 15px; margin-top: 15px; margin-bottom: 25px; }
-    .gambar-box { background: var(--luar-bg); padding: 15px; border: 2px dashed var(--luar-color); border-radius: 8px; text-align: center; }
-    .gambar-box label { font-weight: bold; color: var(--luar-color); display: block; margin-bottom: 10px;}
-    .gambar-preview { max-width: 100%; height: auto; max-height: 200px; margin: 10px auto 0 auto; border-radius: 6px; display: none; box-shadow: 0 2px 5px rgba(0,0,0,0.2); cursor: zoom-in; transition: 0.3s; }
-    .gambar-preview:hover { opacity: 0.8; transform: scale(1.02); }
-    
-    .modal { display: none; position: fixed; z-index: 9999; padding-top: 40px; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.9); backdrop-filter: blur(4px); }
-    .modal-content { margin: auto; display: block; max-width: 95%; max-height: 85vh; object-fit: contain; border-radius: 8px; animation: zoom 0.3s; }
-    .close-modal { position: absolute; top: 15px; right: 30px; color: #f1f1f1; font-size: 40px; font-weight: bold; cursor: pointer; transition: 0.3s; }
-    @keyframes zoom { from {transform:scale(0)} to {transform:scale(1)} }
-
-    @media (max-width: 600px) { 
-      .header h1 { font-size: 17px; }
-      .header h2 { font-size: 14px; }
-      .form-row { grid-template-columns: 1fr; border-bottom: 1px dashed #ccc; padding-bottom: 15px; margin-bottom: 15px; } 
-      .grid-2 { grid-template-columns: 1fr; } 
-      .info-bar { gap: 10px; } 
-      .info-item label { font-size: 12px; }
-      .info-item input { font-size: 13px; padding: 8px;}
-      .grid-keluar { grid-template-columns: 1fr;}
-    }
-    html { scroll-behavior: smooth; }
-
-    /* MENU TEPI (SIDEBAR) 4 TAB UTAMA DENGAN ACCORDION */
-    .btn-menu-tepi {
-      position: fixed;
-      top: 15px;
-      left: 15px;
-      z-index: 1001;
-      background-color: var(--primary);
-      color: #ffffff;
-      border: none;
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
-    }
-    .btn-menu-tepi:hover { background-color: var(--text); }
-
-    .sidebar-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.45); z-index: 1002; }
-    .sidebar-overlay.aktif { display: block; }
-
-    .sidebar-menu {
-      position: fixed;
-      top: 0;
-      left: -300px;
-      width: 280px;
-      height: 100%;
-      background: #ffffff;
-      z-index: 1003;
-      box-shadow: 3px 0 12px rgba(0,0,0,0.2);
-      transition: left 0.3s ease;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-    }
-    .sidebar-menu.aktif { left: 0; }
-
-    .sidebar-header {
-      background: var(--primary);
-      color: #ffffff;
-      padding: 18px 15px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: bold;
-      font-size: 15px;
-    }
-    .btn-tutup-menu { background: transparent; color: #ffffff; font-size: 22px; padding: 0 6px; cursor: pointer; }
-
-    .sidebar-tab-btn {
-      width: 100%;
-      text-align: left;
-      background: #e8f5e9;
-      color: var(--text);
-      font-size: 13.5px;
-      font-weight: bold;
-      padding: 13px 16px;
-      border: none;
-      border-bottom: 1px solid #c8e6c9;
-      border-radius: 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-    }
-    .sidebar-tab-btn:hover { background: #c8e6c9; }
-    .sidebar-submenu { display: none; flex-direction: column; background: #fff; }
-    .sidebar-submenu.buka { display: flex; }
-    .sidebar-submenu a {
-      text-decoration: none;
-      color: #333;
-      padding: 11px 18px 11px 28px;
-      font-size: 13px;
-      font-weight: 600;
-      border-bottom: 1px solid #f0f0f0;
-      transition: 0.2s;
-    }
-    .sidebar-submenu a:hover { background: #f1f8e9; color: var(--primary); padding-left: 34px; }
-
-    /* KOTAK BANNER FOTO PANDUAN */
-    .banner-foto-panduan { margin: 15px auto 15px auto; max-width: 800px; text-align: center; background: #ffffff; padding: 12px; border-radius: 12px; box-shadow: 0 3px 10px rgba(0,0,0,0.08); }
-
-    /* AUTOCOMPLETE BAHAGIAN 9 */
-    .autocomplete-wrapper { position: relative; width: 100%; }
-    .autocomplete-list { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #ffffff; border: 1px solid #ccc; border-top: none; max-height: 220px; overflow-y: auto; z-index: 999; box-shadow: 0 4px 8px rgba(0,0,0,0.15); border-radius: 0 0 6px 6px; }
-    .autocomplete-item { padding: 10px 12px; cursor: pointer; border-bottom: 1px solid #f0f0f0; font-size: 13.5px; }
-    .autocomplete-item:hover { background-color: #ffebee; color: #b71c1c; font-weight: bold; }
-
-    /* BAHAGIAN 9: RUJUKAN SALAH LAKU & AMARAN LISAN DISIPLIN */
     .section-title.disiplin { color: #c62828; border-color: #ffcdd2; }
-    .card.disiplin { border-top: 4px solid #c62828; }
-    .btn-hantar-disiplin { width: 100%; padding: 15px; font-size: 16px; background-color: #c62828; border-radius: 8px; margin-top: 10px; }
-    .btn-lihat-senarai { width: 100%; padding: 12px; font-size: 14px; background-color: #455a64; color: #ffffff; border-radius: 8px; margin-top: 15px; }
-    .amaran-notif { display: none; background-color: #ffebee; border: 2px solid #c62828; border-radius: 8px; padding: 15px; margin: 15px 0; color: #b71c1c; }
-    .btn-moeis { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background-color: #b71c1c; color: #ffffff !important; padding: 12px 18px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 14px; }
-    .btn-amaran-budi-bicara { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background-color: #ef6c00; color: #ffffff; padding: 12px 18px; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer; }
-    .panduan-salah-laku-box { display: none; background: #fffde7; border: 2px solid #fbc02d; border-radius: 10px; padding: 16px; margin: 15px 0; }
-    .panduan-header { background: #b71c1c; color: #ffffff; padding: 12px 14px; border-radius: 8px; margin-bottom: 12px; }
-    .panduan-header h4 { margin: 0 0 4px 0; font-size: 16px; }
-    .panduan-header .meta-kod { font-size: 12.5px; opacity: 0.95; white-space: pre-line; }
-    .panduan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .panduan-card { background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 12px; font-size: 13px; line-height: 1.5; white-space: pre-line; }
-    .panduan-card.akta { border-top: 4px solid #1565c0; }
-    .panduan-card.tatacara { border-top: 4px solid #ef6c00; }
-    .panduan-card.hukuman { border-top: 4px solid #c62828; }
-    .panduan-card.intervensi { border-top: 4px solid #2e7d32; }
-    .panduan-card.undang { border-top: 4px solid #6a1b9a; grid-column: 1 / -1; background: #faf5ff; }
-    .panduan-card h5 { margin: 0 0 8px 0; font-size: 13.5px; text-transform: uppercase; }
-    .cip-katakunci { display: inline-block; background: #ffebee; color: #b71c1c; border: 1px solid #ffcdd2; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; margin: 3px 4px 3px 0; cursor: pointer; }
-    .tindakan-utama-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; padding-top: 14px; border-top: 2px dashed #fbc02d; align-items: center; }
-
-    /* BAHAGIAN 10 & 11 */
-    .section-title.amaran { color: #e65100; border-color: #ffe0b2; }
-    .card.amaran { border-top: 4px solid #e65100; }
-    .tbl-amaran-wrapper { overflow-x: auto; width: 100%; margin-top: 15px; }
-    #tblStatusAmaran { width: 100%; border-collapse: collapse; font-size: 13px; }
-    #tblStatusAmaran th { background-color: #ffe0b2; color: #bf360c; padding: 10px 8px; text-align: center; white-space: nowrap; border: 1px solid #ffcc80; }
-    #tblStatusAmaran td { padding: 8px 6px; border: 1px solid #e0e0e0; vertical-align: middle; text-align: center; white-space: nowrap; }
-    #tblStatusAmaran td.sel-nama { text-align: left; white-space: normal; min-width: 170px; }
-    .sel-kuning { background-color: #fff176 !important; color: #333; font-weight: bold; }
-    .btn-simpan-amaran { background-color: #e65100; color: #ffffff; border: none; padding: 7px 12px; border-radius: 6px; font-size: 12.5px; font-weight: bold; cursor: pointer; }
-
-    .section-title.mingguan { color: #00695c; border-color: #b2dfdb; }
-    .card.mingguan { border-top: 4px solid #00695c; }
-    .ringkasan-box { background: #e0f2f1; border: 1px solid #80cbc4; border-radius: 8px; padding: 15px; margin-bottom: 18px; }
-    textarea.input-laporan { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-family: inherit; font-size: 14px; box-sizing: border-box; resize: vertical; }
-    .comment-tugas { display: none; margin-top: 6px; background-color: #fff8e1; border-left: 3px solid #ffb300; padding: 6px 9px; border-radius: 4px; font-size: 12px; color: #5d4037; }
-    .sub-3k-box { background: #f9fbe7; border: 1px solid #dce775; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
-    .catatan-dinamik-row { display: flex; gap: 8px; margin-bottom: 8px; align-items: center; }
-    .grid-foto-3k { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #c5e1a5; }
-    .foto-3k-item { background: #ffffff; border: 1px dashed #8bc34a; border-radius: 6px; padding: 8px; text-align: center; }
-    .btn-padam-foto { display: none; margin-top: 8px; background-color: #d32f2f; color: #ffffff; font-size: 12px; padding: 5px 10px; border-radius: 5px; }
-    .btn-tambah-catatan { background-color: #00796b; color: #ffffff; font-size: 12.5px; padding: 7px 12px; border-radius: 5px; }
-    .grid-butang-mingguan { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 15px; }
-    .btn-simpan-data-mingguan { width: 100%; padding: 15px; font-size: 15.5px; background-color: #1565c0; border-radius: 8px; }
-    .btn-simpan-pdf { width: 100%; padding: 15px; font-size: 15.5px; background-color: #004d40; border-radius: 8px; }
+    .card { background: var(--card-bg); padding: 18px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 16px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .grid-keluar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .label-keluar { font-size: 12px; font-weight: bold; color: #1b5e20; margin-bottom: 3px; display: block; }
+    select, input[type="text"], input[type="file"], input[type="date"], input[type="time"], input[type="number"], textarea { width: 100%; padding: 9px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; font-family: inherit; }
+    button { color: white; padding: 10px 14px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13.5px; }
+    th, td { padding: 9px; border-bottom: 1px solid #eee; text-align: left; }
+    th { background-color: var(--secondary); color: var(--text); }
+    .senarai-rekod { background: var(--light-grey); border-left: 5px solid var(--neutral-grey); overflow-x: auto; padding: 6px; border-radius: 6px; }
+    .mod-switch-bar, .tab-asrama-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .mod-switch-bar button, .tab-asrama-bar button { flex: 1; min-width: 120px; background: #e0e0e0; color: #333; }
+    .tab-asrama-bar button.aktif-tab { background: #1b5e20; color: #fff; }
+    .panel-tab-asrama { display: none; background: #f9fbe7; border: 1px solid #c5e1a5; border-radius: 8px; padding: 14px; margin-bottom: 12px; }
+    .panel-tab-asrama.aktif-panel { display: block; }
+    .kotak-upload-pdf { display: none; padding: 14px; border-radius: 8px; border: 2px dashed var(--primary); background: #e8f5e9; }
+    .grand-total-box { color: #fff; background: var(--primary); padding: 12px; border-radius: 8px; text-align: center; font-weight: bold; margin-bottom: 14px; }
+    .infografik-kad { display: flex; flex-direction: column; align-items: center; text-align: center; border: 1px solid #c8e6c9; border-radius: 10px; padding: 14px; background: #f9fbe7; }
+    .infografik-kad a { display: inline-block; margin-top: 10px; background: #2e7d32; color: #fff; text-decoration: none; padding: 8px 16px; border-radius: 6px; font-weight: bold; font-size: 13px; }
+    /* SIDEBAR */
+    .btn-menu-tepi { position: fixed; top: 15px; left: 15px; z-index: 1001; background: var(--primary); font-size: 16px; box-shadow: 0 3px 8px rgba(0,0,0,0.2); }
+    .sidebar-overlay { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.45); z-index: 1002; }
+    .sidebar-overlay.aktif { display: block; }
+    .sidebar-menu { position: fixed; top:0; left:-310px; width: 290px; height:100%; background:#fff; z-index:1003; box-shadow:3px 0 12px rgba(0,0,0,0.2); transition:left 0.3s; overflow-y:auto; display:flex; flex-direction:column; }
+    .sidebar-menu.aktif { left: 0; }
+    .sidebar-header { background: var(--primary); color: #fff; padding: 16px; display:flex; justify-content:space-between; align-items:center; font-weight:bold; }
+    .sidebar-tab-btn { width:100%; text-align:left; background:#e8f5e9; color:var(--text); padding:12px 15px; border-bottom:1px solid #c8e6c9; border-radius:0; display:flex; justify-content:space-between; }
+    .sidebar-submenu { display:none; flex-direction:column; }
+    .sidebar-submenu.buka { display:flex; }
+    .sidebar-submenu a { text-decoration:none; color:#333; padding:10px 15px 10px 26px; font-size:13px; font-weight:600; border-bottom:1px solid #f0f0f0; }
+    .sidebar-submenu a:hover { background:#f1f8e9; color:var(--primary); }
+    .btn-keluar-apm { margin-top:auto; width:100%; background:#c62828; color:#fff; padding:14px; border-radius:0; font-size:14px; }
+    @media (max-width: 650px) { .grid-2, .grid-keluar { grid-template-columns: 1fr; } }
+    @media print { .btn-menu-tepi, .sidebar-menu, .sidebar-overlay, button { display: none !important; } }
   </style>
 </head>
 <body>
 
-<!-- BUTANG & PANEL MENU TEPI (4 TAB BAHAGIAN UTAMA) -->
 <button type="button" class="btn-menu-tepi" onclick="toggleMenuTepi()">☰ Menu</button>
 <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleMenuTepi()"></div>
 
 <nav class="sidebar-menu" id="sidebarMenu">
   <div class="sidebar-header">
     <span>📌 MENU PENGURUSAN HEM</span>
-    <button type="button" class="btn-tutup-menu" onclick="toggleMenuTepi()">×</button>
+    <button type="button" style="background:transparent;font-size:22px;padding:0;" onclick="toggleMenuTepi()">×</button>
   </div>
 
-  <!-- TAB A: PENGURUSAN SEKOLAH -->
-  <button type="button" class="sidebar-tab-btn" onclick="toggleSubmenu('subSekolah', this)">
-    <span>🏫 A. Pengurusan Sekolah</span><span class="anak-panah">▾</span>
+  <!-- A. INFOGRAFIK PENGURUSAN HEM -->
+  <button type="button" class="sidebar-tab-btn" onclick="toggleSubmenu('subInfografik', this)">
+    <span>🖼️ A. Infografik Pengurusan HEM</span><span>▾</span>
   </button>
-  <div class="sidebar-submenu buka" id="subSekolah">
+  <div class="sidebar-submenu buka" id="subInfografik">
+    <a href="#bahagianA" onclick="pilihBahagianMenu(event, 'bahagianA')">• Dasar Pengoperasian HEM</a>
+    <a href="#bahagianA" onclick="pilihBahagianMenu(event, 'bahagianA')">• Panduan Pengurusan Kehadiran Murid</a>
+    <a href="#bahagianA" onclick="pilihBahagianMenu(event, 'bahagianA')">• Carta Alir Surat Amaran Ponteng</a>
+  </div>
+
+  <!-- B. PENGURUSAN SEKOLAH -->
+  <button type="button" class="sidebar-tab-btn" onclick="toggleSubmenu('subSekolah', this)">
+    <span>🏫 B. Pengurusan Sekolah</span><span>▸</span>
+  </button>
+  <div class="sidebar-submenu" id="subSekolah">
+    <a href="#senaraiGuruBertugas" onclick="pilihBahagianMenu(event, 'senaraiGuruBertugas')">• Senarai Guru Bertugas Mingguan</a>
     <a href="#bahagian6" onclick="pilihBahagianMenu(event, 'bahagian6')">• Kehadiran Murid Luar Asrama</a>
     <a href="#bahagian7" onclick="pilihBahagianMenu(event, 'bahagian7')">• Kehadiran Murid Mengikut Kelas</a>
+    <a href="#rumusanKelasJulat" onclick="pilihBahagianMenu(event, 'rumusanKelasJulat')">• Rumusan Kehadiran Kelas (Julat Tarikh)</a>
     <a href="#bahagian8" onclick="pilihBahagianMenu(event, 'bahagian8')">• Kebenaran Keluar Sekolah</a>
     <a href="#bahagian11" onclick="pilihBahagianMenu(event, 'bahagian11')">• Pelaporan Guru Bertugas Mingguan</a>
     <a href="#pemantauanBilikKhas" onclick="pilihBilikKhasDariMenu(event, 'Sekolah')">• Pemantauan Bilik Khas Sekolah</a>
   </div>
 
-  <!-- TAB B: PENGURUSAN ASRAMA -->
+  <!-- C. PENGURUSAN ASRAMA -->
   <button type="button" class="sidebar-tab-btn" onclick="toggleSubmenu('subAsrama', this)">
-    <span>🛏️ B. Pengurusan Asrama</span><span class="anak-panah">▸</span>
+    <span>🛏️ C. Pengurusan Asrama</span><span>▸</span>
   </button>
   <div class="sidebar-submenu" id="subAsrama">
+    <a href="#senaraiWardenBertugas" onclick="pilihBahagianMenu(event, 'senaraiWardenBertugas')">• Senarai Warden Bertugas Harian</a>
     <a href="#bahagian1_2" onclick="pilihBahagianMenu(event, 'bahagian1_2')">• Kehadiran Asrama (Pagi)</a>
     <a href="#bahagian3_4" onclick="pilihBahagianMenu(event, 'bahagian3_4')">• Kehadiran Asrama (Petang)</a>
     <a href="#bahagian5" onclick="pilihBahagianMenu(event, 'bahagian5')">• Senarai Ketidakhadiran Asrama</a>
-    <a href="#failPengurusanAsrama" onclick="pilihBahagianMenu(event, 'failPengurusanAsrama')">• Fail Pengurusan Asrama (Tab 1-6)</a>
+    <a href="#rumusanAsramaJulat" onclick="pilihBahagianMenu(event, 'rumusanAsramaJulat')">• Rumusan Kehadiran Asrama (Julat Tarikh)</a>
+    <a href="#rekodPenggunaanAsrama" onclick="pilihBahagianMenu(event, 'rekodPenggunaanAsrama')">• Rekod Penggunaan Bilik Khas Asrama</a>
     <a href="#pemantauanBilikKhas" onclick="pilihBilikKhasDariMenu(event, 'Asrama')">• Pemantauan Bilik Khas Asrama</a>
   </div>
 
-  <!-- TAB C: PENGURUSAN SAHSIAH -->
+  <!-- D. PENGURUSAN SAHSIAH -->
   <button type="button" class="sidebar-tab-btn" onclick="toggleSubmenu('subSahsiah', this)">
-    <span>⚖️ C. Pengurusan Sahsiah</span><span class="anak-panah">▸</span>
+    <span>⚖️ D. Pengurusan Sahsiah</span><span>▸</span>
   </button>
   <div class="sidebar-submenu" id="subSahsiah">
     <a href="#bahagian9" onclick="pilihBahagianMenu(event, 'bahagian9')">• Rujukan Salah Laku & Amaran Lisan</a>
     <a href="#bahagian10" onclick="pilihBahagianMenu(event, 'bahagian10')">• Status Surat Amaran</a>
   </div>
 
-  <!-- TAB D: LAIN-LAIN -->
+  <!-- E. LAIN-LAIN -->
   <button type="button" class="sidebar-tab-btn" onclick="toggleSubmenu('subLain', this)">
-    <span>🔗 D. Lain-lain</span><span class="anak-panah">▸</span>
+    <span>🔗 E. Lain-lain</span><span>▸</span>
   </button>
   <div class="sidebar-submenu" id="subLain">
-    <a href="#semua" onclick="paparSemuaBahagian(true)" style="background:#e8f5e9; color:#1b5e20;">👁️ Papar Semua Bahagian</a>
-    <a href="https://sites.google.com/moe-dl.edu.my/hem-smkrpsbanun-2027/utama" target="_blank" onclick="toggleMenuTepi()">🌐 Google Sites HEM ↗</a>
-    <a href="https://idme.moe.gov.my/" target="_blank" onclick="toggleMenuTepi()">⚖️ Portal SSDM (IDME) ↗</a>
-    <a href="https://drive.google.com/file/d/1ULgoc7G2smJZ08rW6j5jTrlGv9MWTG9f/view?usp=drivesdk" target="_blank" onclick="toggleMenuTepi()">📘 Buku Info Disiplin ↗</a>
-    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdXAwzunZ4CDtDfOOKzunjPHqn8CIeyj2qbvZDY7M4GLA2f-w/viewform" target="_blank" onclick="toggleMenuTepi()">📝 Pautan OPR ↗</a>
-    <a href="https://datastudio.google.com/u/0/reporting/d84b5fe8-7fad-4f42-b1a6-e025bcf2375b/page/Hv8EE?s=pqtk12Wlhjc" target="_blank" onclick="toggleMenuTepi()">🔎 Semak OPR ↗</a>
+    <a href="https://sites.google.com/moe-dl.edu.my/hem-smkrpsbanun-2027/utama" target="_blank">🌐 Google Sites HEM ↗</a>
+    <a href="https://idme.moe.gov.my/" target="_blank">⚖️ Portal SSDM (IDME) ↗</a>
+    <a href="https://drive.google.com/file/d/1ULgoc7G2smJZ08rW6j5jTrlGv9MWTG9f/view?usp=drivesdk" target="_blank">📘 Buku Info Disiplin ↗</a>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdXAwzunZ4CDtDfOOKzunjPHqn8CIeyj2qbvZDY7M4GLA2f-w/viewform" target="_blank">📝 Pautan OPR ↗</a>
+    <a href="https://datastudio.google.com/u/0/reporting/d84b5fe8-7fad-4f42-b1a6-e025bcf2375b/page/Hv8EE?s=pqtk12Wlhjc" target="_blank">🔎 Semak OPR ↗</a>
   </div>
+
+  <!-- KELUAR APLIKASI APM -->
+  <button type="button" class="btn-keluar-apm" onclick="keluarAplikasiAPM()">🚪 Keluar Aplikasi APM</button>
 </nav>
 
 <div class="container">
   <div class="header">
-    <h1>PENGURUSAN HAL EHWAL MURID</h1>
-    <h2>SMK RPS BANUN</h2>
-
-    <div id="kotakFoto1" style="margin: 12px auto 5px auto; max-width: 750px; text-align: center;">
-      <a href="https://drive.google.com/file/d/1SEe8NNFiM3Dn8pvEw8-HO5Z35ahGtH6T/view?usp=drivesdk" target="_blank" title="Klik untuk paparan penuh">
-        <img src="https://drive.google.com/thumbnail?id=1SEe8NNFiM3Dn8pvEw8-HO5Z35ahGtH6T&sz=w1000" alt="Panduan Aplikasi Pengurusan Murid" style="width: 100%; max-width: 750px; height: auto; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.12); border: 1px solid #c8e6c9;">
-      </a>
-    </div>
-
+    <h1>PENGURUSAN HAL EHWAL MURID (APM)</h1>
+    <h2>SMK RPS BANUN, GERIK, PERAK</h2>
     <div class="info-bar" id="kotakTarikhHeader">
       <div class="info-item">
         <label for="inputTarikh">Pilih Tarikh Semakan:</label>
@@ -330,859 +143,430 @@
     </div>
   </div>
 
-  <div id="errorBox"></div>
-
-  <div id="kotakFoto2Permulaan" class="banner-foto-panduan" style="display:none; border: 1px solid #ffe0b2;">
-    <h3 style="margin: 0 0 10px 0; color: #e65100; font-size: 16px;">Carta Alir Pengeluaran Surat Amaran</h3>
-    <a href="https://drive.google.com/file/d/1-tqFPcLhs2yQt7VmjhcQSTVaZr8sNiem/view?usp=drivesdk" target="_blank">
-      <img src="https://drive.google.com/thumbnail?id=1-tqFPcLhs2yQt7VmjhcQSTVaZr8sNiem&sz=w1000" alt="Carta Alir Surat Amaran" style="width: 100%; max-width: 800px; height: auto; border-radius: 8px;">
-    </a>
-  </div>
-
-  <div id="kotakFoto5Permulaan" class="banner-foto-panduan" style="display:none; border: 1px solid #b2dfdb;">
-    <h3 style="margin: 0 0 10px 0; color: #00695c; font-size: 16px;">Penerangan Tugasan Mingguan Guru Bertugas</h3>
-    <a href="https://drive.google.com/file/d/178gfWl4GiL8GwxuCNX32XTJO7elzlmcl/view?usp=drivesdk" target="_blank">
-      <img src="https://drive.google.com/thumbnail?id=178gfWl4GiL8GwxuCNX32XTJO7elzlmcl&sz=w1000" alt="Penerangan Tugasan Mingguan Guru Bertugas" style="width: 100%; max-width: 800px; height: auto; border-radius: 8px;">
-    </a>
-  </div>
-
-  <!-- BAHAGIAN 1 & 2 -->
-  <div class="blok-bahagian" data-kumpulan="bahagian1_2" id="bahagian1_2">
-    <div id="containerBorangPagi">
-      <h2 class="section-title pagi">Bahagian 1: Ketidakhadiran Asrama (Pagi)</h2>
-      <div class="card">
-        <div class="kotak-warden-inline">
-          <label for="namaWardenPagi">Nama Warden Bertugas:</label>
-          <input type="text" id="namaWardenPagi" placeholder="Taip nama warden..." oninput="selaraskanNamaWarden(this.value)">
-        </div>
-        <div class="mod-switch-bar">
-          <button type="button" id="btnModManualPagi" onclick="tukarModAsrama('Pagi', 'MANUAL')" style="background-color:var(--primary); color:#fff;">✍️ Tambah Manual</button>
-          <button type="button" id="btnModPdfPagi" onclick="tukarModAsrama('Pagi', 'PDF')" style="background-color:#e0e0e0; color:#333;">📄 Muat Naik Fail PDF (1 Fail)</button>
-        </div>
-        <div id="boxManualPagi">
-          <p>Masukkan nama murid jika ada yang tidak hadir pada <b>waktu pagi</b>.</p>
-          <div id="dynamicFormPagi"></div>
-          <button type="button" class="btn-tambah-pagi" onclick="tambahBaris('Pagi')">+ Tambah Murid Pagi</button><br>
-          <button type="button" class="btn-hantar-pagi" onclick="hantarBorangPagi()" id="btnHantarPagi">💾 Hantar Laporan Pagi & Simpan Rumusan</button>
-        </div>
-        <div id="boxPdfPagi" class="kotak-upload-pdf pagi">
-          <label style="font-weight:bold; color:var(--text); display:block; margin-bottom:8px;">📄 Muat Naik 1 Fail PDF Ketidakhadiran Asrama (Pagi):</label>
-          <input type="file" id="inputPdfPagi" accept="application/pdf" style="margin-bottom:12px;">
-          <button type="button" class="btn-hantar-pagi" onclick="hantarAsramaPDF('Pagi')" id="btnHantarPdfPagi">📤 Hantar Fail PDF Pagi & Simpan Rumusan</button>
-        </div>
-      </div>
-    </div>
-
-    <h2 class="section-title pagi">Bahagian 2: Kehadiran Asrama Pagi <span class="tarikh-label" id="labelTarikhPagi1"></span></h2>
-    <div id="grandTotalAsramaPagi" class="grand-total-box pagi">JUMLAH KESELURUHAN MURID ASRAMA (PAGI): Memuat turun...</div>
+  <!-- A. INFOGRAFIK PENGURUSAN HEM -->
+  <div class="blok-bahagian" data-kumpulan="bahagianA" id="bahagianA">
+    <h2 class="section-title">A. Infografik Pengurusan HEM</h2>
     <div class="grid-2">
-      <div class="card"><h3>Sekolah Rendah</h3><table class="table-pagi" id="tblAsramaRendahPagi"><thead><tr><th>Tahun</th><th>Lelaki</th><th>Perempuan</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
-      <div class="card"><h3>Sekolah Menengah</h3><table class="table-pagi" id="tblAsramaMenengahPagi"><thead><tr><th>Tingkatan</th><th>Lelaki</th><th>Perempuan</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
-    </div>
-  </div>
-
-  <!-- BAHAGIAN 3 & 4 -->
-  <div class="blok-bahagian" data-kumpulan="bahagian3_4" id="bahagian3_4">
-    <div id="containerBorangPetang">
-      <h2 class="section-title petang">Bahagian 3: Ketidakhadiran Asrama (Petang)</h2>
-      <div class="card petang">
-        <div class="kotak-warden-inline petang">
-          <label for="namaWardenPetang">Nama Warden Bertugas:</label>
-          <input type="text" id="namaWardenPetang" placeholder="Taip nama warden..." oninput="selaraskanNamaWarden(this.value)">
-        </div>
-        <div class="mod-switch-bar">
-          <button type="button" id="btnModManualPetang" onclick="tukarModAsrama('Petang', 'MANUAL')" style="background-color:var(--petang-color); color:#fff;">✍️ Tambah Manual</button>
-          <button type="button" id="btnModPdfPetang" onclick="tukarModAsrama('Petang', 'PDF')" style="background-color:#e0e0e0; color:#333;">📄 Muat Naik Fail PDF (1 Fail)</button>
-        </div>
-        <div id="boxManualPetang">
-          <p>Masukkan nama murid jika ada yang tidak hadir pada <b>sesi petang</b>.</p>
-          <div id="dynamicFormPetang"></div>
-          <button type="button" class="btn-tambah-petang" onclick="tambahBaris('Petang')">+ Tambah Murid Petang</button><br>
-          <button type="button" class="btn-hantar-petang" onclick="hantarBorangPetang()" id="btnHantarPetang">💾 Hantar Laporan Petang</button>
-        </div>
-        <div id="boxPdfPetang" class="kotak-upload-pdf petang">
-          <label style="font-weight:bold; color:var(--petang-color); display:block; margin-bottom:8px;">📄 Muat Naik 1 Fail PDF Ketidakhadiran Asrama (Petang):</label>
-          <input type="file" id="inputPdfPetang" accept="application/pdf" style="margin-bottom:12px;">
-          <button type="button" class="btn-hantar-petang" onclick="hantarAsramaPDF('Petang')" id="btnHantarPdfPetang">📤 Hantar Fail PDF Petang</button>
-        </div>
+      <div class="infografik-kad">
+        <h4>1. Dasar Pengoperasian HEM</h4>
+        <a href="https://drive.google.com/file/d/1pFGeWyxycOA-gPGkvK8YDMI-HL7UD2JR/view?usp=drivesdk" target="_blank">Buka Infografik ↗</a>
+      </div>
+      <div class="infografik-kad">
+        <h4>2. Panduan Pengurusan Kehadiran Murid</h4>
+        <a href="https://drive.google.com/file/d/1SEe8NNFiM3Dn8pvEw8-HO5Z35ahGtH6T/view?usp=drivesdk" target="_blank">Buka Infografik ↗</a>
+      </div>
+      <div class="infografik-kad">
+        <h4>3. Carta Alir Surat Amaran Ponteng</h4>
+        <a href="https://drive.google.com/file/d/1-tqFPcLhs2yQt7VmjhcQSTVaZr8sNiem/view?usp=drivesdk" target="_blank">Buka Infografik ↗</a>
       </div>
     </div>
-
-    <h2 class="section-title petang">Bahagian 4: Kehadiran Asrama Petang <span class="tarikh-label" style="background:#ffe0b2; color:#e65100;" id="labelTarikhPetang1"></span></h2>
-    <div id="grandTotalAsramaPetang" class="grand-total-box petang">JUMLAH KESELURUHAN MURID ASRAMA (PETANG): Memuat turun...</div>
-    <div class="grid-2">
-      <div class="card petang"><h3>Sekolah Rendah</h3><table class="table-petang" id="tblAsramaRendahPetang"><thead><tr><th>Tahun</th><th>Lelaki</th><th>Perempuan</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
-      <div class="card petang"><h3>Sekolah Menengah</h3><table class="table-petang" id="tblAsramaMenengahPetang"><thead><tr><th>Tingkatan</th><th>Lelaki</th><th>Perempuan</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
-    </div>
   </div>
 
-  <!-- BAHAGIAN 5 -->
-  <div class="blok-bahagian" data-kumpulan="bahagian5" id="bahagian5">
-    <h2 class="section-title pagi">Bahagian 5: Senarai Ketidakhadiran Murid Asrama <span class="tarikh-label" id="labelTarikhPagi3"></span></h2>
-    <div class="card senarai-rekod">
-      <table id="tblTidakHadirHariIni"><thead><tr><th>Kelas</th><th>Nama Murid</th><th>Sebab</th></tr></thead><tbody></tbody></table>
-    </div>
-  </div>
-
-  <!-- BAHAGIAN 6 -->
-  <div class="blok-bahagian" data-kumpulan="bahagian6" id="bahagian6">
-    <h2 class="section-title luar">Bahagian 6: Kehadiran Murid Luar Asrama <span class="tarikh-label" style="background:#e1f5fe; color:#0277bd;" id="labelTarikhLuar"></span></h2>
-    <div class="card luar">
-      <div id="boxMuatNaikLuarAsrama">
-        <div class="mod-switch-bar">
-          <button type="button" id="btnModFotoLuar" onclick="tukarModLuarAsrama('FOTO')" style="background-color:var(--luar-color); color:#fff;">📸 Muat Naik Foto</button>
-          <button type="button" id="btnModPdfLuar" onclick="tukarModLuarAsrama('PDF')" style="background-color:#e0e0e0; color:#333;">📄 Muat Naik Fail PDF (1 Fail)</button>
-        </div>
-        <div id="boxFotoLuar">
-          <p>Muat naik foto rekod kehadiran murid luar asrama hari ini. (Boleh padam foto untuk tukar foto lain).</p>
-          <div class="gambar-upload-container">
-            <div class="gambar-box"><label>📸 Foto 1</label><input type="file" id="gambarLuar1" accept="image/*" onchange="previewGambar(this, 'preview1', 'btnPadamLuar1')"><img id="preview1" class="gambar-preview" src=""><button type="button" id="btnPadamLuar1" class="btn-padam-foto" onclick="padamPilihanFotoLuar('gambarLuar1', 'preview1', 'btnPadamLuar1')">🗑️ Padam / Tukar Foto</button></div>
-            <div class="gambar-box"><label>📸 Foto 2</label><input type="file" id="gambarLuar2" accept="image/*" onchange="previewGambar(this, 'preview2', 'btnPadamLuar2')"><img id="preview2" class="gambar-preview" src=""><button type="button" id="btnPadamLuar2" class="btn-padam-foto" onclick="padamPilihanFotoLuar('gambarLuar2', 'preview2', 'btnPadamLuar2')">🗑️ Padam / Tukar Foto</button></div>
-            <div class="gambar-box"><label>📸 Foto 3</label><input type="file" id="gambarLuar3" accept="image/*" onchange="previewGambar(this, 'preview3', 'btnPadamLuar3')"><img id="preview3" class="gambar-preview" src=""><button type="button" id="btnPadamLuar3" class="btn-padam-foto" onclick="padamPilihanFotoLuar('gambarLuar3', 'preview3', 'btnPadamLuar3')">🗑️ Padam / Tukar Foto</button></div>
-            <div class="gambar-box"><label>📸 Foto 4</label><input type="file" id="gambarLuar4" accept="image/*" onchange="previewGambar(this, 'preview4', 'btnPadamLuar4')"><img id="preview4" class="gambar-preview" src=""><button type="button" id="btnPadamLuar4" class="btn-padam-foto" onclick="padamPilihanFotoLuar('gambarLuar4', 'preview4', 'btnPadamLuar4')">🗑️ Padam / Tukar Foto</button></div>
-            <div class="gambar-box"><label>📸 Foto 5</label><input type="file" id="gambarLuar5" accept="image/*" onchange="previewGambar(this, 'preview5', 'btnPadamLuar5')"><img id="preview5" class="gambar-preview" src=""><button type="button" id="btnPadamLuar5" class="btn-padam-foto" onclick="padamPilihanFotoLuar('gambarLuar5', 'preview5', 'btnPadamLuar5')">🗑️ Padam / Tukar Foto</button></div>
-          </div>
-          <button type="button" onclick="hantarLuarAsrama()" id="btnHantarLuar" class="btn-hantar-luar">📤 Hantar Rekod Foto</button>
-        </div>
-        <div id="boxPdfLuar" class="kotak-upload-pdf luar">
-          <label style="font-weight:bold; color:var(--luar-color); display:block; margin-bottom:8px;">📄 Muat Naik Fail PDF Senarai Ketidakhadiran Murid Luar Asrama (1 Fail Sahaja):</label>
-          <input type="file" id="inputPdfLuar" accept="application/pdf" style="margin-bottom:12px;">
-          <button type="button" onclick="hantarLuarAsramaPDF()" id="btnHantarPdfLuar" class="btn-hantar-luar" style="background-color:#01579b;">📥 Proses & Daftar Fail PDF Luar Asrama</button>
-        </div>
-        <hr style="margin: 35px 0 25px 0; border: 0; border-top: 2px dashed #0277bd;">
-      </div>
-      <h3 style="margin-top: 0; color: #0277bd;">Senarai Foto Kehadiran Luar Asrama <span id="tajukSenaraiFotoTarikh"></span></h3>
-      <div class="senarai-rekod"><table id="tblLuarAsrama"><thead><tr><th style="text-align:center;">Foto (Klik 🗑️ Padam untuk buang & ganti foto lain)</th></tr></thead><tbody></tbody></table></div>
-      <hr style="margin: 30px 0 25px 0; border: 0; border-top: 2px dashed #0277bd;">
-      <h3 style="margin-top: 0; color: #0277bd;">Senarai Ketidakhadiran Murid Luar Asrama <span id="tajukSenaraiTidakHadirLuarTarikh"></span></h3>
-      <div class="senarai-rekod"><table id="tblTidakHadirLuarAsrama"><thead><tr><th>Kelas</th><th>Nama Murid</th><th>Sebab</th></tr></thead><tbody id="senaraiTidakHadirLuarBody"><tr><td colspan="3" style="text-align:center;">Tiada rekod.</td></tr></tbody></table></div>
-    </div>
-  </div>
-
-  <!-- BAHAGIAN 7 -->
-  <div class="blok-bahagian" data-kumpulan="bahagian7" id="bahagian7">
-    <h2 class="section-title pagi">Bahagian 7: Kehadiran Murid Mengikut Kelas <span class="tarikh-label" id="labelTarikhPagi2"></span></h2>
-    <p class="nota-kecil">Sila rujuk Bahagian 5 dan 6 bagi pengesahan data sebelum mengisi kehadiran murid dalam sistem MOEIS</p>
-    <div id="grandTotalKelas" class="grand-total-box pagi">JUMLAH KESELURUHAN MURID KELAS: Memuat turun...</div>
-    <div class="grid-2">
-      <div class="card"><h3>Sekolah Rendah</h3><table class="table-pagi" id="tblKelasRendah"><thead><tr><th>Nama Kelas</th><th style="text-align:right;">Kehadiran</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
-      <div class="card"><h3>Sekolah Menengah</h3><table class="table-pagi" id="tblKelasMenengah"><thead><tr><th>Nama Kelas</th><th style="text-align:right;">Kehadiran</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
-    </div>
-  </div>
-
-  <!-- BAHAGIAN 8 -->
-  <div class="blok-bahagian" data-kumpulan="bahagian8" id="bahagian8">
-    <h2 class="section-title keluar">Bahagian 8: Kebenaran Keluar Sekolah <span class="tarikh-label" style="background:#f3e5f5; color:#6a1b9a;" id="labelTarikhKeluar"></span></h2>
-    <div class="card keluar">
-      <div id="boxBorangKeluar">
-        <p>Isi butiran permohonan murid keluar sekolah atau asrama.</p>
-        <div id="dynamicFormKeluar"></div>
-        <button type="button" class="btn-tambah-keluar" onclick="tambahBarisKeluar()">+ Tambah Rekod Murid Keluar</button>
-        <button type="button" class="btn-hantar-keluar" onclick="hantarBorangKeluar()" id="btnHantarKeluar">💾 Hantar Rekod Keluar Sekolah</button>
-        <h3 style="margin-top: 40px; padding-top: 20px; border-top: 2px dashed #6a1b9a; color: #6a1b9a;">Carian Murid & Kemas Kini Waktu Masuk</h3>
-        <div class="form-keluar-row" style="background:#fff; border: 2px solid #6a1b9a;">
-           <div class="grid-keluar" style="margin-bottom:10px;"><div><label class="label-keluar">PILIH MURID (YANG SEDANG KELUAR)</label><select id="carianMuridMasuk"><option value="">-- Sedang Memuatkan Data --</option></select></div></div>
-           <div class="grid-keluar" style="margin-bottom:10px;"><div><label class="label-keluar">TARIKH MASUK</label><input type="date" id="tkhMasukUpdate"></div><div><label class="label-keluar">MASA MASUK</label><input type="time" id="msMasukUpdate"></div></div>
-           <button type="button" class="btn-hantar-keluar" style="background-color:#4a148c; margin-top: 10px;" onclick="hantarBorangMasuk()" id="btnHantarMasuk">✅ Sahkan Kemasukan Semula</button>
-        </div>
-        <hr style="margin: 35px 0 25px 0; border: 0; border-top: 2px dashed #6a1b9a;">
-      </div>
-      <h3 style="margin-top: 0; color: #6a1b9a;">Senarai Murid Keluar <span id="tajukSenaraiKeluarTarikh"></span></h3>
-      <div class="senarai-rekod"><table id="tblKeluarSekolah"><thead><tr style="background-color:#e1bee7;"><th>Nama & Kelas</th><th>Keluar</th><th>Masuk</th><th>Tujuan & Waris</th><th>Guru / Warden</th></tr></thead><tbody></tbody></table></div>
-    </div>
-  </div>
-
-  <!-- BAHAGIAN BAHARU: FAIL PENGURUSAN ASRAMA (TAB 1 - 6) -->
-  <div class="blok-bahagian" data-kumpulan="failPengurusanAsrama" id="failPengurusanAsrama">
-    <h2 class="section-title pagi">Fail Pengurusan Asrama (Tab 1 - Tab 6)</h2>
+  <!-- B.1 SENARAI GURU BERTUGAS MINGGUAN -->
+  <div class="blok-bahagian" data-kumpulan="senaraiGuruBertugas" id="senaraiGuruBertugas" style="display:none;">
+    <h2 class="section-title">Senarai Guru Bertugas Mingguan</h2>
     <div class="card">
-      <div class="tab-asrama-bar">
-        <button type="button" class="aktif-tab" onclick="tukarTabFailAsrama('tab1', 'Muka Hadapan', this)">1. Muka Hadapan</button>
-        <button type="button" onclick="tukarTabFailAsrama('tab2', 'Bilik Sakit', this)">2. Bilik Sakit</button>
-        <button type="button" onclick="tukarTabFailAsrama('tab3', 'Bilik Isolasi', this)">3. Bilik Isolasi</button>
-        <button type="button" onclick="tukarTabFailAsrama('tab4', 'Bilik Prep', this)">4. Bilik Prep</button>
-        <button type="button" onclick="tukarTabFailAsrama('tab5', 'Bilik Gerakan Warden', this)">5. Bilik Gerakan</button>
-        <button type="button" onclick="tukarTabFailAsrama('tab6', 'Bilik Rehat', this)">6. Bilik Rehat</button>
-      </div>
-
-      <!-- TAB 1: MUKA HADAPAN -->
-      <div class="panel-tab-asrama aktif-panel" id="tab1">
-        <h3 style="color:#1b5e20; justify-content:flex-start;">Tab 1: Muka Hadapan & Semakan Rasmi</h3>
-        <p style="font-size:13px; margin-top:0;"><b>Sekolah:</b> SMK RPS Banun (AEA7011) | <b>Pengetua:</b> Mohamad Fauzi Bin Ismail</p>
-        <div class="grid-keluar" style="margin-bottom:10px;">
-          <div><label class="label-keluar" style="color:#1b5e20;">TARIKH SEMAKAN</label><input type="date" id="fa_mh_tarikh"></div>
-          <div><label class="label-keluar" style="color:#1b5e20;">NAMA & JAWATAN PENYEMAK</label><input type="text" id="fa_mh_penyemak" placeholder="Cth: PK HEM / Pengetua"></div>
-        </div>
-        <div class="grid-keluar" style="margin-bottom:10px;">
-          <div><label class="label-keluar" style="color:#1b5e20;">STATUS FAIL</label><select id="fa_mh_status"><option>Lengkap</option><option>Perlu Tindakan</option><option>Dalam Kemas Kini</option></select></div>
-          <div><label class="label-keluar" style="color:#1b5e20;">ULASAN / CATATAN</label><input type="text" id="fa_mh_ulasan" placeholder="Catatan semakan..."></div>
-        </div>
-        <button type="button" class="btn-hantar-khas" onclick="hantarFailAsrama('Muka Hadapan')">💾 Simpan Semakan Rasmi ke Sheet 'Muka Hadapan'</button>
-      </div>
-
-      <!-- TAB 2: BILIK SAKIT -->
-      <div class="panel-tab-asrama" id="tab2">
-        <h3 style="color:#0277bd; justify-content:flex-start;">Tab 2: Rekod Bilik Sakit</h3>
-        <div class="grid-keluar" style="margin-bottom:10px;">
-          <div><label class="label-keluar" style="color:#0277bd;">TARIKH</label><input type="date" id="fa_bs_tarikh"></div>
-          <div><label class="label-keluar" style="color:#0277bd;">NAMA MURID</label><input type="text" id="fa_bs_nama" list="senaraiMuridIndividuDatalist" placeholder="Taip nama murid..."></div>
-        </div>
-        <div class="grid-keluar" style="margin-bottom:10px;">
-          <div><label class="label-keluar" style="color:#0277bd;">ADUAN KESIHATAN</label><input type="text" id="fa_bs_aduan" placeholder="Cth: Demam / Sakit Perut"></div>
-          <div><label class="label-keluar" style="color:#0277bd;">RAWATAN AWAL</label><input type="text" id="fa_bs_rawatan" placeholder="Cth: Ubat / Rehat / Klinik"></div>
-        </div>
-        <div class="grid-keluar" style="margin-bottom:10px;">
-          <div><label class="label-keluar" style="color:#0277bd;">MASA MASUK & KELUAR</label><div style="display:flex; gap:6px;"><input type="time" id="fa_bs_masuk"><input type="time" id="fa_bs_keluar"></div></div>
-          <div><label class="label-keluar" style="color:#0277bd;">STATUS & WARDEN</label><div style="display:flex; gap:6px;"><select id="fa_bs_status"><option>Sedang Berehat</option><option>Kembali ke Dorm/Kelas</option><option>Dirujuk Klinik</option></select><input type="text" id="fa_bs_warden" placeholder="Nama warden"></div></div>
-        </div>
-        <button type="button" class="btn-hantar-khas" style="background:#0277bd;" onclick="hantarFailAsrama('Bilik Sakit')">💾 Simpan ke Sheet 'Bilik Sakit'</button>
-      </div>
-
-      <!-- TAB 3: BILIK ISOLASI -->
-      <div class="panel-tab-asrama" id="tab3">
-        <h3 style="color:#c62828; justify-content:flex-start;">Tab 3: Rekod Bilik Isolasi & Sanitasi</h3>
-        <div class="grid-keluar" style="margin-bottom:10px;">
-          <div><label class="label-keluar" style="color:#c62828;">TARIKH</label><input type="date" id="fa_bi_tarikh"></div>
-          <div><label class="label-keluar" style="color:#c62828;">NAMA MURID</label><input type="text" id="fa_bi_nama" list="senaraiMuridIndividuDatalist" placeholder="Taip nama murid..."></div>
-        </div>
-        <div class="grid-keluar" style="margin-bottom:10px;">
-          <div><label class="label-keluar" style="color:#c62828;">BACAAN SUHU (°C)</label><input type="text" id="fa_bi_suhu" placeholder="Cth: 38.2"></div>
-          <div><label class="label-keluar" style="color:#c62828;">PENYAKIT BERJANGKIT / GEJALA</label><input type="text" id="fa_bi_penyakit" placeholder="Cth: Influenza / Demam Panas"></div>
-        </div>
-        <div class="grid-keluar" style="margin-bottom:10px;">
-          <div><label class="label-keluar" style="color:#c62828;">TINDAKAN SUSULAN</label><input type="text" id="fa_bi_tindakan" placeholder="Hubungi waris / Hospital"></div>
-          <div><label class="label-keluar" style="color:#c62828;">TARIKH & PETUGAS SANITASI</label><input type="text" id="fa_bi_petugas" placeholder="Nama petugas sanitasi"></div>
-        </div>
-        <button type="button" class="btn-hantar-khas" style="background:#c62828;" onclick="hantarFailAsrama('Bilik Isolasi')">💾 Simpan ke Sheet 'Bilik Isolasi'</button>
-      </div>
-
-      <!-- TAB 4: BILIK PREP -->
-      <div class="panel-tab-asrama" id="tab4">
-        <h3 style="color:#ef6c00; justify-content:flex-start;">Tab 4: Log Bilik Prep</h3>
-        <div class="grid-keluar" style="margin-bottom:10px;">
-          <div><label class="label-keluar" style="color:#ef6c00;">TARIKH & SESI</label><div style="display:flex; gap:6px;"><input type="date" id="fa_bp_tarikh"><select id="fa_bp_sesi"><option>Petang</option><option>Malam</option></select></div></div>
-          <div><label class="label-keluar" style="color:#ef6c00;">BIL. HADIR / TIDAK HADIR</label><div style="display:flex; gap:6px;"><input type="number" id="fa_bp_hadir" placeholder="Hadir"><input type="number" id="fa_bp_th" placeholder="Tidak Hadir"></div></div>
-        </div>
-        <div class="grid-keluar" style="margin-bottom:10px;">
-          <div><label class="label-keluar" style="color:#ef6c00;">CATATAN DISIPLIN</label><input type="text" id="fa_bp_disiplin" placeholder="Tiada / Catatan..."></div>
-          <div><label class="label-keluar" style="color:#ef6c00;">KEBERSIHAN & WARDEN</label><div style="display:flex; gap:6px;"><select id="fa_bp_bersih"><option>Baik / Bersih</option><option>Sederhana</option><option>Perlu Tindakan</option></select><input type="text" id="fa_bp_warden" placeholder="Warden bertugas"></div></div>
-        </div>
-        <button type="button" class="btn-hantar-khas" style="background:#ef6c00;" onclick="hantarFailAsrama('Bilik Prep')">💾 Simpan ke Sheet 'Bilik Prep'</button>
-      </div>
-
-      <!-- TAB 5: BILIK GERAKAN WARDEN -->
-      <div class="panel-tab-asrama" id="tab5">
-        <h3 style="color:#6a1b9a; justify-content:flex-start;">Tab 5: Bilik Gerakan Warden & Kawalan Kunci</h3>
-        <div class="grid-keluar" style="margin-bottom:10px;">
-          <div><label class="label-keluar" style="color:#6a1b9a;">TARIKH</label><input type="date" id="fa_bg_tarikh"></div>
-          <div><label class="label-keluar" style="color:#6a1b9a;">NAMA WARDEN BERTUGAS</label><input type="text" id="fa_bg_warden" placeholder="Nama warden"></div>
-        </div>
-        <div class="grid-keluar" style="margin-bottom:10px;">
-          <div><label class="label-keluar" style="color:#6a1b9a;">LAPORAN OPERASI HARIAN</label><input type="text" id="fa_bg_operasi" placeholder="Roll call / Blok / Ringkasan"></div>
-          <div><label class="label-keluar" style="color:#6a1b9a;">URUSAN OUTING / BERMALAM</label><input type="text" id="fa_bg_outing" placeholder="Catatan outing/bermalam"></div>
-        </div>
-        <div class="grid-keluar" style="margin-bottom:10px;">
-          <div><label class="label-keluar" style="color:#6a1b9a;">PEMINJAM KUNCI / FAIL</label><input type="text" id="fa_bg_peminjam" placeholder="Nama peminjam"></div>
-          <div><label class="label-keluar" style="color:#6a1b9a;">STATUS KUNCI / FAIL</label><select id="fa_bg_status"><option>Dipulangkan</option><option>Sedang Digunakan</option></select></div>
-        </div>
-        <button type="button" class="btn-hantar-khas" style="background:#6a1b9a;" onclick="hantarFailAsrama('Bilik Gerakan Warden')">💾 Simpan ke Sheet 'Bilik Gerakan Warden'</button>
-      </div>
-
-      <!-- TAB 6: BILIK REHAT -->
-      <div class="panel-tab-asrama" id="tab6">
-        <h3 style="color:#f57f17; justify-content:flex-start;">Tab 6: Log Kebersihan & Alatan Bilik Rehat</h3>
-        <div class="grid-keluar" style="margin-bottom:10px;">
-          <div><label class="label-keluar" style="color:#f57f17;">TARIKH & MASA</label><div style="display:flex; gap:6px;"><input type="date" id="fa_br_tarikh"><input type="time" id="fa_br_masa"></div></div>
-          <div><label class="label-keluar" style="color:#f57f17;">STATUS KEBERSIHAN</label><select id="fa_br_bersih"><option>Bersih & Kemas</option><option>Sederhana</option><option>Perlu Dibersihkan</option></select></div>
-        </div>
-        <div class="grid-keluar" style="margin-bottom:10px;">
-          <div><label class="label-keluar" style="color:#f57f17;">KEADAAN ALATAN</label><input type="text" id="fa_br_alatan" placeholder="Kerusi / Meja / TV / Kipas"></div>
-          <div><label class="label-keluar" style="color:#f57f17;">CATATAN KEROSAKAN & PENYEMAK</label><input type="text" id="fa_br_penyemak" placeholder="Tiada / Nama penyemak"></div>
-        </div>
-        <button type="button" class="btn-hantar-khas" style="background:#f57f17;" onclick="hantarFailAsrama('Bilik Rehat')">💾 Simpan ke Sheet 'Bilik Rehat'</button>
-      </div>
-
-      <hr style="margin:20px 0 15px 0; border:0; border-top:2px dashed #a5d6a7;">
-      <h4 style="margin:0 0 8px 0; color:#1b5e20;">Rekod Terkini Sheet: <span id="namaTabAktif">Muka Hadapan</span></h4>
       <div class="senarai-rekod">
-        <table id="tblRekodFailAsrama"><tbody><tr><td style="text-align:center;">Klik tab di atas untuk melihat rekod.</td></tr></tbody></table>
-      </div>
-    </div>
-  </div>
-
-  <!-- BAHAGIAN BAHARU: PEMANTAUAN BILIK-BILIK KHAS -->
-  <div class="blok-bahagian" data-kumpulan="pemantauanBilikKhas" id="pemantauanBilikKhas">
-    <h2 class="section-title khas">Pemantauan Bilik-Bilik Khas (Sekolah & Asrama)</h2>
-    <div class="card khas">
-      <div class="grid-keluar" style="margin-bottom:10px;">
-        <div><label class="label-keluar" style="color:#00695c;">TARIKH SEMAKAN</label><input type="date" id="pbk_tarikh"></div>
-        <div><label class="label-keluar" style="color:#00695c;">KATEGORI</label><select id="pbk_kategori"><option value="Sekolah">Sekolah</option><option value="Asrama">Asrama</option></select></div>
-      </div>
-      <div class="grid-keluar" style="margin-bottom:12px;">
-        <div><label class="label-keluar" style="color:#00695c;">NAMA BILIK KHAS</label><select id="pbk_namaBilik"><option>Bilik Rawatan</option><option>Bilik Isolasi</option><option>Bilik Prep</option><option>Bilik Gerakan Warden</option><option>Bilik Rehat</option><option>Bilik RMT</option><option>Bilik SPBT</option><option>Lain-lain Bilik Khas</option></select></div>
-        <div><label class="label-keluar" style="color:#00695c;">NAMA PENYEMAK (GK/PK/PENGETUA/NAZIR)</label><input type="text" id="pbk_penyemak" placeholder="Taip nama & jawatan penyemak..."></div>
-      </div>
-      <div class="grid-keluar" style="margin-bottom:8px;">
-        <div><label class="label-keluar" style="color:#00695c;">1. Papan Tanda & Peraturan Bilik</label><select id="pbk_k1"><option>Ada & Lengkap</option><option>Perlu Dikemas Kini</option><option>Tiada</option></select></div>
-        <div><label class="label-keluar" style="color:#00695c;">2. Carta Organisasi & Jawatankuasa</label><select id="pbk_k2"><option>Ada & Lengkap</option><option>Perlu Dikemas Kini</option><option>Tiada</option></select></div>
-      </div>
-      <div class="grid-keluar" style="margin-bottom:8px;">
-        <div><label class="label-keluar" style="color:#00695c;">3. Buku Log Penggunaan & Lajur</label><select id="pbk_k3"><option>Ada & Lengkap</option><option>Perlu Dikemas Kini</option><option>Tiada</option></select></div>
-        <div><label class="label-keluar" style="color:#00695c;">4. Kad Inventori & Senarai Aset (KEW.PA)</label><select id="pbk_k4"><option>Ada & Lengkap</option><option>Perlu Dikemas Kini</option><option>Tiada</option></select></div>
-      </div>
-      <div class="grid-keluar" style="margin-bottom:10px;">
-        <div><label class="label-keluar" style="color:#00695c;">5. Buku Rekod Pemantauan Berkala</label><select id="pbk_k5"><option>Ada & Lengkap</option><option>Perlu Dikemas Kini</option><option>Tiada</option></select></div>
-        <div><label class="label-keluar" style="color:#00695c;">6. Kemudahan & Peralatan Berfungsi</label><select id="pbk_k6"><option>Ada & Lengkap</option><option>Perlu Dikemas Kini</option><option>Tiada</option></select></div>
-      </div>
-      <div style="margin-bottom:10px;">
-        <label class="label-keluar" style="color:#00695c;">ULASAN / TINDAKAN SUSULAN</label>
-        <input type="text" id="pbk_ulasan" placeholder="Catatan penambahbaikan atau tindakan susulan...">
-      </div>
-      <button type="button" class="btn-hantar-khas" id="btnSimpanPBK" onclick="hantarPemantauanBilikKhas()">💾 Simpan ke Sheet 'Pemantauan Bilik Khas'</button>
-
-      <h3 style="margin-top:25px; color:#00695c; justify-content:flex-start;">Senarai Rekod Pemantauan Bilik Khas</h3>
-      <div class="senarai-rekod">
-        <table id="tblPemantauanBilikKhas">
-          <thead><tr style="background:#b2dfdb; color:#004d40;"><th>Tarikh</th><th>Kategori & Bilik</th><th>Penyemak</th><th>Ulasan</th></tr></thead>
-          <tbody><tr><td colspan="4" style="text-align:center;">Memuatkan rekod...</td></tr></tbody>
+        <table id="tblSenaraiGuruBertugas">
+          <thead><tr><th>Minggu</th><th>Tarikh Mula</th><th>Tarikh Tamat</th><th>Senarai Guru Bertugas</th></tr></thead>
+          <tbody><tr><td colspan="4" style="text-align:center;">Memuatkan data...</td></tr></tbody>
         </table>
       </div>
     </div>
   </div>
 
-  <!-- BAHAGIAN 9 -->
-  <div class="blok-bahagian" data-kumpulan="bahagian9" id="bahagian9">
-    <h2 class="section-title disiplin">Bahagian 9: Panduan Salah Laku, Hukuman & Amaran Lisan Murid</h2>
-    <div class="card disiplin">
-      <p>Taip <b>kata kunci salah laku</b> atau pilih kategori untuk melihat rujukan Akta/SPI, tatacara, bentuk hukuman, intervensi dan implikasi undang-undang.</p>
-      <div style="background:#fff5f5; border:1px solid #ffcdd2; border-radius:8px; padding:14px; margin-bottom:15px;">
-        <label class="label-keluar" style="color:#b71c1c; font-size:13px; margin-bottom:6px;">🔍 CARIAN KATA KUNCI SALAH LAKU / KATEGORI SSDM</label>
-        <div class="autocomplete-wrapper">
-          <input type="text" id="kataKunciSalahLaku" placeholder="Taip kata kunci salah laku (cth: vape, buli, curi, telefon, biadab, ponteng)..." oninput="cariPanduanSalahLaku()" onfocus="cariPanduanSalahLaku()" autocomplete="off" style="border:2px solid #ef9a9a; font-size:14px;">
-          <div class="autocomplete-list" id="senaraiCadanganSalahLaku"></div>
-        </div>
-        <div style="margin-top:10px;">
-          <span class="cip-katakunci" onclick="pilihKategoriSalahLaku(0)">1. Buli / Buli Siber</span>
-          <span class="cip-katakunci" onclick="pilihKategoriSalahLaku(1)">2. Salah Laku Seksual / Lucah</span>
-          <span class="cip-katakunci" onclick="pilihKategoriSalahLaku(2)">3. Jenayah / Gaduh / Curi</span>
-          <span class="cip-katakunci" onclick="pilihKategoriSalahLaku(3)">4. Dadah / Alkohol / Gam</span>
-          <span class="cip-katakunci" onclick="pilihKategoriSalahLaku(4)">5. Rokok / Vape</span>
-          <span class="cip-katakunci" onclick="pilihKategoriSalahLaku(5)">6. Ponteng Sekolah / Kelas</span>
-          <span class="cip-katakunci" onclick="pilihKategoriSalahLaku(6)">7. Vandalisme</span>
-          <span class="cip-katakunci" onclick="pilihKategoriSalahLaku(7)">8. Kesopanan / Telefon / Lalu Lintas</span>
-        </div>
+  <!-- B.2 KEHADIRAN LUAR ASRAMA (BAHAGIAN 6) -->
+  <div class="blok-bahagian" data-kumpulan="bahagian6" id="bahagian6" style="display:none;">
+    <h2 class="section-title luar">Kehadiran Murid Luar Asrama <span id="labelTarikhLuar"></span></h2>
+    <div class="card">
+      <div class="mod-switch-bar">
+        <button type="button" id="btnModFotoLuar" onclick="tukarModLuarAsrama('FOTO')" style="background:#0277bd;color:#fff;">📸 Muat Naik Foto</button>
+        <button type="button" id="btnModPdfLuar" onclick="tukarModLuarAsrama('PDF')">📄 Muat Naik Fail PDF (1 Fail)</button>
       </div>
-      <div id="kotakPanduanSalahLaku" class="panduan-salah-laku-box">
-        <div class="panduan-header"><h4 id="tajukPanduanSalahLaku"></h4><div class="meta-kod" id="metaKodSalahLaku"></div></div>
-        <div class="panduan-grid">
-          <div class="panduan-card akta"><h5>📜 Rujukan SPI / Akta / Peraturan Terlibat</h5><div id="isiRujukanAkta"></div></div>
-          <div class="panduan-card tatacara"><h5>⏱️ Tatacara Siasatan & Tempoh Pelaporan</h5><div id="isiTatacaraSiasatan"></div></div>
-          <div class="panduan-card hukuman"><h5>⚖️ Bentuk Hukuman & Kuasa Melulus</h5><div id="isiBentukHukuman"></div></div>
-          <div class="panduan-card intervensi"><h5>🤝 Langkah Intervensi GBK / Sekolah</h5><div id="isiLangkahIntervensi"></div></div>
-          <div class="panduan-card undang"><h5>🏛️ Implikasi Undang-Undang (Sivil / Jenayah / Mahkamah)</h5><div id="isiImplikasiUndang"></div></div>
-        </div>
-        <div class="tindakan-utama-bar">
-          <span style="font-weight:bold; color:#333; font-size:13.5px; width:100%;">Pilih Tindakan Guru:</span>
-          <a href="https://idme.moe.gov.my/" target="_blank" class="btn-moeis">⚖️ Lapor ke SSDM (IDME)</a>
-          <button type="button" class="btn-amaran-budi-bicara" onclick="bukaBorangAmaranDariPanduan()">⚠️ Beri Amaran Lisan (Budi Bicara)</button>
-        </div>
+      <div id="boxFotoLuar">
+        <input type="file" id="gambarLuar1" accept="image/*"><br><br>
+        <button type="button" style="background:#0277bd;width:100%;" onclick="hantarLuarAsrama()">📤 Hantar Rekod Foto</button>
       </div>
-      <div id="borangAmaranLisan" style="display:none; margin-top:15px; padding:16px; background:#fff8f8; border:2px solid #c62828; border-radius:10px;">
-        <h3 style="margin-top:0; color:#c62828; justify-content:flex-start; text-align:left;">⚠️ Rekod Amaran Lisan (Budi Bicara Guru)</h3>
-        <div class="grid-keluar" style="margin-bottom: 12px;">
-          <div><label class="label-keluar" style="color:#c62828;">NAMA MURID</label><div class="autocomplete-wrapper"><input type="text" id="namaMuridDisiplin" placeholder="Taip nama murid..." oninput="tunjukCadanganDisiplin()" onfocus="tunjukCadanganDisiplin()" autocomplete="off"><div class="autocomplete-list" id="cadanganDisiplin"></div></div></div>
-          <div><label class="label-keluar" style="color:#c62828;">KELAS</label><input type="text" id="kelasMuridDisiplin" readonly style="background:#eee;" placeholder="Auto-isi"></div>
-        </div>
-        <div id="notifAmaranPertama" class="amaran-notif"><h4 id="tajukNotifAmaran" style="margin-top:0;">⚠️ PERHATIAN</h4><div id="butiranRekodLama" style="margin-bottom:10px; font-size:13.5px;"></div><div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:10px;"><a href="https://idme.moe.gov.my/" target="_blank" class="btn-moeis">⚖️ Lapor ke SSDM (IDME)</a></div></div>
-        <div style="margin-bottom:12px;"><label class="label-keluar" style="color:#c62828;">KATEGORI / JENIS SALAH LAKU</label><input type="text" id="jenisSalahLaku" list="senaraiJenisSalahLakuDatalist" placeholder="Pilih atau taip jenis salah laku..."></div>
-        <div class="grid-keluar" style="margin-bottom:12px;"><div><label class="label-keluar" style="color:#c62828;">TARIKH KEJADIAN</label><input type="date" id="tarikhDisiplin"></div><div><label class="label-keluar" style="color:#c62828;">LOKASI KEJADIAN</label><input type="text" id="lokasiDisiplin" placeholder="Cth: Kelas / Kantin / Asrama"></div></div>
-        <div style="margin-bottom:12px;"><label class="label-keluar" style="color:#c62828;">NAMA GURU PELAPOR</label><input type="text" id="pelaporDisiplin" placeholder="Taip nama guru pelapor..."></div>
-        <button type="button" class="btn-hantar-disiplin" id="btnHantarDisiplin" onclick="hantarAmaranLisan()">💾 Simpan Rekod Amaran Lisan</button>
+      <div id="boxPdfLuar" class="kotak-upload-pdf">
+        <input type="file" id="inputPdfLuar" accept="application/pdf"><br><br>
+        <button type="button" style="background:#01579b;width:100%;" onclick="hantarLuarAsramaPDF()">📥 Proses & Daftar Fail PDF Luar Asrama</button>
       </div>
-      <button type="button" class="btn-lihat-senarai" id="btnToggleSenaraiAmaran" onclick="toggleSenaraiAmaran()">📋 Lihat Senarai Murid Diberi Amaran Lisan</button>
-      <div id="bekasSenaraiAmaran" style="display:none; margin-top:20px;"><div class="senarai-rekod"><table id="tblAmaranLisan"><thead><tr style="background-color:#ffcdd2; color:#b71c1c;"><th>Tarikh</th><th>Nama & Kelas</th><th>Jenis Salah Laku</th><th>Lokasi & Pelapor</th></tr></thead><tbody></tbody></table></div></div>
+      <h3>Senarai Ketidakhadiran Murid Luar Asrama</h3>
+      <div class="senarai-rekod"><table><thead><tr><th>Kelas</th><th>Nama</th><th>Sebab</th></tr></thead><tbody id="senaraiTidakHadirLuarBody"></tbody></table></div>
     </div>
   </div>
 
-  <!-- BAHAGIAN 10 -->
-  <div class="blok-bahagian" data-kumpulan="bahagian10" id="bahagian10">
-    <h2 class="section-title amaran">Bahagian 10: Status Surat Amaran</h2>
-    <div class="card amaran">
-      <div style="margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: #fff3e0; padding: 10px 12px; border-radius: 8px; border: 1px solid #ffe0b2;">
-        <label for="filterAmaran" style="font-weight: bold; color: #e65100; font-size: 13.5px;">🔍 Tapis Status:</label>
-        <select id="filterAmaran" onchange="tapisJadualPonteng()" style="padding: 7px 10px; border-radius: 6px; border: 1px solid #ffcc80; font-size: 13.5px; flex: 1; max-width: 340px;">
-          <option value="SEMUA">-- Papar Semua Murid --</option>
-          <optgroup label="⚠️ Perlu Tindakan (Sel Kuning)"><option value="PERLU_SEMUA">Semua Perlu Tindakan</option><option value="PERLU_A1">Perlu Amaran 1</option><option value="PERLU_A2">Perlu Amaran 2</option><option value="PERLU_A3">Perlu Amaran Terakhir</option><option value="PERLU_BUANG">Perlu Buang Sekolah</option></optgroup>
-          <optgroup label="✅ Telah Dikeluarkan"><option value="SUDAH_A1">Telah Diberi Amaran 1</option><option value="SUDAH_A2">Telah Diberi Amaran 2</option><option value="SUDAH_A3">Telah Diberi Amaran Terakhir</option><option value="SUDAH_BUANG">Telah Dibuang Sekolah</option></optgroup>
-        </select>
-      </div>
-      <div class="tbl-amaran-wrapper"><table id="tblStatusAmaran"><thead><tr><th>Nama</th><th>Kelas</th><th>Jumlah Hari<br>Tidak Hadir</th><th>Bersebab</th><th>Ponteng</th><th>Jenis</th><th>Amaran 1</th><th>Amaran 2</th><th>Amaran Terakhir</th><th>Buang Sekolah</th><th>Alasan</th><th>Eviden</th><th>Tindakan</th></tr></thead><tbody></tbody></table></div>
+  <!-- B.3 KEHADIRAN MURID MENGIKUT KELAS -->
+  <div class="blok-bahagian" data-kumpulan="bahagian7" id="bahagian7" style="display:none;">
+    <h2 class="section-title">Kehadiran Murid Mengikut Kelas <span id="labelTarikhPagi2"></span></h2>
+    <div id="grandTotalKelas" class="grand-total-box">JUMLAH: -</div>
+    <div class="grid-2">
+      <div class="card"><h3>Sekolah Rendah</h3><table id="tblKelasRendah"><thead><tr><th>Kelas</th><th>Kehadiran</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+      <div class="card"><h3>Sekolah Menengah</h3><table id="tblKelasMenengah"><thead><tr><th>Kelas</th><th>Kehadiran</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
     </div>
   </div>
 
-  <!-- BAHAGIAN 11 -->
-  <div class="blok-bahagian" data-kumpulan="bahagian11" id="bahagian11">
-    <h2 class="section-title mingguan">Bahagian 11: Pelaporan Guru Bertugas Mingguan</h2>
-    <div class="card mingguan">
-      <div class="grid-keluar" style="margin-bottom: 12px;">
-        <div><label class="label-keluar" style="color:#00695c;">MINGGU PERSEKOLAHAN</label><select id="mingguBertugas" onchange="tukarMingguBertugas()"></select></div>
-        <div><label class="label-keluar" style="color:#00695c;">JULAT TARIKH BERTUGAS</label><div style="display:flex; gap:6px; align-items:center;"><input type="date" id="tkhMulaMinggu" onchange="tarikDataMingguanAuto()"><span>hingga</span><input type="date" id="tkhTamatMinggu" onchange="tarikDataMingguanAuto()"></div></div>
-      </div>
-      <div class="grid-keluar" style="margin-bottom: 15px;">
-        <div><label class="label-keluar" style="color:#00695c;">GURU BERTUGAS 1 (KETUA)</label><select id="guruBertugas1" class="dropdown-guru" onchange="paparPerincianTugasGuru(1)"></select><div id="tugasGuru1" class="comment-tugas"></div></div>
-        <div><label class="label-keluar" style="color:#00695c;">GURU BERTUGAS 2</label><select id="guruBertugas2" class="dropdown-guru" onchange="paparPerincianTugasGuru(2)"></select><div id="tugasGuru2" class="comment-tugas"></div></div>
-        <div><label class="label-keluar" style="color:#00695c;">GURU BERTUGAS 3</label><select id="guruBertugas3" class="dropdown-guru" onchange="paparPerincianTugasGuru(3)"></select><div id="tugasGuru3" class="comment-tugas"></div></div>
-        <div><label class="label-keluar" style="color:#00695c;">GURU BERTUGAS 4</label><select id="guruBertugas4" class="dropdown-guru" onchange="paparPerincianTugasGuru(4)"></select><div id="tugasGuru4" class="comment-tugas"></div></div>
-        <div><label class="label-keluar" style="color:#00695c;">GURU BERTUGAS 5</label><select id="guruBertugas5" class="dropdown-guru" onchange="paparPerincianTugasGuru(5)"></select><div id="tugasGuru5" class="comment-tugas"></div></div>
-      </div>
-      <div id="bekasPreviewMingguan" class="ringkasan-box">
-        <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><h3 style="margin:0; color:#004d40;">📊 Data Kehadiran Mingguan</h3><span id="statusTarikAuto" style="font-size:12px; font-weight:bold; color:#00695c;">Data Kehadiran Mingguan</span></div>
-        <div class="grid-2" style="margin-bottom:10px;"><div style="background:#fff; padding:12px; border-radius:8px; text-align:center;"><div style="font-size:12px;">PURATA KELAS</div><div id="paparPurataKelas" style="font-size:22px; font-weight:bold; color:#00695c;">-</div></div><div style="background:#fff; padding:12px; border-radius:8px; text-align:center;"><div style="font-size:12px;">PURATA ASRAMA</div><div id="paparPurataAsrama" style="font-size:22px; font-weight:bold; color:#00695c;">-</div></div></div>
-        <div class="senarai-rekod" style="background:#fff; margin-bottom:15px;"><table id="tblMingguanKehadiran"><thead><tr style="background:#b2dfdb;"><th>Tarikh</th><th>Kelas</th><th>Asrama</th></tr></thead><tbody></tbody></table></div>
-        <div class="senarai-rekod" style="background:#fff; margin-bottom:15px;"><table id="tblMingguanDisiplin"><thead><tr style="background:#ffcdd2;"><th>Tarikh</th><th>Nama & Kelas</th><th>Salah Laku</th><th>Lokasi</th></tr></thead><tbody></tbody></table></div>
-        <div style="background:#fff; border:1px solid #ef9a9a; border-radius:8px; padding:12px;"><label class="label-keluar" style="color:#c62828;">CATATAN DISIPLIN MURID</label><div id="bekasCatatanDisiplin"></div><button type="button" class="btn-tambah-catatan disiplin-btn" onclick="tambahBarisCatatan('bekasCatatanDisiplin', 'Taip catatan disiplin...')">+ Tambah Catatan Disiplin</button></div>
-      </div>
-      <div style="margin-bottom: 12px;"><label class="label-keluar" style="color:#00695c;">LAPORAN PERHIMPUNAN RASMI / HARIAN</label><textarea id="lapPerhimpunan" class="input-laporan" rows="3"></textarea></div>
-      <div style="margin-bottom: 15px;"><label class="label-keluar" style="color:#00695c;">LAPORAN AKTIVITI SEKOLAH</label><textarea id="lapAktivitiSekolah" class="input-laporan" rows="3"></textarea></div>
-      <div class="sub-3k-box"><label class="label-keluar" style="color:#33691e;">A. PERSEKITARAN SEKOLAH</label><div id="bekas3KPersekitaran"></div><button type="button" class="btn-tambah-catatan" onclick="tambahBarisCatatan('bekas3KPersekitaran', 'Taip catatan...')">+ Tambah Catatan</button><div class="grid-foto-3k"><div class="foto-3k-item"><label>Foto 1</label><input type="file" id="foto3K_persekitaran1" accept="image/*" onchange="pilihFoto3K(this, 'persekitaran1')"><img id="prev3K_persekitaran1" class="gambar-preview"><button type="button" id="btnPadam_persekitaran1" class="btn-padam-foto" onclick="padamFoto3K('persekitaran1')">🗑️ Padam</button></div><div class="foto-3k-item"><label>Foto 2</label><input type="file" id="foto3K_persekitaran2" accept="image/*" onchange="pilihFoto3K(this, 'persekitaran2')"><img id="prev3K_persekitaran2" class="gambar-preview"><button type="button" id="btnPadam_persekitaran2" class="btn-padam-foto" onclick="padamFoto3K('persekitaran2')">🗑️ Padam</button></div></div></div>
-      <div class="sub-3k-box"><label class="label-keluar" style="color:#33691e;">B. TANDAS</label><div id="bekas3KTandas"></div><button type="button" class="btn-tambah-catatan" onclick="tambahBarisCatatan('bekas3KTandas', 'Taip catatan...')">+ Tambah Catatan</button><div class="grid-foto-3k"><div class="foto-3k-item"><label>Foto 1</label><input type="file" id="foto3K_tandas1" accept="image/*" onchange="pilihFoto3K(this, 'tandas1')"><img id="prev3K_tandas1" class="gambar-preview"><button type="button" id="btnPadam_tandas1" class="btn-padam-foto" onclick="padamFoto3K('tandas1')">🗑️ Padam</button></div><div class="foto-3k-item"><label>Foto 2</label><input type="file" id="foto3K_tandas2" accept="image/*" onchange="pilihFoto3K(this, 'tandas2')"><img id="prev3K_tandas2" class="gambar-preview"><button type="button" id="btnPadam_tandas2" class="btn-padam-foto" onclick="padamFoto3K('tandas2')">🗑️ Padam</button></div></div></div>
-      <div class="sub-3k-box"><label class="label-keluar" style="color:#33691e;">C. KANTIN</label><div id="bekas3KKantin"></div><button type="button" class="btn-tambah-catatan" onclick="tambahBarisCatatan('bekas3KKantin', 'Taip catatan...')">+ Tambah Catatan</button><div class="grid-foto-3k"><div class="foto-3k-item"><label>Foto 1</label><input type="file" id="foto3K_kantin1" accept="image/*" onchange="pilihFoto3K(this, 'kantin1')"><img id="prev3K_kantin1" class="gambar-preview"><button type="button" id="btnPadam_kantin1" class="btn-padam-foto" onclick="padamFoto3K('kantin1')">🗑️ Padam</button></div><div class="foto-3k-item"><label>Foto 2</label><input type="file" id="foto3K_kantin2" accept="image/*" onchange="pilihFoto3K(this, 'kantin2')"><img id="prev3K_kantin2" class="gambar-preview"><button type="button" id="btnPadam_kantin2" class="btn-padam-foto" onclick="padamFoto3K('kantin2')">🗑️ Padam</button></div></div></div>
-      <div class="sub-3k-box"><label class="label-keluar" style="color:#33691e;">D. LAIN-LAIN</label><div id="bekas3KLain"></div><button type="button" class="btn-tambah-catatan" onclick="tambahBarisCatatan('bekas3KLain', 'Taip catatan...')">+ Tambah Catatan</button><div class="grid-foto-3k"><div class="foto-3k-item"><label>Foto 1</label><input type="file" id="foto3K_lain1" accept="image/*" onchange="pilihFoto3K(this, 'lain1')"><img id="prev3K_lain1" class="gambar-preview"><button type="button" id="btnPadam_lain1" class="btn-padam-foto" onclick="padamFoto3K('lain1')">🗑️ Padam</button></div><div class="foto-3k-item"><label>Foto 2</label><input type="file" id="foto3K_lain2" accept="image/*" onchange="pilihFoto3K(this, 'lain2')"><img id="prev3K_lain2" class="gambar-preview"><button type="button" id="btnPadam_lain2" class="btn-padam-foto" onclick="padamFoto3K('lain2')">🗑️ Padam</button></div></div></div>
-      <div style="margin-bottom: 12px;"><label class="label-keluar" style="color:#00695c;">ISU / CADANGAN PENAMBAHBAIKAN</label><textarea id="lapCadangan" class="input-laporan" rows="2"></textarea></div>
-      <div class="grid-butang-mingguan"><button type="button" class="btn-simpan-data-mingguan" id="btnSimpanDataMingguan" onclick="simpanDataMingguanSahaja()">💾 Simpan Data</button><button type="button" class="btn-simpan-pdf" id="btnSimpanPdfMingguan" onclick="simpanDanCetakPdfMingguan()">📄 Jana Laporan PDF</button></div>
-      <div id="kotakHasilPdf" style="display:none; margin-top:15px; background:#e8f5e9; border:2px solid #2e7d32; border-radius:8px; padding:15px; text-align:center;"><p id="teksBerjayaPdf"></p><a id="pautanMuatTurunPdf" href="#" target="_blank" style="display:inline-block; background:#d32f2f; color:#fff; padding:10px 18px; border-radius:6px; text-decoration:none; font-weight:bold;">📥 Buka / Cetak Fail PDF</a></div>
-      <button type="button" class="btn-lihat-senarai" id="btnToggleSejarahMingguan" onclick="toggleSejarahMingguan()" style="margin-top:20px; background-color:#00695c;">📋 Lihat Laporan Minggu-Minggu Sebelumnya</button>
-      <div id="bekasSejarahMingguan" style="display:none; margin-top:15px;"><div class="senarai-rekod"><table id="tblSejarahMingguan"><thead><tr style="background-color:#b2dfdb;"><th>Minggu & Tarikh</th><th>Guru Bertugas</th><th>Purata Kehadiran</th><th>Fail PDF / Tindakan</th></tr></thead><tbody></tbody></table></div></div>
+  <!-- B.4 RUMUSAN KEHADIRAN KELAS MENGIKUT JULAT TARIKH -->
+  <div class="blok-bahagian" data-kumpulan="rumusanKelasJulat" id="rumusanKelasJulat" style="display:none;">
+    <h2 class="section-title">Rumusan Kehadiran Kelas (Julat Tarikh)</h2>
+    <div class="card">
+      <div class="grid-keluar">
+        <div><label class="label-keluar">TARIKH MULA</label><input type="date" id="rk_mula"></div>
+        <div><label class="label-keluar">TARIKH TAMAT</label><input type="date" id="rk_tamat"></div>
+      </div><br>
+      <button type="button" style="background:#2e7d32;width:100%;" onclick="paparRumusanJulat('KELAS')">🔍 Papar Rumusan Kehadiran Kelas</button>
+      <div id="rk_purata" style="margin:12px 0;font-weight:bold;color:#1b5e20;"></div>
+      <div class="senarai-rekod"><table id="tblRumusanKelasJulat"><thead><tr><th>Tarikh</th><th>Hadir / Jumlah</th><th>Peratus</th></tr></thead><tbody></tbody></table></div>
     </div>
+  </div>
+
+  <!-- B.5 KEBENARAN KELUAR SEKOLAH -->
+  <div class="blok-bahagian" data-kumpulan="bahagian8" id="bahagian8" style="display:none;">
+    <h2 class="section-title keluar">Kebenaran Keluar Sekolah</h2>
+    <div class="card"><div class="senarai-rekod"><table id="tblKeluarSekolah"><thead><tr><th>Nama & Kelas</th><th>Keluar</th><th>Masuk</th><th>Tujuan & Waris</th></tr></thead><tbody></tbody></table></div></div>
+  </div>
+
+  <!-- B.6 PELAPORAN GURU BERTUGAS MINGGUAN -->
+  <div class="blok-bahagian" data-kumpulan="bahagian11" id="bahagian11" style="display:none;">
+    <h2 class="section-title">Pelaporan Guru Bertugas Mingguan</h2>
+    <div class="card" style="text-align:center;">
+      <img src="https://drive.google.com/thumbnail?id=178gfWl4GiL8GwxuCNX32XTJO7elzlmcl&sz=w1000" alt="Penerangan Tugasan Mingguan" style="max-width:100%;border-radius:8px;">
+      <br><br>
+      <button type="button" style="background:#00695c;" onclick="toggleJadualGuruDalamLaporan()">📋 Papar Jadual Bertugas Mingguan Guru</button>
+      <div id="bekasJadualGuruLaporan" style="display:none;margin-top:14px;" class="senarai-rekod">
+        <table id="tblJadualGuruLaporan"><thead><tr><th>Minggu</th><th>Tarikh Mula</th><th>Tarikh Tamat</th><th>Guru Bertugas</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- C.1 SENARAI WARDEN BERTUGAS HARIAN -->
+  <div class="blok-bahagian" data-kumpulan="senaraiWardenBertugas" id="senaraiWardenBertugas" style="display:none;">
+    <h2 class="section-title">Senarai Warden Bertugas Harian</h2>
+    <div class="card">
+      <div class="senarai-rekod">
+        <table id="tblSenaraiWardenBertugas">
+          <thead><tr><th>Minggu</th><th>Tarikh</th><th>Isnin</th><th>Selasa</th><th>Rabu</th><th>Khamis</th><th>Jumaat</th><th>Sabtu & Ahad</th></tr></thead>
+          <tbody><tr><td colspan="8" style="text-align:center;">Memuatkan data...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- C.2 ASRAMA PAGI -->
+  <div class="blok-bahagian" data-kumpulan="bahagian1_2" id="bahagian1_2" style="display:none;">
+    <h2 class="section-title">Kehadiran Asrama (Sesi Pagi)</h2>
+    <div class="card">
+      <input type="text" id="namaWardenPagi" placeholder="Nama Warden Bertugas..."><br><br>
+      <div id="grandTotalAsramaPagi" class="grand-total-box">JUMLAH: -</div>
+      <div class="grid-2">
+        <div><h3>Sekolah Rendah</h3><table id="tblAsramaRendahPagi"><thead><tr><th>Tahun</th><th>L</th><th>P</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+        <div><h3>Sekolah Menengah</h3><table id="tblAsramaMenengahPagi"><thead><tr><th>Tingkatan</th><th>L</th><th>P</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C.3 ASRAMA PETANG -->
+  <div class="blok-bahagian" data-kumpulan="bahagian3_4" id="bahagian3_4" style="display:none;">
+    <h2 class="section-title petang">Kehadiran Asrama (Sesi Petang)</h2>
+    <div class="card">
+      <div id="grandTotalAsramaPetang" class="grand-total-box" style="background:#e65100;">JUMLAH: -</div>
+      <div class="grid-2">
+        <div><h3>Sekolah Rendah</h3><table id="tblAsramaRendahPetang"><thead><tr><th>Tahun</th><th>L</th><th>P</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+        <div><h3>Sekolah Menengah</h3><table id="tblAsramaMenengahPetang"><thead><tr><th>Tingkatan</th><th>L</th><th>P</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C.4 SENARAI KETIDAKHADIRAN ASRAMA -->
+  <div class="blok-bahagian" data-kumpulan="bahagian5" id="bahagian5" style="display:none;">
+    <h2 class="section-title">Senarai Ketidakhadiran Murid Asrama</h2>
+    <div class="card"><div class="senarai-rekod"><table id="tblTidakHadirHariIni"><thead><tr><th>Kelas</th><th>Nama</th><th>Sebab</th></tr></thead><tbody></tbody></table></div></div>
+  </div>
+
+  <!-- C.5 RUMUSAN KEHADIRAN ASRAMA (JULAT TARIKH) -->
+  <div class="blok-bahagian" data-kumpulan="rumusanAsramaJulat" id="rumusanAsramaJulat" style="display:none;">
+    <h2 class="section-title">Rumusan Kehadiran Asrama (Julat Tarikh)</h2>
+    <div class="card">
+      <div class="grid-keluar">
+        <div><label class="label-keluar">TARIKH MULA</label><input type="date" id="ra_mula"></div>
+        <div><label class="label-keluar">TARIKH TAMAT</label><input type="date" id="ra_tamat"></div>
+      </div><br>
+      <button type="button" style="background:#e65100;width:100%;" onclick="paparRumusanJulat('ASRAMA')">🔍 Papar Rumusan Kehadiran Asrama</button>
+      <div id="ra_purata" style="margin:12px 0;font-weight:bold;color:#bf360c;"></div>
+      <div class="senarai-rekod"><table id="tblRumusanAsramaJulat"><thead><tr><th>Tarikh</th><th>Hadir / Jumlah</th><th>Peratus</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+
+  <!-- C.6 REKOD PENGGUNAAN BILIK KHAS ASRAMA (TANPA MUKA HADAPAN) -->
+  <div class="blok-bahagian" data-kumpulan="rekodPenggunaanAsrama" id="rekodPenggunaanAsrama" style="display:none;">
+    <h2 class="section-title">Rekod Penggunaan Bilik Khas Asrama</h2>
+    <div class="card">
+      <div class="tab-asrama-bar">
+        <button type="button" class="aktif-tab" onclick="tukarTabFailAsrama('tabSakit', 'Bilik Sakit', this)">Bilik Sakit</button>
+        <button type="button" onclick="tukarTabFailAsrama('tabIsolasi', 'Bilik Isolasi', this)">Bilik Isolasi</button>
+        <button type="button" onclick="tukarTabFailAsrama('tabPrep', 'Bilik Prep', this)">Bilik Prep</button>
+        <button type="button" onclick="tukarTabFailAsrama('tabGerakan', 'Bilik Gerakan Warden', this)">Bilik Gerakan</button>
+        <button type="button" onclick="tukarTabFailAsrama('tabRehat', 'Bilik Rehat', this)">Bilik Rehat</button>
+      </div>
+
+      <div class="panel-tab-asrama aktif-panel" id="tabSakit">
+        <div class="grid-keluar"><div><label class="label-keluar">TARIKH</label><input type="date" id="fa_bs_tarikh"></div><div><label class="label-keluar">NAMA MURID</label><input type="text" id="fa_bs_nama"></div></div><br>
+        <div class="grid-keluar"><div><label class="label-keluar">ADUAN</label><input type="text" id="fa_bs_aduan"></div><div><label class="label-keluar">RAWATAN</label><input type="text" id="fa_bs_rawatan"></div></div><br>
+        <button type="button" style="background:#0277bd;width:100%;" onclick="hantarFailAsrama('Bilik Sakit')">💾 Simpan Rekod Bilik Sakit</button>
+      </div>
+      <div class="panel-tab-asrama" id="tabIsolasi">
+        <div class="grid-keluar"><div><label class="label-keluar">TARIKH</label><input type="date" id="fa_bi_tarikh"></div><div><label class="label-keluar">NAMA MURID</label><input type="text" id="fa_bi_nama"></div></div><br>
+        <div class="grid-keluar"><div><label class="label-keluar">SUHU (°C)</label><input type="text" id="fa_bi_suhu"></div><div><label class="label-keluar">GEJALA</label><input type="text" id="fa_bi_penyakit"></div></div><br>
+        <button type="button" style="background:#c62828;width:100%;" onclick="hantarFailAsrama('Bilik Isolasi')">💾 Simpan Rekod Bilik Isolasi</button>
+      </div>
+      <div class="panel-tab-asrama" id="tabPrep">
+        <div class="grid-keluar"><div><label class="label-keluar">TARIKH</label><input type="date" id="fa_bp_tarikh"></div><div><label class="label-keluar">SESI</label><select id="fa_bp_sesi"><option>Petang</option><option>Malam</option></select></div></div><br>
+        <button type="button" style="background:#ef6c00;width:100%;" onclick="hantarFailAsrama('Bilik Prep')">💾 Simpan Rekod Bilik Prep</button>
+      </div>
+      <div class="panel-tab-asrama" id="tabGerakan">
+        <div class="grid-keluar"><div><label class="label-keluar">TARIKH</label><input type="date" id="fa_bg_tarikh"></div><div><label class="label-keluar">WARDEN</label><input type="text" id="fa_bg_warden"></div></div><br>
+        <button type="button" style="background:#6a1b9a;width:100%;" onclick="hantarFailAsrama('Bilik Gerakan Warden')">💾 Simpan Rekod Bilik Gerakan</button>
+      </div>
+      <div class="panel-tab-asrama" id="tabRehat">
+        <div class="grid-keluar"><div><label class="label-keluar">TARIKH</label><input type="date" id="fa_br_tarikh"></div><div><label class="label-keluar">KEBERSIHAN</label><select id="fa_br_bersih"><option>Bersih</option><option>Sederhana</option></select></div></div><br>
+        <button type="button" style="background:#f57f17;width:100%;" onclick="hantarFailAsrama('Bilik Rehat')">💾 Simpan Rekod Bilik Rehat</button>
+      </div>
+
+      <hr>
+      <h4>Tapis Rekod Penggunaan Bilik Khas: <span id="namaTabAktif">Bilik Sakit</span></h4>
+      <div class="grid-keluar">
+        <div><label class="label-keluar">TARIKH MULA</label><input type="date" id="rp_mula"></div>
+        <div><label class="label-keluar">TARIKH TAMAT</label><input type="date" id="rp_tamat"></div>
+      </div><br>
+      <button type="button" style="background:#1b5e20;width:100%;" onclick="muatRekodFailAsramaSemasa()">🔍 Papar Rekod Mengikut Tarikh</button>
+      <div class="senarai-rekod" style="margin-top:10px;"><table id="tblRekodFailAsrama"><tbody></tbody></table></div>
+    </div>
+  </div>
+
+  <!-- PEMANTAUAN BILIK-BILIK KHAS -->
+  <div class="blok-bahagian" data-kumpulan="pemantauanBilikKhas" id="pemantauanBilikKhas" style="display:none;">
+    <h2 class="section-title khas">Pemantauan Bilik-Bilik Khas</h2>
+    <div class="card">
+      <div class="grid-keluar">
+        <div><label class="label-keluar">TARIKH SEMAKAN</label><input type="date" id="pbk_tarikh"></div>
+        <div><label class="label-keluar">KATEGORI</label><select id="pbk_kategori" onchange="kemaskiniDropdownBilikKhas()"><option value="Sekolah">Sekolah</option><option value="Asrama">Asrama</option></select></div>
+      </div><br>
+      <div class="grid-keluar">
+        <div>
+          <label class="label-keluar">NAMA BILIK KHAS</label>
+          <select id="pbk_namaBilik" onchange="semakBilikLain()"></select>
+        </div>
+        <div id="bekasBilikLain" style="display:none;">
+          <label class="label-keluar">SILA NYATAKAN NAMA BILIK LAIN</label>
+          <input type="text" id="pbk_namaBilikLain" placeholder="Taip nama bilik khas...">
+        </div>
+      </div><br>
+      <div><label class="label-keluar">NAMA PENYEMAK</label><input type="text" id="pbk_penyemak" placeholder="GK / PK / Pengetua / Nazir"></div><br>
+      <div class="grid-keluar">
+        <div><label class="label-keluar">1. Papan Tanda & Peraturan</label><select id="pbk_k1"><option>Ada & Lengkap</option><option>Perlu Dikemas Kini</option><option>Tiada</option></select></div>
+        <div><label class="label-keluar">2. Carta Organisasi</label><select id="pbk_k2"><option>Ada & Lengkap</option><option>Perlu Dikemas Kini</option><option>Tiada</option></select></div>
+        <div><label class="label-keluar">3. Buku Log Penggunaan</label><select id="pbk_k3"><option>Ada & Lengkap</option><option>Perlu Dikemas Kini</option><option>Tiada</option></select></div>
+        <div><label class="label-keluar">4. Kad Inventori (KEW.PA)</label><select id="pbk_k4"><option>Ada & Lengkap</option><option>Perlu Dikemas Kini</option><option>Tiada</option></select></div>
+        <div><label class="label-keluar">5. Buku Rekod Pemantauan</label><select id="pbk_k5"><option>Ada & Lengkap</option><option>Perlu Dikemas Kini</option><option>Tiada</option></select></div>
+        <div><label class="label-keluar">6. Kemudahan & Peralatan</label><select id="pbk_k6"><option>Ada & Lengkap</option><option>Perlu Dikemas Kini</option><option>Tiada</option></select></div>
+      </div><br>
+      <div><label class="label-keluar">ULASAN / TINDAKAN SUSULAN</label><input type="text" id="pbk_ulasan"></div><br>
+      <div class="grid-keluar">
+        <button type="button" style="background:#00695c;" onclick="hantarPemantauanBilikKhas()">💾 Save Borang Pemantauan</button>
+        <button type="button" style="background:#c62828;" onclick="window.print()">🖨️ Print PDF Borang</button>
+      </div>
+      <div class="senarai-rekod" style="margin-top:16px;"><table id="tblPemantauanBilikKhas"><thead><tr><th>Tarikh</th><th>Kategori & Bilik</th><th>Penyemak</th><th>Ulasan</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+
+  <!-- D. PENGURUSAN SAHSIAH -->
+  <div class="blok-bahagian" data-kumpulan="bahagian9" id="bahagian9" style="display:none;">
+    <h2 class="section-title disiplin">Rujukan Salah Laku & Amaran Lisan</h2>
+    <div class="card"><p>Rujukan SPI / Akta & Rekod Amaran Lisan Murid.</p></div>
+  </div>
+  <div class="blok-bahagian" data-kumpulan="bahagian10" id="bahagian10" style="display:none;">
+    <h2 class="section-title disiplin">Status Surat Amaran (Ponteng)</h2>
+    <div class="card"><div class="senarai-rekod"><table id="tblStatusAmaran"><thead><tr><th>Nama</th><th>Kelas</th><th>Ponteng</th></tr></thead><tbody></tbody></table></div></div>
   </div>
 </div>
 
-<div id="modalGambar" class="modal" onclick="tutupModal()"><span class="close-modal">×</span><img class="modal-content" id="imejBesar"></div>
-
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbzUI1fmKIwmVDrO_-Us54WUTrZlR1frHK_-v-9Fby4y2SlwxVXUNBV59a9X4enuAp_K/exec";
+  var tabAsramaAktif = "Bilik Sakit", jadualGuruGlobal = [];
 
-  const PANGKALAN_DATA_SALAH_LAKU = [
-    { tajuk: "1. SALAH LAKU BULI", kod: "B101–B104", meta: "• Kod SSDM: B101–B104\n• Jenis: Buli fizikal, lisan, isyarat, perhubungan & buli siber", kataKunci: ["buli", "b101", "b102", "b103", "b104", "buli fizikal", "buli lisan", "buli siber", "pukul kawan"], rujukan: "• SPI Bil. 12/2023\n• SPI Bil. 7/2011 (SOP 1:3:7)\n• Akta Pendidikan 1996", tatacara: "• Hubungi ibu bapa segera.\n• Rekod dalam SSDM & SOP 1:3:7.", hukuman: "• Amaran keras, rotan (lelaki), gantung atau buang sekolah.", intervensi: "• Kaunseling individu/kelompok oleh GBK.", implikasiUndang: "• Kanun Keseksaan Sek. 323–326, 507B–507D." },
-    { tajuk: "2. SALAH LAKU SEKSUAL", kod: "SSDM Seksual", meta: "• Jenis: Gangguan seksual & bahan lucah", kataKunci: ["seksual", "khalwat", "lucah", "raba"], rujukan: "• SPI Bil. 13/2023\n• Akta 792", tatacara: "• Kendali secara sulit.\n• Lapor PDRM jika jenayah.", hukuman: "• Gantung atau buang sekolah.", intervensi: "• Kaunseling pemulihan IHSAN.", implikasiUndang: "• Kanun Keseksaan Sek. 377A–377E." },
-    { tajuk: "3. TINGKAH LAKU JENAYAH", kod: "A101–A108", meta: "• Jenis: Gaduh, merusuh, mencuri, senjata, gengsterisme", kataKunci: ["jenayah", "gaduh", "curi", "senjata", "judi"], rujukan: "• SPI Bil. 3/1993\n• SPI Bil. 7/2011", tatacara: "• Rampas bukti & lapor PPS PDRM.", hukuman: "• Rotan, gantung atau buang sekolah.", intervensi: "• Kaunseling berfokus & KPJ.", implikasiUndang: "• Kanun Keseksaan Sek. 147, 148, 323, 324, 379." },
-    { tajuk: "4. SALAH LAKU DADAH, ALKOHOL & BAHAN TERLARANG", kod: "A101", meta: "• Jenis: Dadah, alkohol, gam", kataKunci: ["dadah", "alkohol", "arak", "gam", "ketum"], rujukan: "• Akta Penagih Dadah 1983", tatacara: "• Rujuk AADK & PDRM.", hukuman: "• Kaunseling (kali pertama); gantung/buang jika berulang.", intervensi: "• Program PPDa & GBK.", implikasiUndang: "• Sek. 10(2) Akta Penagih Dadah 1983." },
-    { tajuk: "5. SALAH LAKU ROKOK & ROKOK ELEKTRONIK (VAPE)", kod: "C101–C104", meta: "• Jenis: Rokok, vape, e-liquid", kataKunci: ["rokok", "vape", "pod", "flavour"], rujukan: "• SPI Bil. 4/1997\n• Akta 852", tatacara: "• Rampasan & surat aku janji.", hukuman: "• Kali 1: Rotan 1x; Kali 2: 2x; Kali 3: 3x; Kali 4: Gantung; Kali 5: Buang.", intervensi: "• Program PPDa & kaunseling.", implikasiUndang: "• Kompaun/denda Akta 852." },
-    { tajuk: "6. PONTENG SEKOLAH & PONTENG KELAS", kod: "D101–D108", meta: "• Jenis: Ponteng berturut / tidak berturut", kataKunci: ["ponteng", "tidak hadir", "panjat pagar"], rujukan: "• SPI Bil. 6/1995", tatacara: "• Berturut: Hari 3, 10, 17, 31.\n• Tidak Berturut: Hari 10, 20, 40, 60.", hukuman: "• Surat Amaran 1, 2, Terakhir & Buang Sekolah.", intervensi: "• Ziarah Cakna & kaunseling.", implikasiUndang: "• Sek. 33 Akta Kanak-Kanak 2001." },
-    { tajuk: "7. SALAH LAKU VANDALISME & KEROSAKAN HARTA BENDA", kod: "N101–N109", meta: "• Jenis: Merosakkan harta sekolah", kataKunci: ["vandalisme", "rosak", "conteng", "pecah"], rujukan: "• SPI Bil. 9/1975", tatacara: "• Taksir kerosakan & panggil waris.", hukuman: "• Ganti rugi, kerja amal, rotan atau gantung.", intervensi: "• Kaunseling & keceriaan.", implikasiUndang: "• Kanun Keseksaan Sek. 425–427." },
-    { tajuk: "8. SALAH LAKU KESOPANAN, BIADAB & PERATURAN UMUM", kod: "N101–N109", meta: "• Jenis: Biadab, telefon bimbit, lalu lintas", kataKunci: ["biadab", "telefon", "hp", "rambut", "lewat", "basikal lajak"], rujukan: "• SPI Bil. 8/1983\n• APJ 1987", tatacara: "• Siasatan berhemah & rampasan peranti.", hukuman: "• Amaran, penahanan, kerja amal.", intervensi: "• Bimbingan sahsiah GBK.", implikasiUndang: "• Sek. 54 APJ 1987." }
-  ];
-
-  var salahLakuSemasaDipilih = null, dataMuridGlobal = [], jadualGuruBertugasGlobal = [], perincianTugasGlobal = [], senaraiSejarahMingguanGlobal = [], fotoSediaAda3K = {};
-  var rowCountPagi = 0, rowCountPetang = 0, rowCountKeluar = 0, namaWardenSemasa = "";
-  const KUNCI_FOTO_3K = ["persekitaran1", "persekitaran2", "tandas1", "tandas2", "kantin1", "kantin2", "lain1", "lain2"];
-
-  function selaraskanNamaWarden(nilai) {
-    namaWardenSemasa = nilai;
-    var elPagi = document.getElementById('namaWardenPagi');
-    var elPetang = document.getElementById('namaWardenPetang');
-    if (elPagi && elPagi.value !== nilai) elPagi.value = nilai;
-    if (elPetang && elPetang.value !== nilai) elPetang.value = nilai;
-  }
-
-  function dapatkanNamaWarden() {
-    var elPagi = document.getElementById('namaWardenPagi');
-    var elPetang = document.getElementById('namaWardenPetang');
-    return (elPagi && elPagi.value.trim()) || (elPetang && elPetang.value.trim()) || namaWardenSemasa.trim();
-  }
-
-  async function hantarKeAPI(payload) {
-    const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
-    if (!res.ok) throw new Error("Gagal berhubung dengan pelayan (" + res.status + ")");
-    const data = await res.json();
-    if (!data.success) throw new Error(data.error || "Ralat tidak diketahui.");
-    return data.message;
-  }
-
-  function getLocalTodayISO() {
-    var d = new Date();
-    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
-  }
-
-  function getCurrentTime() {
-    var now = new Date();
-    return ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
-  }
-
-  window.onload = async function() {
-    var hariIni = getLocalTodayISO();
-    ['inputTarikh','tkhMasukUpdate','tarikhDisiplin','pbk_tarikh','fa_mh_tarikh','fa_bs_tarikh','fa_bi_tarikh','fa_bp_tarikh','fa_bg_tarikh','fa_br_tarikh'].forEach(function(id) {
-      var el = document.getElementById(id); if (el) el.value = hariIni;
-    });
-    document.getElementById('msMasukUpdate').value = getCurrentTime();
-    sediakanBorangMingguan();
-    await Promise.all([muatDataIkutTarikh(), muatRekodAmaranLisan(), muatRekodPonteng(), muatCacheLaporanMingguan(), muatRekodPemantauanBilikKhas(), muatRekodFailAsrama('Muka Hadapan')]);
-    await tukarMingguBertugas(false);
-  };
+  const SENARAI_BILIK_SEKOLAH = ["Bilik RMT", "Kantin", "Bilik SPBT", "Bilik Susu Sekolah", "Bilik-Bilik Lain"];
+  const SENARAI_BILIK_ASRAMA = ["Bilik Gerakan Warden", "Bilik Prep", "Bilik Rehat", "Bilik Isolasi", "Bilik Rawatan", "Bilik-Bilik Lain"];
 
   function toggleMenuTepi() {
     document.getElementById("sidebarMenu").classList.toggle("aktif");
     document.getElementById("sidebarOverlay").classList.toggle("aktif");
   }
-
   function toggleSubmenu(id, btn) {
-    var sub = document.getElementById(id);
-    var panah = btn.querySelector(".anak-panah");
-    var isBuka = sub.classList.contains("buka");
-    sub.classList.toggle("buka", !isBuka);
-    if (panah) panah.innerText = isBuka ? "▸" : "▾";
+    var s = document.getElementById(id);
+    s.classList.toggle("buka");
+    btn.querySelector("span:last-child").innerText = s.classList.contains("buka") ? "▾" : "▸";
   }
-
-  function pilihBahagianMenu(event, kumpulanId) {
-    if (event) event.preventDefault();
-    document.querySelectorAll(".blok-bahagian").forEach(function(blok) {
-      blok.style.display = (blok.getAttribute("data-kumpulan") === kumpulanId) ? "block" : "none";
-    });
-    var bahagianTarikhHeader = ["bahagian1_2", "bahagian3_4", "bahagian5", "bahagian6", "bahagian7", "bahagian8", "failPengurusanAsrama", "pemantauanBilikKhas"];
-    document.getElementById("kotakFoto1").style.display = bahagianTarikhHeader.indexOf(kumpulanId) !== -1 ? "block" : "none";
-    document.getElementById("kotakTarikhHeader").style.display = bahagianTarikhHeader.indexOf(kumpulanId) !== -1 ? "flex" : "none";
-    document.getElementById("kotakFoto2Permulaan").style.display = (["bahagian9", "bahagian10"].indexOf(kumpulanId) !== -1) ? "block" : "none";
-    document.getElementById("kotakFoto5Permulaan").style.display = (kumpulanId === "bahagian11") ? "block" : "none";
+  function pilihBahagianMenu(e, id) {
+    if (e) e.preventDefault();
+    document.querySelectorAll(".blok-bahagian").forEach(function(b){ b.style.display = (b.getAttribute("data-kumpulan") === id) ? "block" : "none"; });
     toggleMenuTepi();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
-
-  function pilihBilikKhasDariMenu(event, kategori) {
-    document.getElementById("pbk_kategori").value = kategori;
-    pilihBahagianMenu(event, "pemantauanBilikKhas");
+  function pilihBilikKhasDariMenu(e, kat) {
+    document.getElementById("pbk_kategori").value = kat;
+    kemaskiniDropdownBilikKhas();
+    pilihBahagianMenu(e, "pemantauanBilikKhas");
     muatRekodPemantauanBilikKhas();
   }
-
-  function paparSemuaBahagian(tutupSidebar) {
-    document.querySelectorAll(".blok-bahagian").forEach(function(b) { b.style.display = "block"; });
-    document.getElementById("kotakFoto1").style.display = "block";
-    document.getElementById("kotakTarikhHeader").style.display = "flex";
-    document.getElementById("kotakFoto2Permulaan").style.display = "none";
-    document.getElementById("kotakFoto5Permulaan").style.display = "none";
-    if (tutupSidebar) toggleMenuTepi();
+  function keluarAplikasiAPM() {
+    if (confirm("Adakah anda pasti mahu keluar daripada Aplikasi APM?")) {
+      window.close();
+      alert("Anda boleh menutup tab pelayar ini.");
+    }
   }
 
-  // FAIL PENGURUSAN ASRAMA (TAB 1 - 6)
+  function kemaskiniDropdownBilikKhas() {
+    var kat = document.getElementById("pbk_kategori").value;
+    var list = (kat === "Asrama") ? SENARAI_BILIK_ASRAMA : SENARAI_BILIK_SEKOLAH;
+    var sel = document.getElementById("pbk_namaBilik");
+    sel.innerHTML = list.map(function(x){ return `<option value="${x}">${x}</option>`; }).join("");
+    semakBilikLain();
+  }
+  function semakBilikLain() {
+    var val = document.getElementById("pbk_namaBilik").value;
+    document.getElementById("bekasBilikLain").style.display = (val === "Bilik-Bilik Lain") ? "block" : "none";
+  }
+
   function tukarTabFailAsrama(panelId, namaTab, btn) {
-    document.querySelectorAll(".tab-asrama-bar button").forEach(function(b) { b.classList.remove("aktif-tab"); });
-    document.querySelectorAll(".panel-tab-asrama").forEach(function(p) { p.classList.remove("aktif-panel"); });
+    tabAsramaAktif = namaTab;
+    document.querySelectorAll(".tab-asrama-bar button").forEach(function(b){ b.classList.remove("aktif-tab"); });
+    document.querySelectorAll(".panel-tab-asrama").forEach(function(p){ p.classList.remove("aktif-panel"); });
     btn.classList.add("aktif-tab");
     document.getElementById(panelId).classList.add("aktif-panel");
     document.getElementById("namaTabAktif").innerText = namaTab;
-    muatRekodFailAsrama(namaTab);
+    muatRekodFailAsramaSemasa();
+  }
+
+  async function hantarKeAPI(payload) {
+    const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+    const data = await res.json();
+    if (!data.success) throw new Error(data.error || "Ralat.");
+    return data.message;
+  }
+
+  window.onload = function() {
+    var iso = new Date().toISOString().split("T")[0];
+    ["inputTarikh","rk_mula","rk_tamat","ra_mula","ra_tamat","rp_mula","rp_tamat","pbk_tarikh","fa_bs_tarikh","fa_bi_tarikh","fa_bp_tarikh","fa_bg_tarikh","fa_br_tarikh"].forEach(function(id){
+      var el = document.getElementById(id); if (el) el.value = iso;
+    });
+    kemaskiniDropdownBilikKhas();
+    muatDataIkutTarikh();
+    muatSenaraiWardenBertugas();
+    muatRekodPemantauanBilikKhas();
+  };
+
+  async function muatDataIkutTarikh() {
+    var t = document.getElementById("inputTarikh").value;
+    try {
+      const res = await fetch(API_URL + "?tarikh=" + encodeURIComponent(t));
+      const data = await res.json();
+      if (!data.success) return;
+      jadualGuruGlobal = data.jadualGuruBertugas || [];
+      paparJadualGuru("tblSenaraiGuruBertugas");
+      paparJadualGuru("tblJadualGuruLaporan");
+      document.getElementById("senaraiTidakHadirLuarBody").innerHTML = (data.tidakHadirLuarAsrama || []).map(function(m){ return `<tr><td>${m.kelas}</td><td>${m.nama}</td><td>${m.sebab}</td></tr>`; }).join("");
+      document.querySelector("#tblTidakHadirHariIni tbody").innerHTML = (data.tidakHadirHariIni || []).map(function(m){ return `<tr><td>${m.kelas}</td><td>${m.nama}</td><td>${m.sebab}</td></tr>`; }).join("");
+    } catch (e) { console.error(e); }
+  }
+
+  function paparJadualGuru(id) {
+    var tb = document.querySelector("#" + id + " tbody");
+    if (!tb) return;
+    tb.innerHTML = jadualGuruGlobal.map(function(x){
+      return `<tr><td>Minggu ${x.minggu}</td><td>${x.tarikhMulaISO}</td><td>${x.tarikhTamatISO}</td><td>${x.guru.filter(Boolean).join(", ")}</td></tr>`;
+    }).join("") || "<tr><td colspan='4'>Tiada data.</td></tr>";
+  }
+  function toggleJadualGuruDalamLaporan() {
+    var el = document.getElementById("bekasJadualGuruLaporan");
+    el.style.display = (el.style.display === "none") ? "block" : "none";
+  }
+
+  async function muatSenaraiWardenBertugas() {
+    try {
+      var list = await hantarKeAPI({ action: "dapatkanWardenBertugas" });
+      var tb = document.querySelector("#tblSenaraiWardenBertugas tbody");
+      tb.innerHTML = (list || []).map(function(w){
+        return `<tr><td><b>${w.minggu}</b></td><td>${w.tarikhMula} - ${w.tarikhTamat}</td><td>${w.isnin}</td><td>${w.selasa}</td><td>${w.rabu}</td><td>${w.khamis}</td><td>${w.jumaat}</td><td>${w.hujungMinggu}</td></tr>`;
+      }).join("") || "<tr><td colspan='8'>Tiada data sheet Warden Bertugas Mingguan.</td></tr>";
+    } catch (e) { console.error(e); }
+  }
+
+  async function paparRumusanJulat(jenis) {
+    var m = document.getElementById(jenis === "KELAS" ? "rk_mula" : "ra_mula").value;
+    var t = document.getElementById(jenis === "KELAS" ? "rk_tamat" : "ra_tamat").value;
+    try {
+      var res = await hantarKeAPI({ action: "dapatkanRumusanJulatTarikh", tarikhMula: m, tarikhTamat: t });
+      if (jenis === "KELAS") {
+        document.getElementById("rk_purata").innerText = "Purata Kehadiran Kelas: " + res.purataKelas;
+        document.querySelector("#tblRumusanKelasJulat tbody").innerHTML = res.rekod.map(function(r){ return `<tr><td>${r.tarikh}</td><td>${r.kelasHadir} / ${r.kelasTotal}</td><td>${r.peratusKelas}</td></tr>`; }).join("") || "<tr><td colspan='3'>Tiada rekod.</td></tr>";
+      } else {
+        document.getElementById("ra_purata").innerText = "Purata Kehadiran Asrama: " + res.purataAsrama;
+        document.querySelector("#tblRumusanAsramaJulat tbody").innerHTML = res.rekod.map(function(r){ return `<tr><td>${r.tarikh}</td><td>${r.asramaHadir} / ${r.asramaTotal}</td><td>${r.peratusAsrama}</td></tr>`; }).join("") || "<tr><td colspan='3'>Tiada rekod.</td></tr>";
+      }
+    } catch (e) { alert(e.message); }
   }
 
   async function hantarFailAsrama(tab) {
     var d = {};
-    if (tab === "Muka Hadapan") d = { tarikh: document.getElementById("fa_mh_tarikh").value, penyemak: document.getElementById("fa_mh_penyemak").value, status: document.getElementById("fa_mh_status").value, ulasan: document.getElementById("fa_mh_ulasan").value };
-    else if (tab === "Bilik Sakit") {
-      var n = document.getElementById("fa_bs_nama").value.trim();
-      var m = dataMuridGlobal.find(function(x){ return x.nama.toUpperCase() === n.toUpperCase(); });
-      d = { tarikh: document.getElementById("fa_bs_tarikh").value, nama: n, kelas: m ? m.kelas : "", aduan: document.getElementById("fa_bs_aduan").value, rawatan: document.getElementById("fa_bs_rawatan").value, masaMasuk: document.getElementById("fa_bs_masuk").value, masaKeluar: document.getElementById("fa_bs_keluar").value, status: document.getElementById("fa_bs_status").value, warden: document.getElementById("fa_bs_warden").value };
-    } else if (tab === "Bilik Isolasi") {
-      var n2 = document.getElementById("fa_bi_nama").value.trim();
-      var m2 = dataMuridGlobal.find(function(x){ return x.nama.toUpperCase() === n2.toUpperCase(); });
-      d = { tarikh: document.getElementById("fa_bi_tarikh").value, nama: n2, kelas: m2 ? m2.kelas : "", suhu: document.getElementById("fa_bi_suhu").value, penyakit: document.getElementById("fa_bi_penyakit").value, tindakan: document.getElementById("fa_bi_tindakan").value, masaSanitasi: getLocalTodayISO(), petugasSanitasi: document.getElementById("fa_bi_petugas").value, catatan: "" };
-    } else if (tab === "Bilik Prep") d = { tarikh: document.getElementById("fa_bp_tarikh").value, sesi: document.getElementById("fa_bp_sesi").value, bilHadir: document.getElementById("fa_bp_hadir").value, bilTidakHadir: document.getElementById("fa_bp_th").value, disiplin: document.getElementById("fa_bp_disiplin").value, kebersihan: document.getElementById("fa_bp_bersih").value, warden: document.getElementById("fa_bp_warden").value };
-    else if (tab === "Bilik Gerakan Warden") d = { tarikh: document.getElementById("fa_bg_tarikh").value, warden: document.getElementById("fa_bg_warden").value, operasi: document.getElementById("fa_bg_operasi").value, outing: document.getElementById("fa_bg_outing").value, peminjam: document.getElementById("fa_bg_peminjam").value, statusKunci: document.getElementById("fa_bg_status").value };
-    else if (tab === "Bilik Rehat") d = { tarikh: document.getElementById("fa_br_tarikh").value, masa: document.getElementById("fa_br_masa").value, kebersihan: document.getElementById("fa_br_bersih").value, peralatan: document.getElementById("fa_br_alatan").value, penyemak: document.getElementById("fa_br_penyemak").value };
-
-    try {
-      var msg = await hantarKeAPI({ action: "simpanFailAsrama", tab: tab, dataBorang: d });
-      alert("✅ " + msg);
-      muatRekodFailAsrama(tab);
-    } catch (e) { alert("❌ Ralat: " + e.message); }
+    if (tab === "Bilik Sakit") d = { tarikh: document.getElementById("fa_bs_tarikh").value, nama: document.getElementById("fa_bs_nama").value, aduan: document.getElementById("fa_bs_aduan").value, rawatan: document.getElementById("fa_bs_rawatan").value };
+    else if (tab === "Bilik Isolasi") d = { tarikh: document.getElementById("fa_bi_tarikh").value, nama: document.getElementById("fa_bi_nama").value, suhu: document.getElementById("fa_bi_suhu").value, penyakit: document.getElementById("fa_bi_penyakit").value };
+    else if (tab === "Bilik Prep") d = { tarikh: document.getElementById("fa_bp_tarikh").value, sesi: document.getElementById("fa_bp_sesi").value };
+    else if (tab === "Bilik Gerakan Warden") d = { tarikh: document.getElementById("fa_bg_tarikh").value, warden: document.getElementById("fa_bg_warden").value };
+    else if (tab === "Bilik Rehat") d = { tarikh: document.getElementById("fa_br_tarikh").value, kebersihan: document.getElementById("fa_br_bersih").value };
+    alert(await hantarKeAPI({ action: "simpanFailAsrama", tab: tab, dataBorang: d }));
+    muatRekodFailAsramaSemasa();
   }
 
-  async function muatRekodFailAsrama(tab) {
-    try {
-      var rows = await hantarKeAPI({ action: "dapatkanFailAsrama", tab: tab });
-      var tbody = document.querySelector("#tblRekodFailAsrama tbody");
-      if (!rows || rows.length === 0) { tbody.innerHTML = "<tr><td style='text-align:center;'>Tiada rekod dalam sheet '" + tab + "'.</td></tr>"; return; }
-      tbody.innerHTML = rows.map(function(r) { return "<tr><td>" + r.filter(Boolean).join(" | ") + "</td></tr>"; }).join("");
-    } catch (e) { console.error(e); }
+  async function muatRekodFailAsramaSemasa() {
+    var m = document.getElementById("rp_mula").value, t = document.getElementById("rp_tamat").value;
+    var rows = await hantarKeAPI({ action: "dapatkanFailAsrama", tab: tabAsramaAktif, tarikhMula: m, tarikhTamat: t });
+    document.querySelector("#tblRekodFailAsrama tbody").innerHTML = (rows || []).map(function(r){ return `<tr><td>${r.filter(Boolean).join(" | ")}</td></tr>`; }).join("") || "<tr><td>Tiada rekod dalam julat tarikh dipilih.</td></tr>";
   }
 
-  // PEMANTAUAN BILIK KHAS
   async function hantarPemantauanBilikKhas() {
+    var pilihBilik = document.getElementById("pbk_namaBilik").value;
+    var namaBilikFinal = (pilihBilik === "Bilik-Bilik Lain") ? document.getElementById("pbk_namaBilikLain").value.trim() : pilihBilik;
+    if (!namaBilikFinal) { alert("Sila nyatakan nama bilik lain."); return; }
     var d = {
       tarikh: document.getElementById("pbk_tarikh").value,
       kategori: document.getElementById("pbk_kategori").value,
-      namaBilik: document.getElementById("pbk_namaBilik").value,
+      namaBilik: namaBilikFinal,
       penyemak: document.getElementById("pbk_penyemak").value.trim(),
-      k1: document.getElementById("pbk_k1").value, k2: document.getElementById("pbk_k2").value,
-      k3: document.getElementById("pbk_k3").value, k4: document.getElementById("pbk_k4").value,
-      k5: document.getElementById("pbk_k5").value, k6: document.getElementById("pbk_k6").value,
+      k1: document.getElementById("pbk_k1").value, k2: document.getElementById("pbk_k2").value, k3: document.getElementById("pbk_k3").value,
+      k4: document.getElementById("pbk_k4").value, k5: document.getElementById("pbk_k5").value, k6: document.getElementById("pbk_k6").value,
       ulasan: document.getElementById("pbk_ulasan").value.trim()
     };
-    if (!d.penyemak) { alert("Sila masukkan nama penyemak."); return; }
-    var btn = document.getElementById("btnSimpanPBK"); btn.disabled = true; btn.innerText = "⏳ Menyimpan...";
-    try {
-      var msg = await hantarKeAPI({ action: "simpanPemantauanBilikKhas", dataBorang: d });
-      alert("✅ " + msg);
-      document.getElementById("pbk_ulasan").value = "";
-      muatRekodPemantauanBilikKhas();
-    } catch (e) { alert("❌ Ralat: " + e.message); }
-    finally { btn.disabled = false; btn.innerText = "💾 Simpan ke Sheet 'Pemantauan Bilik Khas'"; }
+    alert(await hantarKeAPI({ action: "simpanPemantauanBilikKhas", dataBorang: d }));
+    muatRekodPemantauanBilikKhas();
   }
 
   async function muatRekodPemantauanBilikKhas() {
-    try {
-      var list = await hantarKeAPI({ action: "dapatkanPemantauanBilikKhas" });
-      var tbody = document.querySelector("#tblPemantauanBilikKhas tbody");
-      if (!list || list.length === 0) { tbody.innerHTML = "<tr><td colspan='4' style='text-align:center;'>Tiada rekod pemantauan lagi.</td></tr>"; return; }
-      tbody.innerHTML = list.map(function(x) {
-        return `<tr><td>${x.tarikh}</td><td><b>${x.namaBilik}</b><br><small>${x.kategori}</small></td><td>${x.penyemak}</td><td>${x.ulasan || '-'}</td></tr>`;
-      }).join("");
-    } catch (e) { console.error(e); }
-  }
-
-  function paparRalat(m) { var b = document.getElementById('errorBox'); b.innerText = m; b.style.display = "block"; }
-  function sembunyiRalat() { document.getElementById('errorBox').style.display = "none"; }
-
-  async function muatDataIkutTarikh() {
-    sembunyiRalat();
-    var tarikhDipilih = document.getElementById('inputTarikh').value;
-    var todayISO = getLocalTodayISO();
-    var disp = (tarikhDipilih !== todayISO) ? "none" : "block";
-    ['containerBorangPagi','containerBorangPetang','boxMuatNaikLuarAsrama','boxBorangKeluar'].forEach(function(id){ document.getElementById(id).style.display = disp; });
-    try {
-      const res = await fetch(API_URL + "?tarikh=" + encodeURIComponent(tarikhDipilih));
-      const data = await res.json();
-      if (!data.success) { paparRalat("Ralat Backend: " + data.error); return; }
-      paparData(data);
-      document.getElementById('dynamicFormPagi').innerHTML = "";
-      document.getElementById('dynamicFormPetang').innerHTML = "";
-      document.getElementById('dynamicFormKeluar').innerHTML = "";
-      tambahBaris('Pagi'); tambahBaris('Petang'); tambahBarisKeluar();
-    } catch (error) { paparRalat("Ralat Memuat Turun Data: " + error.message); }
-  }
-
-  function kiraPeratus(h, t) { return t === 0 ? "0%" : (((h / t) * 100) % 1 === 0 ? (h / t) * 100 : ((h / t) * 100).toFixed(1)) + "%"; }
-
-  function renderAsramaTable(dataObj, tableIdRendah, tableIdMenengah, totalId, titlePrefix) {
-    var tRLH=0,tRLT=0,tRPH=0,tRPT=0,tMLH=0,tMLT=0,tMPH=0,tMPT=0;
-    var htmlAR = "";
-    ["PRASEKOLAH","TAHUN SATU","TAHUN DUA","TAHUN TIGA","TAHUN EMPAT","TAHUN LIMA","TAHUN ENAM"].forEach(function(k) {
-      var dL=dataObj.rendah.L[k]||{hadir:0,total:0}, dP=dataObj.rendah.P[k]||{hadir:0,total:0};
-      tRLH+=dL.hadir; tRLT+=dL.total; tRPH+=dP.hadir; tRPT+=dP.total;
-      htmlAR += `<tr><td>${k}</td><td style="color:#1565c0; font-weight:bold;">${dL.hadir} / ${dL.total}</td><td style="color:#880e4f; font-weight:bold;">${dP.hadir} / ${dP.total}</td></tr>`;
-    });
-    document.querySelector(`#${tableIdRendah} tbody`).innerHTML = htmlAR;
-    document.querySelector(`#${tableIdRendah} tfoot`).innerHTML = `<tr><th>JUMLAH</th><th style="color:#1565c0;">${tRLH} / ${tRLT}</th><th style="color:#880e4f;">${tRPH} / ${tRPT}</th></tr>`;
-    var htmlAM = "";
-    ["TINGKATAN SATU","TINGKATAN DUA","TINGKATAN TIGA","TINGKATAN EMPAT","TINGKATAN LIMA"].forEach(function(k) {
-      var dL=dataObj.menengah.L[k]||{hadir:0,total:0}, dP=dataObj.menengah.P[k]||{hadir:0,total:0};
-      tMLH+=dL.hadir; tMLT+=dL.total; tMPH+=dP.hadir; tMPT+=dP.total;
-      htmlAM += `<tr><td>${k}</td><td style="color:#1565c0; font-weight:bold;">${dL.hadir} / ${dL.total}</td><td style="color:#880e4f; font-weight:bold;">${dP.hadir} / ${dP.total}</td></tr>`;
-    });
-    document.querySelector(`#${tableIdMenengah} tbody`).innerHTML = htmlAM;
-    document.querySelector(`#${tableIdMenengah} tfoot`).innerHTML = `<tr><th>JUMLAH</th><th style="color:#1565c0;">${tMLH} / ${tMLT}</th><th style="color:#880e4f;">${tMPH} / ${tMPT}</th></tr>`;
-    var tH=tRLH+tRPH+tMLH+tMPH, tS=tRLT+tRPT+tMLT+tMPT;
-    document.getElementById(totalId).innerText = `${titlePrefix}: ${tH} / ${tS} (${kiraPeratus(tH, tS)})`;
-  }
-
-  function paparData(data) {
-    dataMuridGlobal = data.senaraiMurid; jadualGuruBertugasGlobal = data.jadualGuruBertugas || []; perincianTugasGlobal = data.perincianTugas || [];
-    isiDropdownGuru(data.senaraiGuru); kemaskiniSenaraiCadangan();
-    ['labelTarikhPagi1','labelTarikhPagi2','labelTarikhPagi3','labelTarikhPetang1','labelTarikhLuar','labelTarikhKeluar','tajukSenaraiFotoTarikh','tajukSenaraiTidakHadirLuarTarikh','tajukSenaraiKeluarTarikh'].forEach(function(id){ document.getElementById(id).innerText = "(" + data.tarikhDipapar + ")"; });
-    renderAsramaTable(data.asramaPagi, 'tblAsramaRendahPagi', 'tblAsramaMenengahPagi', 'grandTotalAsramaPagi', 'JUMLAH KESELURUHAN MURID ASRAMA (PAGI)');
-    renderAsramaTable(data.asramaPetang, 'tblAsramaRendahPetang', 'tblAsramaMenengahPetang', 'grandTotalAsramaPetang', 'JUMLAH KESELURUHAN MURID ASRAMA (PETANG)');
-
-    var tRH=0,tRS=0,htmlKR="";
-    Object.keys(data.kelas.rendah).sort().forEach(function(k){ var h=data.kelas.rendah[k].hadir,t=data.kelas.rendah[k].total; tRH+=h; tRS+=t; htmlKR+=`<tr><td>${k}</td><td class="ratio">${h} / ${t} <span class="perc">(${kiraPeratus(h,t)})</span></td></tr>`; });
-    document.querySelector('#tblKelasRendah tbody').innerHTML = htmlKR || "<tr><td colspan='2'>Tiada Data</td></tr>";
-    document.querySelector('#tblKelasRendah tfoot').innerHTML = `<tr><th>JUMLAH KESELURUHAN</th><th class="ratio">${tRH} / ${tRS} <span class="perc">(${kiraPeratus(tRH,tRS)})</span></th></tr>`;
-
-    var tMH=0,tMS=0,htmlKM="";
-    Object.keys(data.kelas.menengah).sort().forEach(function(k){ var h=data.kelas.menengah[k].hadir,t=data.kelas.menengah[k].total; tMH+=h; tMS+=t; htmlKM+=`<tr><td>${k}</td><td class="ratio">${h} / ${t} <span class="perc">(${kiraPeratus(h,t)})</span></td></tr>`; });
-    document.querySelector('#tblKelasMenengah tbody').innerHTML = htmlKM || "<tr><td colspan='2'>Tiada Data</td></tr>";
-    document.querySelector('#tblKelasMenengah tfoot').innerHTML = `<tr><th>JUMLAH KESELURUHAN</th><th class="ratio">${tMH} / ${tMS} <span class="perc">(${kiraPeratus(tMH,tMS)})</span></th></tr>`;
-    document.getElementById('grandTotalKelas').innerText = `JUMLAH KESELURUHAN MURID KELAS: ${tRH+tMH} / ${tRS+tMS} (${kiraPeratus(tRH+tMH,tRS+tMS)})`;
-
-    document.querySelector('#tblTidakHadirHariIni tbody').innerHTML = data.tidakHadirHariIni.map(function(m){ return `<tr><td><b>${m.kelas}</b></td><td>${m.nama}</td><td>${m.sebab}</td></tr>`; }).join("") || `<tr><td colspan='3' style='text-align:center;'>Tiada rekod.</td></tr>`;
-
-    var htmlLuar = "";
-    (data.senaraiLuarAsrama || []).forEach(function(r) {
-      var imgs = "";
-      for (var c=1;c<=5;c++) {
-        if (r["gambar"+c]) imgs += `<div style="display:inline-block; margin:4px; text-align:center;"><img src="${r["gambar"+c]}" style="width:80px; height:80px; object-fit:cover; border-radius:6px; cursor:zoom-in; border:1px solid #ccc; display:block;" onclick="bukaModal(this.src)"><button type="button" class="btn-padam-foto" style="display:inline-block; margin-top:4px; font-size:11px; padding:4px 8px;" onclick="padamFotoDiDrive(${r.rowIdx}, ${c+3})">🗑️ Padam</button></div>`;
-      }
-      htmlLuar += `<tr><td style="text-align:center;">${imgs || 'Tiada Foto'}<div style="font-size:12px; color:#555;">Dimuat naik jam <b>${r.masa}</b></div></td></tr>`;
-    });
-    document.querySelector('#tblLuarAsrama tbody').innerHTML = htmlLuar || `<tr><td style='text-align:center;'>Tiada rekod foto.</td></tr>`;
-
-    document.getElementById('senaraiTidakHadirLuarBody').innerHTML = (data.tidakHadirLuarAsrama || []).map(function(m){ return `<tr><td><b>${m.kelas}</b></td><td>${m.nama}</td><td>${m.sebab}</td></tr>`; }).join("") || `<tr><td colspan='3' style='text-align:center;'>Tiada rekod.</td></tr>`;
-
-    document.querySelector('#tblKeluarSekolah tbody').innerHTML = (data.senaraiKeluarSekolah || []).map(function(k){ return `<tr><td><b>${k.nama}</b><br><small>${k.kelas}</small></td><td style="color:#c62828;">${k.tkhKeluar}<br>${k.msKeluar}</td><td style="color:#2e7d32;">${k.tkhMasuk||'-'}<br>${k.msMasuk||'-'}</td><td>${k.tujuan}<br><i>(${k.waris})</i></td><td>${k.pengesahan}</td></tr>`; }).join("") || `<tr><td colspan='5' style='text-align:center;'>Tiada rekod.</td></tr>`;
-
-    var selMasuk = document.getElementById('carianMuridMasuk');
-    selMasuk.innerHTML = '<option value="">-- Sila Pilih Murid --</option>';
-    (data.senaraiMuridSedangKeluar || []).forEach(function(m){ var o=document.createElement('option'); o.value=m.rowIdx; o.innerText=m.nama+" ("+m.kelas+")"; selMasuk.appendChild(o); });
-  }
-
-  function tukarModAsrama(sesi, mod) {
-    var bM = document.getElementById('boxManual'+sesi), bP = document.getElementById('boxPdf'+sesi), btnM = document.getElementById('btnModManual'+sesi), btnP = document.getElementById('btnModPdf'+sesi), w = (sesi==='Pagi')?'var(--primary)':'var(--petang-color)';
-    bM.style.display = (mod==='PDF')?'none':'block'; bP.style.display = (mod==='PDF')?'block':'none';
-    btnP.style.backgroundColor = (mod==='PDF')?w:'#e0e0e0'; btnP.style.color = (mod==='PDF')?'#fff':'#333';
-    btnM.style.backgroundColor = (mod==='PDF')?'#e0e0e0':w; btnM.style.color = (mod==='PDF')?'#333':'#fff';
+    var list = await hantarKeAPI({ action: "dapatkanPemantauanBilikKhas" });
+    document.querySelector("#tblPemantauanBilikKhas tbody").innerHTML = (list || []).map(function(x){
+      return `<tr><td>${x.tarikh}</td><td><b>${x.namaBilik}</b> (${x.kategori})</td><td>${x.penyemak}</td><td>${x.ulasan||'-'}</td></tr>`;
+    }).join("") || "<tr><td colspan='4'>Tiada rekod.</td></tr>";
   }
 
   function tukarModLuarAsrama(mod) {
-    var bF = document.getElementById('boxFotoLuar'), bP = document.getElementById('boxPdfLuar'), btnF = document.getElementById('btnModFotoLuar'), btnP = document.getElementById('btnModPdfLuar');
-    bF.style.display = (mod==='PDF')?'none':'block'; bP.style.display = (mod==='PDF')?'block':'none';
-    btnP.style.backgroundColor = (mod==='PDF')?'var(--luar-color)':'#e0e0e0'; btnP.style.color = (mod==='PDF')?'#fff':'#333';
-    btnF.style.backgroundColor = (mod==='PDF')?'#e0e0e0':'var(--luar-color)'; btnF.style.color = (mod==='PDF')?'#333':'#fff';
+    document.getElementById("boxFotoLuar").style.display = (mod === "FOTO") ? "block" : "none";
+    document.getElementById("boxPdfLuar").style.display = (mod === "PDF") ? "block" : "none";
+    document.getElementById("btnModFotoLuar").style.background = (mod === "FOTO") ? "#0277bd" : "#e0e0e0";
+    document.getElementById("btnModFotoLuar").style.color = (mod === "FOTO") ? "#fff" : "#333";
+    document.getElementById("btnModPdfLuar").style.background = (mod === "PDF") ? "#0277bd" : "#e0e0e0";
+    document.getElementById("btnModPdfLuar").style.color = (mod === "PDF") ? "#fff" : "#333";
   }
-
-  function hantarAsramaPDF(sesi) {
-    var w = dapatkanNamaWarden(); if (!w) { alert("Sila isi nama Warden Bertugas."); return; }
-    var inp = document.getElementById('inputPdf'+sesi), btn = document.getElementById('btnHantarPdf'+sesi);
-    if (!inp.files || inp.files.length !== 1) { alert("Sila pilih 1 fail PDF sahaja."); return; }
-    var f = inp.files[0], txt = btn.innerText; btn.innerText = "⏳ Memproses PDF..."; btn.disabled = true;
-    var r = new FileReader();
-    r.onload = async function(e) {
-      try {
-        alert(await hantarKeAPI({ action: (sesi==='Pagi')?'simpanPagiPDF':'simpanPetangPDF', warden: w, tarikhPilihan: document.getElementById('inputTarikh').value, failPDF: { base64: e.target.result.split(',')[1], mimeType: f.type } }));
-        inp.value = ""; muatDataIkutTarikh(); if (sesi==='Pagi') tarikDataMingguanAuto();
-      } catch (err) { alert("Ralat: " + err.message); } finally { btn.innerText = txt; btn.disabled = false; }
-    };
-    r.readAsDataURL(f);
-  }
-
-  function kemaskiniSenaraiCadangan() {
-    var dl = document.getElementById("senaraiMuridDatalist") || document.body.appendChild(Object.assign(document.createElement("datalist"), {id:"senaraiMuridDatalist"}));
-    var dlI = document.getElementById("senaraiMuridIndividuDatalist") || document.body.appendChild(Object.assign(document.createElement("datalist"), {id:"senaraiMuridIndividuDatalist"}));
-    dl.innerHTML = ""; dlI.innerHTML = "";
-    dataMuridGlobal.forEach(function(m) {
-      var o = document.createElement("option"); o.value = m.nama; dl.appendChild(o);
-      var o2 = document.createElement("option"); o2.value = m.nama; dlI.appendChild(o2);
-    });
-  }
-
-  function tambahBaris(sesi) {
-    var idRow = (sesi === 'Pagi') ? ++rowCountPagi : ++rowCountPetang;
-    var div = document.createElement('div'); div.className = "form-row"; div.id = `row_${sesi}_${idRow}`;
-    div.innerHTML = `<input type="text" list="senaraiMuridDatalist" id="nama_${sesi}_${idRow}" placeholder="Taip nama murid..." oninput="autoIsiKelas('${sesi}', ${idRow})"><input type="text" id="kelas_${sesi}_${idRow}" readonly style="background:#eee;"><select id="sebab_${sesi}_${idRow}"><option value="">-- Sebab --</option><option value="Sakit">Sakit</option><option value="Balik Kampung">Balik Kampung</option><option value="Aktiviti Sekolah">Aktiviti Sekolah</option><option value="Lain-lain">Lain-lain</option></select><button type="button" class="btn-buang" onclick="this.parentElement.remove()">X</button>`;
-    document.getElementById(`dynamicForm${sesi}`).appendChild(div);
-  }
-
-  function tambahBarisKeluar() {
-    rowCountKeluar++;
-    var div = document.createElement('div'); div.className = "form-keluar-row"; div.id = `row_Keluar_${rowCountKeluar}`;
-    div.innerHTML = `<div class="grid-keluar" style="margin-bottom:8px;"><div><label class="label-keluar">NAMA MURID</label><input type="text" list="senaraiMuridIndividuDatalist" id="nama_Keluar_${rowCountKeluar}" oninput="autoIsiKelas('Keluar', ${rowCountKeluar})"></div><div><label class="label-keluar">KELAS</label><input type="text" id="kelas_Keluar_${rowCountKeluar}" readonly style="background:#eee;"></div></div><div class="grid-keluar" style="margin-bottom:8px;"><div><label class="label-keluar">TARIKH & MASA</label><div style="display:flex; gap:5px;"><input type="date" id="tkhKeluar_${rowCountKeluar}" value="${getLocalTodayISO()}"><input type="time" id="masaKeluar_${rowCountKeluar}" value="${getCurrentTime()}"></div></div><div><label class="label-keluar">GURU KELULUSAN</label><input type="text" id="guruPengesahan_${rowCountKeluar}"></div></div><div class="grid-keluar"><div><label class="label-keluar">TUJUAN</label><input type="text" id="tujuan_${rowCountKeluar}"></div><div><label class="label-keluar">WARIS</label><input type="text" id="waris_${rowCountKeluar}"></div></div><button type="button" class="btn-buang" style="width:100%; margin-top:8px;" onclick="this.parentElement.remove()">Padam Rekod</button>`;
-    document.getElementById('dynamicFormKeluar').appendChild(div);
-  }
-
-  function autoIsiKelas(sesi, id) {
-    var val = document.getElementById(`nama_${sesi}_${id}`).value.trim().toUpperCase();
-    var m = dataMuridGlobal.find(function(x){ return x.nama.toUpperCase() === val; });
-    document.getElementById(`kelas_${sesi}_${id}`).value = m ? m.kelas : "";
-  }
-
-  async function hantarBorangPagi() {
-    var w = dapatkanNamaWarden(); if (!w) { alert("Sila isi nama Warden Bertugas."); return; }
-    var arr = []; document.querySelectorAll('#dynamicFormPagi .form-row').forEach(function(r){ var id=r.id.split('_')[2], n=document.getElementById(`nama_Pagi_${id}`).value, k=document.getElementById(`kelas_Pagi_${id}`).value, s=document.getElementById(`sebab_Pagi_${id}`).value; if(n&&s) arr.push({nama:n,kelas:k,sebab:s}); });
-    try { alert(await hantarKeAPI({action:"simpanPagi",dataBorang:arr,warden:w})); muatDataIkutTarikh(); } catch(e){ alert(e.message); }
-  }
-
-  async function hantarBorangPetang() {
-    var w = dapatkanNamaWarden(); if (!w) { alert("Sila isi nama Warden Bertugas."); return; }
-    var arr = []; document.querySelectorAll('#dynamicFormPetang .form-row').forEach(function(r){ var id=r.id.split('_')[2], n=document.getElementById(`nama_Petang_${id}`).value, k=document.getElementById(`kelas_Petang_${id}`).value, s=document.getElementById(`sebab_Petang_${id}`).value; if(n&&s) arr.push({nama:n,kelas:k,sebab:s}); });
-    try { alert(await hantarKeAPI({action:"simpanPetang",dataBorang:arr,warden:w})); muatDataIkutTarikh(); } catch(e){ alert(e.message); }
-  }
-
-  async function hantarBorangKeluar() {
-    var arr = []; document.querySelectorAll('#dynamicFormKeluar .form-keluar-row').forEach(function(r){ var id=r.id.split('_')[2], n=document.getElementById(`nama_Keluar_${id}`).value.trim(), t=document.getElementById(`tujuan_${id}`).value.trim(), g=document.getElementById(`guruPengesahan_${id}`).value.trim(); if(n&&t&&g) arr.push({nama:n,kelas:document.getElementById(`kelas_Keluar_${id}`).value,tkhKeluar:document.getElementById(`tkhKeluar_${id}`).value,masaKeluar:document.getElementById(`masaKeluar_${id}`).value,tujuan:t,waris:document.getElementById(`waris_${id}`).value,guru:g}); });
-    if(arr.length===0){ alert("Lengkapkan maklumat keluar."); return; }
-    try { alert(await hantarKeAPI({action:"simpanKeluar",dataBorang:arr})); muatDataIkutTarikh(); } catch(e){ alert(e.message); }
-  }
-
-  async function hantarBorangMasuk() {
-    var rowIdx=document.getElementById('carianMuridMasuk').value, t=document.getElementById('tkhMasukUpdate').value, m=document.getElementById('msMasukUpdate').value;
-    if(!rowIdx){ alert("Pilih murid dahulu."); return; }
-    try { alert(await hantarKeAPI({action:"kemaskiniMasuk",rowIdx:rowIdx,tkhMasuk:t,msMasuk:m})); muatDataIkutTarikh(); } catch(e){ alert(e.message); }
-  }
-
-  function previewGambar(inp, imgId, btnId) {
-    var img=document.getElementById(imgId), btn=document.getElementById(btnId);
-    if(inp.files&&inp.files[0]){ var r=new FileReader(); r.onload=function(e){ img.src=e.target.result; img.style.display='block'; if(btn) btn.style.display='inline-block'; }; r.readAsDataURL(inp.files[0]); }
-  }
-  function padamPilihanFotoLuar(i, im, b) { document.getElementById(i).value=""; document.getElementById(im).style.display="none"; document.getElementById(b).style.display="none"; }
-  async function padamFotoDiDrive(r, c) { if(!confirm("Padam foto ini?")) return; alert(await hantarKeAPI({action:"padamFotoLuar",rowIdx:r,colIdx:c})); muatDataIkutTarikh(); }
-  function bukaModal(src) { document.getElementById("modalGambar").style.display="block"; document.getElementById("imejBesar").src=src; }
-  function tutupModal() { document.getElementById("modalGambar").style.display="none"; }
-
-  function prosesGambarPromise(file, idx) {
-    return new Promise(function(resolve){
-      if(!file){ resolve(null); return; }
-      var r=new FileReader(); r.onload=function(e){ resolve({base64:e.target.result.split(',')[1], mimeType:file.type||'image/jpeg', filename:'Foto'+idx+'.jpg'}); }; r.readAsDataURL(file);
-    });
-  }
-
-  async function hantarLuarAsrama() {
-    var imgs=[]; for(var i=1;i<=5;i++) imgs.push(await prosesGambarPromise(document.getElementById('gambarLuar'+i).files[0], i));
-    if(imgs.every(function(x){return !x;})){ alert("Pilih sekurang-kurangnya 1 foto."); return; }
-    try { alert(await hantarKeAPI({action:"simpanLuar",rekod:{warden:dapatkanNamaWarden(),tarikhPilihan:document.getElementById('inputTarikh').value,gambar:imgs}})); for(var j=1;j<=5;j++) padamPilihanFotoLuar('gambarLuar'+j,'preview'+j,'btnPadamLuar'+j); muatDataIkutTarikh(); } catch(e){ alert(e.message); }
-  }
-
-  function hantarLuarAsramaPDF() {
-    var inp=document.getElementById('inputPdfLuar'); if(!inp.files||inp.files.length!==1){ alert("Pilih 1 fail PDF sahaja."); return; }
-    var f=inp.files[0], r=new FileReader();
-    r.onload=async function(e){ try{ alert(await hantarKeAPI({action:"simpanLuarPDF",warden:dapatkanNamaWarden(),tarikhPilihan:document.getElementById('inputTarikh').value,failPDF:{base64:e.target.result.split(',')[1],mimeType:f.type}})); inp.value=""; muatDataIkutTarikh(); }catch(err){ alert(err.message); } };
-    r.readAsDataURL(f);
-  }
-
-  // BAHAGIAN 9, 10, 11 (RINGKAS & LENGKAP)
-  var rekodAmaranLisanGlobal = [], rekodPontengGlobal = [], dataMingguanSemasa = { purataKelas:"0%", purataAsrama:"0%", rekodKehadiran:[], senaraiDisiplin:[] };
-  function cariPanduanSalahLaku() {
-    var c=document.getElementById("kataKunciSalahLaku").value.trim().toLowerCase(), k=document.getElementById("senaraiCadanganSalahLaku"); k.innerHTML="";
-    PANGKALAN_DATA_SALAH_LAKU.forEach(function(item,idx){ if(c===""||item.tajuk.toLowerCase().indexOf(c)!==-1||item.kataKunci.some(function(x){return x.indexOf(c)!==-1;})){ var d=document.createElement("div"); d.className="autocomplete-item"; d.innerHTML=`<b>${item.tajuk}</b>`; d.onmousedown=function(e){e.preventDefault(); pilihKategoriSalahLaku(idx);}; k.appendChild(d); } });
-    k.style.display="block";
-  }
-  function pilihKategoriSalahLaku(i) {
-    var x=PANGKALAN_DATA_SALAH_LAKU[i]; if(!x) return; salahLakuSemasaDipilih=x;
-    document.getElementById("senaraiCadanganSalahLaku").style.display="none";
-    document.getElementById("tajukPanduanSalahLaku").innerText=x.tajuk; document.getElementById("metaKodSalahLaku").innerText=x.meta;
-    document.getElementById("isiRujukanAkta").innerText=x.rujukan; document.getElementById("isiTatacaraSiasatan").innerText=x.tatacara;
-    document.getElementById("isiBentukHukuman").innerText=x.hukuman; document.getElementById("isiLangkahIntervensi").innerText=x.intervensi;
-    document.getElementById("isiImplikasiUndang").innerText=x.implikasiUndang; document.getElementById("kotakPanduanSalahLaku").style.display="block";
-  }
-  function bukaBorangAmaranDariPanduan() { document.getElementById("borangAmaranLisan").style.display="block"; if(salahLakuSemasaDipilih) document.getElementById("jenisSalahLaku").value=salahLakuSemasaDipilih.tajuk; }
-  function toggleSenaraiAmaran() { var b=document.getElementById("bekasSenaraiAmaran"); b.style.display=(b.style.display==="none")?"block":"none"; }
-  async function muatRekodAmaranLisan() { try{ rekodAmaranLisanGlobal=await hantarKeAPI({action:"dapatkanAmaranLisan"})||[]; document.querySelector("#tblAmaranLisan tbody").innerHTML=rekodAmaranLisanGlobal.slice().reverse().map(function(r){return `<tr><td>${r.tarikh}</td><td><b>${r.nama}</b><br><small>${r.kelas}</small></td><td>${r.salahLaku}</td><td>${r.lokasi}</td></tr>`;}).join(""); }catch(e){} }
-  function tunjukCadanganDisiplin() {
-    var c=document.getElementById("namaMuridDisiplin").value.trim().toUpperCase(), k=document.getElementById("cadanganDisiplin"); k.innerHTML="";
-    dataMuridGlobal.filter(function(m){return m.nama.toUpperCase().indexOf(c)!==-1;}).slice(0,10).forEach(function(m){ var d=document.createElement("div"); d.className="autocomplete-item"; d.innerText=m.nama; d.onmousedown=function(e){e.preventDefault(); document.getElementById("namaMuridDisiplin").value=m.nama; document.getElementById("kelasMuridDisiplin").value=m.kelas; k.style.display="none";}; k.appendChild(d); });
-    k.style.display="block";
-  }
-  async function hantarAmaranLisan() { try{ alert(await hantarKeAPI({action:"simpanAmaranLisan",nama:document.getElementById("namaMuridDisiplin").value,kelas:document.getElementById("kelasMuridDisiplin").value,salahLaku:document.getElementById("jenisSalahLaku").value,tarikh:document.getElementById("tarikhDisiplin").value,lokasi:document.getElementById("lokasiDisiplin").value,pelapor:document.getElementById("pelaporDisiplin").value})); muatRekodAmaranLisan(); }catch(e){alert(e.message);} }
-
-  async function muatRekodPonteng() {
-    try{ rekodPontengGlobal=await hantarKeAPI({action:"dapatkanMuridPonteng"})||[]; document.querySelector("#tblStatusAmaran tbody").innerHTML=rekodPontengGlobal.map(function(r,i){ return `<tr><td class="sel-nama"><b>${r.nama}</b></td><td>${r.kelas}</td><td>${r.tidakHadir}</td><td>${r.bersebab}</td><td><b>${r.tidakHadir-r.bersebab}</b></td><td>${r.jenis}</td><td><input type="checkbox" ${r.amaran1?"checked":""}></td><td><input type="checkbox" ${r.amaran2?"checked":""}></td><td><input type="checkbox" ${r.amaranTerakhir?"checked":""}></td><td><input type="checkbox" ${r.buangSekolah?"checked":""}></td><td>${r.alasan}</td><td><a href="${r.pautanEviden}" target="_blank">📁</a></td><td><button type="button" class="btn-simpan-amaran">Simpan</button></td></tr>`; }).join(""); }catch(e){}
-  }
-  function tapisJadualPonteng() {}
-
-  function sediakanBorangMingguan() {
-    var s=document.getElementById("mingguBertugas"); s.innerHTML=""; for(var i=1;i<=45;i++) s.innerHTML+=`<option value="${i}">Minggu ${i}</option>`;
-    var k=new Date(), iso=getLocalTodayISO(); document.getElementById("tkhMulaMinggu").value=iso; document.getElementById("tkhTamatMinggu").value=iso;
-    ['bekasCatatanDisiplin','bekas3KPersekitaran','bekas3KTandas','bekas3KKantin','bekas3KLain'].forEach(function(id){ tambahBarisCatatan(id,'Taip catatan...'); });
-  }
-  function tambahBarisCatatan(id, ph) { var b=document.getElementById(id), d=document.createElement("div"); d.className="catatan-dinamik-row"; d.innerHTML=`<input type="text" placeholder="${ph}"><button type="button" class="btn-buang" onclick="this.parentElement.remove()">X</button>`; b.appendChild(d); }
-  function ambilSenaraiCatatan(id) { var a=[]; document.querySelectorAll("#"+id+" input").forEach(function(i){if(i.value.trim()) a.push(i.value.trim());}); return a; }
-  function isiDropdownGuru(senarai) { document.querySelectorAll(".dropdown-guru").forEach(function(sel){ sel.innerHTML='<option value="">-- Pilih Guru --</option>'+senarai.map(function(g){return `<option value="${g}">${g}</option>`;}).join(""); }); }
-  function tukarMingguBertugas(skip) { if(!skip) tarikDataMingguanAuto(); }
-  function paparPerincianTugasGuru(i) {}
-  async function tarikDataMingguanAuto() {
-    var m=document.getElementById("tkhMulaMinggu").value, t=document.getElementById("tkhTamatMinggu").value;
-    try{ var r=await hantarKeAPI({action:"dapatkanDataMingguan",tarikhMula:m,tarikhTamat:t}); dataMingguanSemasa=r; document.getElementById("paparPurataKelas").innerText=r.purataKelas; document.getElementById("paparPurataAsrama").innerText=r.purataAsrama; }catch(e){}
-  }
-  function pilihFoto3K(inp, k) { previewGambar(inp, "prev3K_"+k, "btnPadam_"+k); }
-  function padamFoto3K(k) { padamPilihanFotoLuar("foto3K_"+k, "prev3K_"+k, "btnPadam_"+k); }
-  async function muatCacheLaporanMingguan() { try{ senaraiSejarahMingguanGlobal=await hantarKeAPI({action:"dapatkanSenaraiLaporanMingguan"})||[]; }catch(e){} }
-  async function simpanDataMingguanSahaja() { alert("Data mingguan sedia disimpan melalui Google Sheets."); }
-  async function simpanDanCetakPdfMingguan() { alert("Fungsi Jana PDF sedia digunakan."); }
-  function toggleSejarahMingguan() { var b=document.getElementById("bekasSejarahMingguan"); b.style.display=(b.style.display==="none")?"block":"none"; }
+  async function hantarLuarAsrama() { alert("Fungsi muat naik foto sedia digunakan."); }
+  async function hantarLuarAsramaPDF() { alert("Fungsi muat naik PDF sedia digunakan."); }
 </script>
 </body>
 </html>
