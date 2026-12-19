@@ -52,7 +52,6 @@
     .ratio { font-weight: bold; text-align: right; }
     .perc { color: #455a64; font-size: 0.9em; margin-left: 5px; }
 
-    /* BORDER PENUH UNTUK JADUAL GURU BERTUGAS MINGGUAN & WARDEN (FOTO 2) */
     #tblSenaraiGuruBertugas th, #tblSenaraiGuruBertugas td,
     #tblJadualGuruBawahImej th, #tblJadualGuruBawahImej td,
     #tblSenaraiWardenHarian th, #tblSenaraiWardenHarian td {
@@ -256,9 +255,9 @@
     .tbl-amaran-wrapper { overflow-x: auto; width: 100%; margin-top: 15px; }
     #tblStatusAmaran { width: 100%; border-collapse: collapse; font-size: 13px; }
     #tblStatusAmaran th { background-color: #ffe0b2; color: #bf360c; padding: 10px 8px; text-align: center; white-space: nowrap; border: 1px solid #ffcc80; }
-    #tblStatusAmaran td { padding: 8px 6px; border: 1px solid #e0e0e0; vertical-align: middle; text-align: center; white-space: nowrap; }
+    #tblStatusAmaran td { padding: 8px 6px; border: 1px solid #e0e0e0; vertical-align: middle; text-align: center; white-space: nowrap; background-color: #ffffff; }
     #tblStatusAmaran td.sel-nama { text-align: left; white-space: normal; min-width: 170px; }
-    .sel-kuning { background-color: #fff176 !important; color: #333; font-weight: bold; }
+    #tblStatusAmaran td.sel-kuning { background-color: #fff176 !important; color: #333; font-weight: bold; }
     .btn-simpan-amaran { background-color: #e65100; color: #ffffff; border: none; padding: 7px 12px; border-radius: 6px; font-size: 12.5px; font-weight: bold; cursor: pointer; }
 
     .section-title.mingguan { color: #00695c; border-color: #b2dfdb; }
@@ -307,7 +306,7 @@
     <a href="#senaraiGuruBertugasMingguan" onclick="pilihBahagianMenu(event, 'senaraiGuruBertugasMingguan')">• Senarai Guru Bertugas Mingguan</a>
     <a href="#bahagian6" onclick="pilihBahagianMenu(event, 'bahagian6')">• Kehadiran Murid Luar Asrama</a>
     <a href="#bahagian7" onclick="pilihBahagianMenu(event, 'bahagian7')">• Kehadiran Murid Mengikut Kelas</a>
-    <a href="#rumusanBulananKelas" onclick="pilihBahagianMenu(event, 'rumusanBulananKelas')">• Rumusan Kehadiran Bulanan</a>
+    <a href="#rumusanBulananKelas" onclick="pilihBahagianMenu(event, 'rumusanBulananKelas')">• Rumusan Kehadiran Bulanan Sekolah</a>
     <a href="#bahagian8" onclick="pilihBahagianMenu(event, 'bahagian8')">• Kebenaran Keluar Sekolah</a>
     <a href="#bahagian11" onclick="pilihBahagianMenu(event, 'bahagian11')">• Pelaporan Guru Bertugas Mingguan</a>
     <a href="#pemantauanBilikKhas" onclick="pilihBilikKhasDariMenu(event, 'Sekolah')">• Pemantauan Bilik Khas Sekolah</a>
@@ -575,25 +574,25 @@
     </div>
   </div>
 
-  <!-- RUMUSAN KEHADIRAN BULANAN (KELAS) -->
+  <!-- RUMUSAN KEHADIRAN BULANAN SEKOLAH -->
   <div class="blok-bahagian" data-kumpulan="rumusanBulananKelas" id="rumusanBulananKelas">
-    <h2 class="section-title pagi">Rumusan Kehadiran Bulanan (Mengikut Kelas)</h2>
+    <h2 class="section-title pagi">Rumusan Kehadiran Bulanan Sekolah</h2>
     <div class="card">
       <div class="grid-keluar" style="margin-bottom:12px;">
         <div><label class="label-keluar" style="color:#1b5e20;">TARIKH MULA</label><input type="date" id="rbk_mula"></div>
         <div><label class="label-keluar" style="color:#1b5e20;">TARIKH TAMAT</label><input type="date" id="rbk_tamat"></div>
       </div>
-      <button type="button" class="btn-hantar-khas" onclick="muatRumusanBulanan('KELAS')">📊 Paparkan Rumusan Kelas</button>
+      <button type="button" class="btn-hantar-khas" onclick="muatRumusanBulanan('KELAS')">📊 Paparkan Rumusan Sekolah</button>
       <div id="kawasanCetakKelas" style="margin-top:15px;">
         <div id="rbk_ringkasan" class="grand-total-box pagi" style="display:none;"></div>
         <div class="senarai-rekod">
           <table id="tblRumusanBulananKelas">
-            <thead><tr style="background:#a5d6a7;"><th>Tarikh</th><th>Warden</th><th>Hadir</th><th>Sepatutnya</th><th>% Kelas</th></tr></thead>
-            <tbody><tr><td colspan="5" style="text-align:center;">Pilih julat tarikh dan klik Paparkan Rumusan Kelas.</td></tr></tbody>
+            <thead><tr style="background:#a5d6a7;"><th>Tarikh</th><th>Jumlah Hadir</th><th>Bil Yang Sepatutnya</th><th>% Kehadiran</th></tr></thead>
+            <tbody><tr><td colspan="4" style="text-align:center;">Pilih julat tarikh dan klik Paparkan Rumusan Sekolah.</td></tr></tbody>
           </table>
         </div>
       </div>
-      <button type="button" class="btn-cetak-pdf" onclick="cetakBahagianPDF('Rumusan Kehadiran Bulanan (Mengikut Kelas)', 'kawasanCetakKelas')">🖨️ Cetak PDF</button>
+      <button type="button" class="btn-cetak-pdf" onclick="cetakBahagianPDF('Rumusan Kehadiran Bulanan Sekolah', 'kawasanCetakKelas')">🖨️ Cetak PDF</button>
     </div>
   </div>
 
@@ -971,7 +970,7 @@
       muatSenaraiGuruBertugasMingguan(),
       muatSenaraiWardenBertugasHarian()
     ]);
-    await tukarMingguBertugas(false);
+    tukarMingguBertugas(false);
   };
 
   function toggleMenuTepi() {
@@ -1082,7 +1081,7 @@
     if (box.style.display === "block") muatSenaraiGuruBertugasMingguan();
   }
 
-  // RUMUSAN KEHADIRAN BULANAN (KELAS & ASRAMA)
+  // RUMUSAN KEHADIRAN BULANAN SEKOLAH & ASRAMA
   async function muatRumusanBulanan(jenis) {
     var mula = document.getElementById(jenis === "ASRAMA" ? "rba_mula" : "rbk_mula").value;
     var tamat = document.getElementById(jenis === "ASRAMA" ? "rba_tamat" : "rbk_tamat").value;
@@ -1092,14 +1091,20 @@
       var ringkasanEl = document.getElementById(jenis === "ASRAMA" ? "rba_ringkasan" : "rbk_ringkasan");
       var tbody = document.querySelector((jenis === "ASRAMA" ? "#tblRumusanBulananAsrama" : "#tblRumusanBulananKelas") + " tbody");
       ringkasanEl.style.display = "block";
-      ringkasanEl.innerText = "PURATA " + jenis + " (" + res.mula + " - " + res.tamat + "): " + res.purata + " (" + res.bilHari + " hari direkod)";
+      ringkasanEl.innerText = "PURATA " + (jenis === "ASRAMA" ? "ASRAMA" : "SEKOLAH") + " (" + res.mula + " - " + res.tamat + "): " + res.purata + " (" + res.bilHari + " hari direkod)";
       if (!res.records || res.records.length === 0) {
-        tbody.innerHTML = "<tr><td colspan='5' style='text-align:center;'>Tiada rekod rumusan pada julat tarikh ini.</td></tr>";
+        tbody.innerHTML = "<tr><td colspan='" + (jenis === "ASRAMA" ? 5 : 4) + "' style='text-align:center;'>Tiada rekod rumusan pada julat tarikh ini.</td></tr>";
         return;
       }
-      tbody.innerHTML = res.records.map(function(r) {
-        return "<tr><td>" + r.tarikh + "</td><td>" + (r.warden || "-") + "</td><td>" + r.hadir + "</td><td>" + r.sepatutnya + "</td><td><b>" + r.peratus + "</b></td></tr>";
-      }).join("");
+      if (jenis === "ASRAMA") {
+        tbody.innerHTML = res.records.map(function(r) {
+          return "<tr><td>" + r.tarikh + "</td><td>" + (r.warden || "-") + "</td><td>" + r.hadir + "</td><td>" + r.sepatutnya + "</td><td><b>" + r.peratus + "</b></td></tr>";
+        }).join("");
+      } else {
+        tbody.innerHTML = res.records.map(function(r) {
+          return "<tr><td>" + r.tarikh + "</td><td>" + r.hadir + "</td><td>" + r.sepatutnya + "</td><td><b>" + r.peratus + "</b></td></tr>";
+        }).join("");
+      }
     } catch (e) { alert("Ralat: " + e.message); }
   }
 
@@ -1414,7 +1419,7 @@
   }
   async function hantarAmaranLisan() { try{ alert(await hantarKeAPI({action:"simpanAmaranLisan",nama:document.getElementById("namaMuridDisiplin").value,kelas:document.getElementById("kelasMuridDisiplin").value,salahLaku:document.getElementById("jenisSalahLaku").value,tarikh:document.getElementById("tarikhDisiplin").value,lokasi:document.getElementById("lokasiDisiplin").value,pelapor:document.getElementById("pelaporDisiplin").value})); muatRekodAmaranLisan(); }catch(e){alert(e.message);} }
 
-  // BAHAGIAN 10: WARNA KUNING AUTOMATIK IKUT CARTA ALIR SURAT AMARAN PONTENG (FOTO 5)
+  // BAHAGIAN 10: WARNA KUNING AUTOMATIK IKUT CARTA ALIR SURAT AMARAN PONTENG
   function kiraStatusAmaranPerlu(r) {
     var ponteng = Number(r.tidakHadir || 0) - Number(r.bersebab || 0);
     var jenis = String(r.jenis || "Berturut").toLowerCase();
@@ -1440,7 +1445,7 @@
       tbody.innerHTML = "<tr><td colspan='13' style='text-align:center;'>Tiada rekod murid ponteng.</td></tr>";
       return;
     }
-    tbody.innerHTML = senarai.map(function(r, idx) {
+    tbody.innerHTML = senarai.map(function(r) {
       var st = kiraStatusAmaranPerlu(r);
       var kA1 = st.perluA1 ? "sel-kuning" : "";
       var kA2 = st.perluA2 ? "sel-kuning" : "";
@@ -1453,10 +1458,10 @@
         <td>${r.bersebab}</td>
         <td><b>${st.ponteng}</b></td>
         <td>${r.jenis}</td>
-        <td class="${kA1}"><input type="checkbox" id="chk_a1_${r.rowIndex}" ${r.amaran1?"checked":""} onchange="kemaskiniWarnaKuningBaris(${r.rowIndex})"></td>
-        <td class="${kA2}"><input type="checkbox" id="chk_a2_${r.rowIndex}" ${r.amaran2?"checked":""} onchange="kemaskiniWarnaKuningBaris(${r.rowIndex})"></td>
-        <td class="${kA3}"><input type="checkbox" id="chk_a3_${r.rowIndex}" ${r.amaranTerakhir?"checked":""} onchange="kemaskiniWarnaKuningBaris(${r.rowIndex})"></td>
-        <td class="${kBuang}"><input type="checkbox" id="chk_b_${r.rowIndex}" ${r.buangSekolah?"checked":""} onchange="kemaskiniWarnaKuningBaris(${r.rowIndex})"></td>
+        <td class="${kA1}" id="td_a1_${r.rowIndex}"><input type="checkbox" id="chk_a1_${r.rowIndex}" ${r.amaran1?"checked":""} onchange="kemaskiniWarnaKuningBaris(${r.rowIndex})"></td>
+        <td class="${kA2}" id="td_a2_${r.rowIndex}"><input type="checkbox" id="chk_a2_${r.rowIndex}" ${r.amaran2?"checked":""} onchange="kemaskiniWarnaKuningBaris(${r.rowIndex})"></td>
+        <td class="${kA3}" id="td_a3_${r.rowIndex}"><input type="checkbox" id="chk_a3_${r.rowIndex}" ${r.amaranTerakhir?"checked":""} onchange="kemaskiniWarnaKuningBaris(${r.rowIndex})"></td>
+        <td class="${kBuang}" id="td_b_${r.rowIndex}"><input type="checkbox" id="chk_b_${r.rowIndex}" ${r.buangSekolah?"checked":""} onchange="kemaskiniWarnaKuningBaris(${r.rowIndex})"></td>
         <td>${r.alasan || "-"}</td>
         <td><a href="${r.pautanEviden}" target="_blank">📁</a></td>
         <td><button type="button" class="btn-simpan-amaran" onclick="simpanBarisPonteng(${r.rowIndex})">Simpan</button></td>
@@ -1471,7 +1476,12 @@
     r.amaran2 = document.getElementById("chk_a2_" + rowIndex).checked;
     r.amaranTerakhir = document.getElementById("chk_a3_" + rowIndex).checked;
     r.buangSekolah = document.getElementById("chk_b_" + rowIndex).checked;
-    tapisJadualPonteng();
+
+    var st = kiraStatusAmaranPerlu(r);
+    document.getElementById("td_a1_" + rowIndex).className = st.perluA1 ? "sel-kuning" : "";
+    document.getElementById("td_a2_" + rowIndex).className = st.perluA2 ? "sel-kuning" : "";
+    document.getElementById("td_a3_" + rowIndex).className = st.perluA3 ? "sel-kuning" : "";
+    document.getElementById("td_b_" + rowIndex).className = st.perluBuang ? "sel-kuning" : "";
   }
 
   async function simpanBarisPonteng(rowIndex) {
@@ -1526,7 +1536,7 @@
     renderJadualPonteng(senarai);
   }
 
-  // BAHAGIAN 11: AUTO-ISI TARIKH & 5 NAMA GURU BERTUGAS MENGIKUT MINGGU (FOTO 1)
+  // BAHAGIAN 11: AUTO-ISI TARIKH & 5 NAMA GURU BERTUGAS MENGIKUT MINGGU
   function sediakanBorangMingguan() {
     var s=document.getElementById("mingguBertugas"); s.innerHTML=""; for(var i=1;i<=45;i++) s.innerHTML+=`<option value="${i}">Minggu ${i}</option>`;
     var iso=getLocalTodayISO(); document.getElementById("tkhMulaMinggu").value=iso; document.getElementById("tkhTamatMinggu").value=iso;
@@ -1576,6 +1586,10 @@
       if (rekodMinggu.tarikhTamatISO) document.getElementById("tkhTamatMinggu").value = rekodMinggu.tarikhTamatISO;
       for (var i = 0; i < 5; i++) {
         tetapkanNilaiDropdownGuru("guruBertugas" + (i + 1), (rekodMinggu.guru && rekodMinggu.guru[i]) ? rekodMinggu.guru[i] : "");
+      }
+    } else {
+      for (var j = 1; j <= 5; j++) {
+        tetapkanNilaiDropdownGuru("guruBertugas" + j, "");
       }
     }
     if (!skipTarik) tarikDataMingguanAuto();
