@@ -935,10 +935,11 @@
           </div>
         </div>
         <div id="notifAmaranPertama" class="amaran-notif">
-          <h4 id="tajukNotifAmaran" style="margin-top:0;">⚠️ PERHATIAN</h4>
-          <div id="butiranRekodLama" style="margin-bottom:10px; font-size:13.5px;"></div>
+          <h4 id="tajukNotifAmaran" style="margin-top:0; margin-bottom:8px;">⚠️ PERHATIAN: MURID TELAH DIBERI AMARAN LISAN</h4>
+          <div id="butiranRekodLama" style="margin-bottom:12px; font-size:13.5px; line-height:1.5;"></div>
           <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:10px;">
-            <a href="https://idme.moe.gov.my/" target="_blank" class="btn-moeis">⚖️ Lapor ke SSDM (IDME)</a>
+            <a href="https://idme.moe.gov.my/" target="_blank" class="btn-moeis">⚖️ Terus ke SSDM (IDME / MOEIS)</a>
+            <button type="button" class="btn-amaran-budi-bicara" onclick="teruskanTambahAmaranLisan()">➕ Tetap Tambah Amaran Lisan</button>
           </div>
         </div>
         <div style="margin-bottom:12px;">
@@ -1683,19 +1684,68 @@
     } catch(e) {}
   }
 
+  function semakRekodAmaranLama(namaDipilih) {
+    var notif = document.getElementById("notifAmaranPertama");
+    var tajuk = document.getElementById("tajukNotifAmaran");
+    var butiran = document.getElementById("butiranRekodLama");
+    var btnSimpan = document.getElementById("btnHantarDisiplin");
+
+    if (!namaDipilih) {
+      notif.style.display = "none";
+      if (btnSimpan) btnSimpan.style.display = "block";
+      return;
+    }
+
+    var namaClean = namaDipilih.trim().toUpperCase();
+    var rekodLama = (rekodAmaranLisanGlobal || []).filter(function(r) {
+      var rNama = String(r.nama || "").trim().toUpperCase();
+      return rNama === namaClean;
+    });
+
+    if (rekodLama.length > 0) {
+      tajuk.innerText = "⚠️ PERHATIAN: Murid ini telah diberi " + rekodLama.length + " amaran lisan sebelum ini!";
+      butiran.innerHTML = rekodLama.map(function(r, idx) {
+        var perincian = r.perincian ? " (" + r.perincian + ")" : "";
+        return (idx + 1) + ". <b>" + r.tarikh + "</b> — " + r.salahLaku + perincian +
+          " <br><small>Lokasi: " + (r.lokasi || "-") + " | Oleh: " + (r.pelapor || "-") + "</small>";
+      }).join("<br><br>");
+
+      notif.style.display = "block";
+      if (btnSimpan) btnSimpan.style.display = "none";
+    } else {
+      notif.style.display = "none";
+      if (btnSimpan) btnSimpan.style.display = "block";
+    }
+  }
+
+  function teruskanTambahAmaranLisan() {
+    var btnSimpan = document.getElementById("btnHantarDisiplin");
+    if (btnSimpan) {
+      btnSimpan.style.display = "block";
+      btnSimpan.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
+
   function tunjukCadanganDisiplin() {
-    var c = document.getElementById("namaMuridDisiplin").value.trim().toUpperCase();
+    var inputEl = document.getElementById("namaMuridDisiplin");
+    var c = inputEl.value.trim().toUpperCase();
     var k = document.getElementById("cadanganDisiplin");
     k.innerHTML = "";
-    dataMuridGlobal.filter(function(m) { return m.nama.toUpperCase().indexOf(c) !== -1; }).slice(0, 10).forEach(function(m) {
+
+    semakRekodAmaranLama(c);
+
+    dataMuridGlobal.filter(function(m) {
+      return m.nama.toUpperCase().indexOf(c) !== -1;
+    }).slice(0, 10).forEach(function(m) {
       var d = document.createElement("div");
       d.className = "autocomplete-item";
       d.innerText = m.nama;
       d.onmousedown = function(e) {
         e.preventDefault();
-        document.getElementById("namaMuridDisiplin").value = m.nama;
+        inputEl.value = m.nama;
         document.getElementById("kelasMuridDisiplin").value = m.kelas;
         k.style.display = "none";
+        semakRekodAmaranLama(m.nama);
       };
       k.appendChild(d);
     });
