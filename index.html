@@ -1596,11 +1596,33 @@
     var jumpa = 0;
 
     PANGKALAN_DATA_SALAH_LAKU.forEach(function(item, idx) {
-      var gabungTeks = (item.tajuk + " " + (item.jenisSalahLaku || "")).toLowerCase();
-      if (c === "" || gabungTeks.indexOf(c) !== -1) {
+      var tajukLower = (item.tajuk || "").toLowerCase();
+      var jenisTeks = item.jenisSalahLaku || "";
+      var senaraiBaris = jenisTeks.split(/\r?\n/).map(function(b) { return b.trim(); }).filter(Boolean);
+
+      // Cari baris jenis salah laku yang mengandungi kata kunci
+      var barisSepadan = [];
+      if (c !== "") {
+        barisSepadan = senaraiBaris.filter(function(b) {
+          return b.toLowerCase().indexOf(c) !== -1;
+        });
+      }
+
+      var padanTajuk = (c === "" || tajukLower.indexOf(c) !== -1);
+      var padanJenis = (barisSepadan.length > 0);
+
+      if (padanTajuk || padanJenis) {
         var d = document.createElement("div");
         d.className = "autocomplete-item";
-        d.innerHTML = `<b>${item.tajuk}</b>`;
+
+        var petikanPadanan = "";
+        if (padanJenis) {
+          var contoh = barisSepadan[0].replace(/^[•*-]\s*/, "");
+          if (contoh.length > 85) contoh = contoh.substring(0, 85) + "...";
+          petikanPadanan = `<br><small style="color:#455a64;">Padanan: ${contoh}</small>`;
+        }
+
+        d.innerHTML = `<b>${item.tajuk}</b>${petikanPadanan}`;
         d.onmousedown = function(e) {
           e.preventDefault();
           pilihKategoriSalahLaku(idx);
