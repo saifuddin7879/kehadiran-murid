@@ -1584,6 +1584,7 @@
     var c = document.getElementById("kataKunciSalahLaku").value.trim().toLowerCase();
     var k = document.getElementById("senaraiCadanganSalahLaku");
     k.innerHTML = "";
+    var idxPertamaPadan = -1;
     var jumpa = 0;
 
     PANGKALAN_DATA_SALAH_LAKU.forEach(function(item, idx) {
@@ -1593,10 +1594,11 @@
       var padanMeta = (item.meta || "").toLowerCase().indexOf(c) !== -1;
 
       if (c === "" || padanTajuk || padanKod || padanKataKunci || padanMeta) {
+        if (idxPertamaPadan === -1) idxPertamaPadan = idx;
         jumpa++;
         var d = document.createElement("div");
         d.className = "autocomplete-item";
-        d.innerHTML = "<b>" + item.tajuk + "</b>" + (item.kod ? " <small>(" + item.kod + ")</small>" : "");
+        d.innerHTML = "<b>" + item.tajuk + "</b>";
         d.onmousedown = function(e) {
           e.preventDefault();
           document.getElementById("kataKunciSalahLaku").value = item.tajuk;
@@ -1608,6 +1610,11 @@
 
     if (jumpa === 0) {
       k.innerHTML = '<div class="autocomplete-item" style="color:#777;">Tiada kategori sepadan dengan kata kunci tersebut.</div>';
+    } else if (c.length >= 2 && idxPertamaPadan !== -1) {
+      // Papar terus kategori pada baris merah (Foto 2) apabila guru menaip kata kunci
+      pilihKategoriSalahLaku(idxPertamaPadan);
+      k.style.display = "block";
+      return;
     }
     k.style.display = "block";
   }
