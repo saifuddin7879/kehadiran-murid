@@ -1441,7 +1441,7 @@
     };
   }
 
-  function renderJadualPonteng(senarai) {
+    function renderJadualPonteng(senarai) {
     var tbody = document.querySelector("#tblStatusAmaran tbody");
     if (!senarai || senarai.length === 0) {
       tbody.innerHTML = "<tr><td colspan='13' style='text-align:center;'>Tiada rekod murid ponteng.</td></tr>";
@@ -1453,18 +1453,35 @@
       var kA2 = st.perluA2 ? "sel-kuning" : "";
       var kA3 = st.perluA3 ? "sel-kuning" : "";
       var kBuang = st.perluBuang ? "sel-kuning" : "";
+      var isTidakBerturut = String(r.jenis || "Berturut").toLowerCase().indexOf("tidak") !== -1;
+
       return `<tr>
         <td class="sel-nama"><b>${r.nama}</b></td>
         <td>${r.kelas}</td>
         <td>${r.tidakHadir}</td>
-        <td>${r.bersebab}</td>
-        <td><b>${st.ponteng}</b></td>
-        <td>${r.jenis}</td>
-        <td class="${kA1}" id="td_a1_${r.rowIndex}"><input type="checkbox" id="chk_a1_${r.rowIndex}" ${r.amaran1?"checked":""} onchange="kemaskiniWarnaKuningBaris(${r.rowIndex})"></td>
-        <td class="${kA2}" id="td_a2_${r.rowIndex}"><input type="checkbox" id="chk_a2_${r.rowIndex}" ${r.amaran2?"checked":""} onchange="kemaskiniWarnaKuningBaris(${r.rowIndex})"></td>
-        <td class="${kA3}" id="td_a3_${r.rowIndex}"><input type="checkbox" id="chk_a3_${r.rowIndex}" ${r.amaranTerakhir?"checked":""} onchange="kemaskiniWarnaKuningBaris(${r.rowIndex})"></td>
-        <td class="${kBuang}" id="td_b_${r.rowIndex}"><input type="checkbox" id="chk_b_${r.rowIndex}" ${r.buangSekolah?"checked":""} onchange="kemaskiniWarnaKuningBaris(${r.rowIndex})"></td>
-        <td>${r.alasan || "-"}</td>
+        <td>
+          <input type="number" id="inp_bersebab_${r.rowIndex}" value="${r.bersebab}" min="0"
+            style="width:65px; padding:6px; text-align:center; border:1px solid #ccc; border-radius:4px;"
+            oninput="kemaskiniWarnaKuningBaris(${r.rowIndex})">
+        </td>
+        <td id="td_ponteng_${r.rowIndex}"><b>${st.ponteng}</b></td>
+        <td>
+          <select id="sel_jenis_${r.rowIndex}"
+            style="min-width:130px; padding:6px; border:1px solid #ccc; border-radius:4px;"
+            onchange="kemaskiniWarnaKuningBaris(${r.rowIndex})">
+            <option value="Berturut" ${!isTidakBerturut ? "selected" : ""}>Berturut</option>
+            <option value="Tidak Berturut" ${isTidakBerturut ? "selected" : ""}>Tidak Berturut</option>
+          </select>
+        </td>
+        <td class="${kA1}" id="td_a1_${r.rowIndex}"><input type="checkbox" id="chk_a1_${r.rowIndex}" ${r.amaran1 ? "checked" : ""} onchange="kemaskiniWarnaKuningBaris(${r.rowIndex})"></td>
+        <td class="${kA2}" id="td_a2_${r.rowIndex}"><input type="checkbox" id="chk_a2_${r.rowIndex}" ${r.amaran2 ? "checked" : ""} onchange="kemaskiniWarnaKuningBaris(${r.rowIndex})"></td>
+        <td class="${kA3}" id="td_a3_${r.rowIndex}"><input type="checkbox" id="chk_a3_${r.rowIndex}" ${r.amaranTerakhir ? "checked" : ""} onchange="kemaskiniWarnaKuningBaris(${r.rowIndex})"></td>
+        <td class="${kBuang}" id="td_b_${r.rowIndex}"><input type="checkbox" id="chk_b_${r.rowIndex}" ${r.buangSekolah ? "checked" : ""} onchange="kemaskiniWarnaKuningBaris(${r.rowIndex})"></td>
+        <td>
+          <input type="text" id="inp_alasan_${r.rowIndex}" value="${(r.alasan || "").replace(/"/g, '&quot;')}"
+            placeholder="Taip alasan..."
+            style="min-width:160px; padding:6px; border:1px solid #ccc; border-radius:4px;">
+        </td>
         <td><a href="${r.pautanEviden}" target="_blank">📁</a></td>
         <td><button type="button" class="btn-simpan-amaran" onclick="simpanBarisPonteng(${r.rowIndex})">Simpan</button></td>
       </tr>`;
@@ -1474,12 +1491,24 @@
   function kemaskiniWarnaKuningBaris(rowIndex) {
     var r = rekodPontengGlobal.find(function(x) { return x.rowIndex === rowIndex; });
     if (!r) return;
+
+    var elBersebab = document.getElementById("inp_bersebab_" + rowIndex);
+    var elJenis = document.getElementById("sel_jenis_" + rowIndex);
+    var elAlasan = document.getElementById("inp_alasan_" + rowIndex);
+
+    r.bersebab = elBersebab ? (Number(elBersebab.value) || 0) : r.bersebab;
+    r.jenis = elJenis ? elJenis.value : r.jenis;
+    if (elAlasan) r.alasan = elAlasan.value;
+
     r.amaran1 = document.getElementById("chk_a1_" + rowIndex).checked;
     r.amaran2 = document.getElementById("chk_a2_" + rowIndex).checked;
     r.amaranTerakhir = document.getElementById("chk_a3_" + rowIndex).checked;
     r.buangSekolah = document.getElementById("chk_b_" + rowIndex).checked;
 
     var st = kiraStatusAmaranPerlu(r);
+    var tdPonteng = document.getElementById("td_ponteng_" + rowIndex);
+    if (tdPonteng) tdPonteng.innerHTML = "<b>" + st.ponteng + "</b>";
+
     document.getElementById("td_a1_" + rowIndex).className = st.perluA1 ? "sel-kuning" : "";
     document.getElementById("td_a2_" + rowIndex).className = st.perluA2 ? "sel-kuning" : "";
     document.getElementById("td_a3_" + rowIndex).className = st.perluA3 ? "sel-kuning" : "";
@@ -1489,6 +1518,11 @@
   async function simpanBarisPonteng(rowIndex) {
     var r = rekodPontengGlobal.find(function(x) { return x.rowIndex === rowIndex; });
     if (!r) return;
+
+    var bersebabBaru = Number(document.getElementById("inp_bersebab_" + rowIndex).value) || 0;
+    var jenisBaru = document.getElementById("sel_jenis_" + rowIndex).value;
+    var alasanBaru = document.getElementById("inp_alasan_" + rowIndex).value.trim();
+
     try {
       var msg = await hantarKeAPI({
         action: "simpanMuridPonteng",
@@ -1496,13 +1530,13 @@
         nama: r.nama,
         kelas: r.kelas,
         tidakHadir: r.tidakHadir,
-        bersebab: r.bersebab,
-        jenis: r.jenis,
+        bersebab: bersebabBaru,
+        jenis: jenisBaru,
         amaran1: document.getElementById("chk_a1_" + rowIndex).checked,
         amaran2: document.getElementById("chk_a2_" + rowIndex).checked,
         amaranTerakhir: document.getElementById("chk_a3_" + rowIndex).checked,
         buangSekolah: document.getElementById("chk_b_" + rowIndex).checked,
-        alasan: r.alasan,
+        alasan: alasanBaru,
         pautanEviden: r.pautanEviden
       });
       alert("✅ " + msg);
@@ -1511,6 +1545,7 @@
       alert("❌ Ralat: " + e.message);
     }
   }
+
 
   async function muatRekodPonteng() {
     try {
