@@ -459,7 +459,7 @@
 
   <div id="errorBox"></div>
 
-  <!-- BAHAGIAN A: INFOGRAFIK PENGURUSAN HEM (CAROUSEL) -->
+    <!-- BAHAGIAN A: INFOGRAFIK PENGURUSAN HEM (CAROUSEL 4 SLAID) -->
   <div class="blok-bahagian" data-kumpulan="infografikHEM" id="infografikHEM">
     <h2 class="section-title pagi">A. Infografik Pengurusan HEM</h2>
     <div class="card">
@@ -472,29 +472,58 @@
           <div class="hem-slide">
             <img src="https://drive.google.com/thumbnail?id=1pFGeWyxycOA-gPGkvK8YDMI-HL7UD2JR&sz=w1000" alt="Dasar Pengoperasian HEM" onclick="bukaModal(this.src)">
             <div class="hem-slide-caption">
-              <span>1/3 • Dasar Pengoperasian HEM</span>
+              <span>1/4 • Dasar Pengoperasian HEM</span>
               <a href="https://drive.google.com/file/d/1pFGeWyxycOA-gPGkvK8YDMI-HL7UD2JR/view?usp=drivesdk" target="_blank">Buka Penuh ↗</a>
             </div>
           </div>
-                    <!-- Slide 2: Panduan (Imej Baharu) -->
+
+          <!-- Slide 2: Panduan -->
           <div class="hem-slide">
             <img src="https://drive.google.com/thumbnail?id=1Cy_MXY44SfRNOSUdK9GRKfoXONyY49-o&sz=w1000" alt="Panduan Pengurusan Kehadiran Murid" onclick="bukaModal(this.src)">
             <div class="hem-slide-caption">
-              <span>2/3 • Panduan Pengurusan Kehadiran Murid</span>
+              <span>2/4 • Panduan Pengurusan Kehadiran Murid</span>
               <a href="https://drive.google.com/file/d/1Cy_MXY44SfRNOSUdK9GRKfoXONyY49-o/view?usp=drivesdk" target="_blank">Buka Penuh ↗</a>
             </div>
           </div>
 
+          <!-- Slide 3: Carta Alir Surat Amaran (dengan fallback automatik) -->
+          <div class="hem-slide">
+            <img
+              src="https://lh3.googleusercontent.com/d/1-tqFPcLhs2yQt7VmjhcQSTVaZr8sNiem"
+              onerror="this.onerror=null; this.src='https://drive.google.com/uc?export=view&id=1-tqFPcLhs2yQt7VmjhcQSTVaZr8sNiem';"
+              alt="Carta Alir Surat Amaran Ponteng"
+              onclick="bukaModal(this.src)">
+            <div class="hem-slide-caption">
+              <span>3/4 • Carta Alir Surat Amaran Ponteng</span>
+              <a href="https://drive.google.com/file/d/1-tqFPcLhs2yQt7VmjhcQSTVaZr8sNiem/view?usp=drivesdk" target="_blank">Buka Penuh ↗</a>
+            </div>
+          </div>
+
+          <!-- Slide 4: Infografik Keempat (Baharu) -->
+          <div class="hem-slide">
+            <img
+              src="https://drive.google.com/thumbnail?id=1BTGj88LKu5ux5XwaPBsVffnOhkyrxGYV&sz=w1000"
+              onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1BTGj88LKu5ux5XwaPBsVffnOhkyrxGYV';"
+              alt="Infografik Kebenaran Keluar Sekolah"
+              onclick="bukaModal(this.src)">
+            <div class="hem-slide-caption">
+              <span>4/4 • Carta Alir Kebenaran Keluar Sekolah</span>
+              <a href="https://drive.google.com/file/d/1BTGj88LKu5ux5XwaPBsVffnOhkyrxGYV/view?usp=drivesdk" target="_blank">Buka Penuh ↗</a>
+            </div>
+          </div>
         </div>
       </div>
 
+      <!-- 4 Titik Penunjuk (Indicator Dots) -->
       <div class="hem-dots" id="hemDots">
         <button type="button" class="hem-dot aktif" onclick="pergiSlideHEM(0)"></button>
         <button type="button" class="hem-dot" onclick="pergiSlideHEM(1)"></button>
         <button type="button" class="hem-dot" onclick="pergiSlideHEM(2)"></button>
+        <button type="button" class="hem-dot" onclick="pergiSlideHEM(3)"></button>
       </div>
     </div>
   </div>
+
 
   <!-- B.1: SENARAI GURU BERTUGAS MINGGUAN -->
   <div class="blok-bahagian" data-kumpulan="senaraiGuruBertugasMingguan" id="senaraiGuruBertugasMingguan">
