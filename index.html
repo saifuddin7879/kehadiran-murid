@@ -387,6 +387,7 @@
     <a href="#infografikHEM" onclick="paparInfografikHEM(event, 'dasar')">• Dasar Pengoperasian HEM</a>
     <a href="#infografikHEM" onclick="paparInfografikHEM(event, 'panduan')">• Panduan Pengurusan Kehadiran Murid</a>
     <a href="#infografikHEM" onclick="paparInfografikHEM(event, 'carta')">• Carta Alir Surat Amaran Ponteng</a>
+    <a href="#infografikHEM" onclick="paparInfografikHEM(event, 'carta')">• Carta Alir Kebenaran Keluar Sekolah</a>
   </div>
 
   <!-- TAB B: PENGURUSAN SEKOLAH -->
@@ -1174,7 +1175,7 @@
   var slideHEMSemasa = 0;
 
   function pergiSlideHEM(idx) {
-    var total = 3;
+    var total = 4;
     slideHEMSemasa = ((idx % total) + total) % total;
     var track = document.getElementById("hemTrack");
     if (track) track.style.transform = "translateX(-" + (slideHEMSemasa * 100) + "%)";
