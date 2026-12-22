@@ -387,7 +387,6 @@
     <a href="#infografikHEM" onclick="paparInfografikHEM(event, 'dasar')">• Dasar Pengoperasian HEM</a>
     <a href="#infografikHEM" onclick="paparInfografikHEM(event, 'panduan')">• Panduan Pengurusan Kehadiran Murid</a>
     <a href="#infografikHEM" onclick="paparInfografikHEM(event, 'carta')">• Carta Alir Surat Amaran Ponteng</a>
-    <a href="#infografikHEM" onclick="paparInfografikHEM(event, 'carta')">• Carta Alir Kebenaran Keluar Sekolah</a>
   </div>
 
   <!-- TAB B: PENGURUSAN SEKOLAH -->
@@ -460,7 +459,7 @@
 
   <div id="errorBox"></div>
 
-    <!-- BAHAGIAN A: INFOGRAFIK PENGURUSAN HEM (CAROUSEL 4 SLAID) -->
+  <!-- BAHAGIAN A: INFOGRAFIK PENGURUSAN HEM (CAROUSEL) -->
   <div class="blok-bahagian" data-kumpulan="infografikHEM" id="infografikHEM">
     <h2 class="section-title pagi">A. Infografik Pengurusan HEM</h2>
     <div class="card">
@@ -473,59 +472,36 @@
           <div class="hem-slide">
             <img src="https://drive.google.com/thumbnail?id=1pFGeWyxycOA-gPGkvK8YDMI-HL7UD2JR&sz=w1000" alt="Dasar Pengoperasian HEM" onclick="bukaModal(this.src)">
             <div class="hem-slide-caption">
-              <span>1/4 • Dasar Pengoperasian HEM</span>
+              <span>1/3 • Dasar Pengoperasian HEM</span>
               <a href="https://drive.google.com/file/d/1pFGeWyxycOA-gPGkvK8YDMI-HL7UD2JR/view?usp=drivesdk" target="_blank">Buka Penuh ↗</a>
             </div>
           </div>
-
           <!-- Slide 2: Panduan -->
           <div class="hem-slide">
-            <img src="https://drive.google.com/thumbnail?id=1Cy_MXY44SfRNOSUdK9GRKfoXONyY49-o&sz=w1000" alt="Panduan Pengurusan Kehadiran Murid" onclick="bukaModal(this.src)">
+            <img src="https://drive.google.com/thumbnail?id=1SEe8NNFiM3Dn8pvEw8-HO5Z35ahGtH6T&sz=w1000" alt="Panduan Pengurusan Kehadiran Murid" onclick="bukaModal(this.src)">
             <div class="hem-slide-caption">
-              <span>2/4 • Panduan Pengurusan Kehadiran Murid</span>
-              <a href="https://drive.google.com/file/d/1Cy_MXY44SfRNOSUdK9GRKfoXONyY49-o/view?usp=drivesdk" target="_blank">Buka Penuh ↗</a>
+              <span>2/3 • Panduan Pengurusan Kehadiran Murid</span>
+              <a href="https://drive.google.com/file/d/1SEe8NNFiM3Dn8pvEw8-HO5Z35ahGtH6T/view?usp=drivesdk" target="_blank">Buka Penuh ↗</a>
             </div>
           </div>
-
-          <!-- Slide 3: Carta Alir Surat Amaran (dengan fallback automatik) -->
+          <!-- Slide 3: Carta Alir -->
           <div class="hem-slide">
-            <img
-              src="https://lh3.googleusercontent.com/d/1-tqFPcLhs2yQt7VmjhcQSTVaZr8sNiem"
-              onerror="this.onerror=null; this.src='https://drive.google.com/uc?export=view&id=1-tqFPcLhs2yQt7VmjhcQSTVaZr8sNiem';"
-              alt="Carta Alir Surat Amaran Ponteng"
-              onclick="bukaModal(this.src)">
+            <img src="https://drive.google.com/thumbnail?id=1-tqFPcLhs2yQt7VmjhcQSTVaZr8sNiem&sz=w1000" alt="Carta Alir Surat Amaran Ponteng" onclick="bukaModal(this.src)">
             <div class="hem-slide-caption">
-              <span>3/4 • Carta Alir Surat Amaran Ponteng</span>
+              <span>3/3 • Carta Alir Surat Amaran Ponteng</span>
               <a href="https://drive.google.com/file/d/1-tqFPcLhs2yQt7VmjhcQSTVaZr8sNiem/view?usp=drivesdk" target="_blank">Buka Penuh ↗</a>
             </div>
           </div>
-
-                    <!-- Slide 4: Infografik Keempat (Baharu) -->
-          <div class="hem-slide">
-            <img
-              src="https://lh3.googleusercontent.com/d/1BTGj88LKu5ux5XwaPBsVffnOhkyrxGYV"
-              onerror="this.onerror=null; this.src='https://drive.google.com/uc?export=view&id=1BTGj88LKu5ux5XwaPBsVffnOhkyrxGYV';"
-              alt="Carta Alir Kebenaran Keluar Sekolah"
-              onclick="bukaModal(this.src)">
-            <div class="hem-slide-caption">
-              <span>4/4 • Carta Alir Kebenaran Keluar Sekolah</span>
-              <a href="https://drive.google.com/file/d/1BTGj88LKu5ux5XwaPBsVffnOhkyrxGYV/view?usp=drivesdk" target="_blank">Buka Penuh ↗</a>
-            </div>
-          </div>
-
         </div>
       </div>
 
-      <!-- 4 Titik Penunjuk (Indicator Dots) -->
       <div class="hem-dots" id="hemDots">
         <button type="button" class="hem-dot aktif" onclick="pergiSlideHEM(0)"></button>
         <button type="button" class="hem-dot" onclick="pergiSlideHEM(1)"></button>
         <button type="button" class="hem-dot" onclick="pergiSlideHEM(2)"></button>
-        <button type="button" class="hem-dot" onclick="pergiSlideHEM(3)"></button>
       </div>
     </div>
   </div>
-
 
   <!-- B.1: SENARAI GURU BERTUGAS MINGGUAN -->
   <div class="blok-bahagian" data-kumpulan="senaraiGuruBertugasMingguan" id="senaraiGuruBertugasMingguan">
@@ -1175,7 +1151,7 @@
   var slideHEMSemasa = 0;
 
   function pergiSlideHEM(idx) {
-    var total = 4;
+    var total = 3;
     slideHEMSemasa = ((idx % total) + total) % total;
     var track = document.getElementById("hemTrack");
     if (track) track.style.transform = "translateX(-" + (slideHEMSemasa * 100) + "%)";
@@ -2023,9 +1999,97 @@
   function pilihFoto3K(inp, k) { previewGambar(inp, "prev3K_"+k, "btnPadam_"+k); }
   function padamFoto3K(k) { padamPilihanFotoLuar("foto3K_"+k, "prev3K_"+k, "btnPadam_"+k); }
   async function muatCacheLaporanMingguan() { try{ senaraiSejarahMingguanGlobal=await hantarKeAPI({action:"dapatkanSenaraiLaporanMingguan"})||[]; }catch(e){} }
-  async function simpanDataMingguanSahaja() { alert("Data mingguan sedia disimpan melalui Google Sheets."); }
-  async function simpanDanCetakPdfMingguan() { alert("Fungsi Jana PDF sedia digunakan."); }
-  function toggleSejarahMingguan() { var b=document.getElementById("bekasSejarahMingguan"); b.style.display=(b.style.display==="none")?"block":"none"; }
+  async function kumpulDataMingguan() {
+    var foto3K = {};
+    var kunciFoto = ['persekitaran1','persekitaran2','tandas1','tandas2','kantin1','kantin2','lain1','lain2'];
+    for (var i = 0; i < kunciFoto.length; i++) {
+      var k = kunciFoto[i];
+      var inp = document.getElementById('foto3K_' + k);
+      foto3K[k] = (inp && inp.files && inp.files[0]) ? await prosesGambarPromise(inp.files[0], k) : null;
+    }
+
+    return {
+      minggu: document.getElementById("mingguBertugas").value,
+      tarikhMula: document.getElementById("tkhMulaMinggu").value,
+      tarikhTamat: document.getElementById("tkhTamatMinggu").value,
+      guru: [
+        document.getElementById("guruBertugas1").value,
+        document.getElementById("guruBertugas2").value,
+        document.getElementById("guruBertugas3").value,
+        document.getElementById("guruBertugas4").value,
+        document.getElementById("guruBertugas5").value
+      ].filter(Boolean),
+      purataKelas: document.getElementById("paparPurataKelas").innerText,
+      purataAsrama: document.getElementById("paparPurataAsrama").innerText,
+      catatanDisiplin: ambilSenaraiCatatan("bekasCatatanDisiplin"),
+      lapPerhimpunan: document.getElementById("lapPerhimpunan").value.trim(),
+      lapAktiviti: document.getElementById("lapAktivitiSekolah").value.trim(),
+      k3_persekitaran: ambilSenaraiCatatan("bekas3KPersekitaran"),
+      k3_tandas: ambilSenaraiCatatan("bekas3KTandas"),
+      k3_kantin: ambilSenaraiCatatan("bekas3KKantin"),
+      k3_lain: ambilSenaraiCatatan("bekas3KLain"),
+      cadangan: document.getElementById("lapCadangan").value.trim(),
+      foto3K: foto3K
+    };
+  }
+
+  async function simpanDataMingguanSahaja() {
+    var btn = document.getElementById("btnSimpanDataMingguan");
+    var txtAsal = btn.innerText;
+    btn.disabled = true;
+    btn.innerText = "⏳ Menyimpan...";
+    try {
+      var dataMingguan = await kumpulDataMingguan();
+      var msg = await hantarKeAPI({
+        action: "simpanLaporanMingguan",
+        dataBorang: dataMingguan,
+        janaPdf: false
+      });
+      alert("✅ " + (typeof msg === "string" ? msg : "Laporan mingguan berjaya disimpan."));
+      muatCacheLaporanMingguan();
+    } catch (e) {
+      alert("❌ Ralat simpan: " + e.message);
+    } finally {
+      btn.disabled = false;
+      btn.innerText = txtAsal;
+    }
+  }
+
+  async function simpanDanCetakPdfMingguan() {
+    var btn = document.getElementById("btnSimpanPdfMingguan");
+    var txtAsal = btn.innerText;
+    btn.disabled = true;
+    btn.innerText = "⏳ Menjana PDF...";
+    try {
+      var dataMingguan = await kumpulDataMingguan();
+      var res = await hantarKeAPI({
+        action: "simpanLaporanMingguan",
+        dataBorang: dataMingguan,
+        janaPdf: true
+      });
+      if (res && res.urlPdf) {
+        document.getElementById("teksBerjayaPdf").innerText = "✅ Laporan PDF berjaya dijana & disimpan ke folder Google Drive!";
+        document.getElementById("pautanMuatTurunPdf").href = res.urlPdf;
+        document.getElementById("kotakHasilPdf").style.display = "block";
+      } else {
+        alert("✅ " + (typeof res === "string" ? res : "Laporan berjaya diproses."));
+      }
+      muatCacheLaporanMingguan();
+    } catch (e) {
+      alert("❌ Ralat PDF: " + e.message);
+    } finally {
+      btn.disabled = false;
+      btn.innerText = txtAsal;
+    }
+  }
+
+  function toggleSejarahMingguan() {
+    var b = document.getElementById("bekasSejarahMingguan");
+    b.style.display = (b.style.display === "none") ? "block" : "none";
+  }
+</script>
+</body>
+</html>
 </script>
 </body>
 </html>
