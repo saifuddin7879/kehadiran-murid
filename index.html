@@ -1998,94 +1998,47 @@
   }
   function pilihFoto3K(inp, k) { previewGambar(inp, "prev3K_"+k, "btnPadam_"+k); }
   function padamFoto3K(k) { padamPilihanFotoLuar("foto3K_"+k, "prev3K_"+k, "btnPadam_"+k); }
-  async function muatCacheLaporanMingguan() { try{ senaraiSejarahMingguanGlobal=await hantarKeAPI({action:"dapatkanSenaraiLaporanMingguan"})||[]; }catch(e){} }
-  async function kumpulDataMingguan() {
-    var foto3K = {};
-    var kunciFoto = ['persekitaran1','persekitaran2','tandas1','tandas2','kantin1','kantin2','lain1','lain2'];
-    for (var i = 0; i < kunciFoto.length; i++) {
-      var k = kunciFoto[i];
-      var inp = document.getElementById('foto3K_' + k);
-      foto3K[k] = (inp && inp.files && inp.files[0]) ? await prosesGambarPromise(inp.files[0], k) : null;
+  function renderSejarahMingguan() {
+    var tbody = document.querySelector("#tblSejarahMingguan tbody");
+    if (!tbody) return;
+
+    if (!senaraiSejarahMingguanGlobal || senaraiSejarahMingguanGlobal.length === 0) {
+      tbody.innerHTML = "<tr><td colspan='4' style='text-align:center;'>Tiada laporan mingguan yang telah disimpan lagi.</td></tr>";
+      return;
     }
 
-    return {
-      minggu: document.getElementById("mingguBertugas").value,
-      tarikhMula: document.getElementById("tkhMulaMinggu").value,
-      tarikhTamat: document.getElementById("tkhTamatMinggu").value,
-      guru: [
-        document.getElementById("guruBertugas1").value,
-        document.getElementById("guruBertugas2").value,
-        document.getElementById("guruBertugas3").value,
-        document.getElementById("guruBertugas4").value,
-        document.getElementById("guruBertugas5").value
-      ].filter(Boolean),
-      purataKelas: document.getElementById("paparPurataKelas").innerText,
-      purataAsrama: document.getElementById("paparPurataAsrama").innerText,
-      catatanDisiplin: ambilSenaraiCatatan("bekasCatatanDisiplin"),
-      lapPerhimpunan: document.getElementById("lapPerhimpunan").value.trim(),
-      lapAktiviti: document.getElementById("lapAktivitiSekolah").value.trim(),
-      k3_persekitaran: ambilSenaraiCatatan("bekas3KPersekitaran"),
-      k3_tandas: ambilSenaraiCatatan("bekas3KTandas"),
-      k3_kantin: ambilSenaraiCatatan("bekas3KKantin"),
-      k3_lain: ambilSenaraiCatatan("bekas3KLain"),
-      cadangan: document.getElementById("lapCadangan").value.trim(),
-      foto3K: foto3K
-    };
+    tbody.innerHTML = senaraiSejarahMingguanGlobal.map(function(item) {
+      var pautanPdf = item.pdfUrl
+        ? `<a href="${item.pdfUrl}" target="_blank" style="display:inline-block; background:#d32f2f; color:#fff; padding:6px 10px; border-radius:6px; text-decoration:none; font-size:12px; font-weight:bold;">📄 Buka PDF</a>`
+        : `<span style="color:#777; font-size:12px;">Tiada PDF</span>`;
+
+      return `<tr>
+        <td><b>${item.mingguLabel || ("Minggu " + item.minggu)}</b><br><small>${item.tarikhMula || "-"} hingga ${item.tarikhTamat || "-"}</small></td>
+        <td><small>${item.guruBertugas || "-"}</small></td>
+        <td>Kelas: <b>${item.purataKelas || "-"}</b><br>Asrama: <b>${item.purataAsrama || "-"}</b></td>
+        <td style="text-align:center;">${pautanPdf}</td>
+      </tr>`;
+    }).join("");
   }
 
-  async function simpanDataMingguanSahaja() {
-    var btn = document.getElementById("btnSimpanDataMingguan");
-    var txtAsal = btn.innerText;
-    btn.disabled = true;
-    btn.innerText = "⏳ Menyimpan...";
+  async function muatCacheLaporanMingguan() {
     try {
-      var dataMingguan = await kumpulDataMingguan();
-      var msg = await hantarKeAPI({
-        action: "simpanLaporanMingguan",
-        dataBorang: dataMingguan,
-        janaPdf: false
-      });
-      alert("✅ " + (typeof msg === "string" ? msg : "Laporan mingguan berjaya disimpan."));
-      muatCacheLaporanMingguan();
+      senaraiSejarahMingguanGlobal = await hantarKeAPI({ action: "dapatkanSenaraiLaporanMingguan" }) || [];
+      renderSejarahMingguan();
     } catch (e) {
-      alert("❌ Ralat simpan: " + e.message);
-    } finally {
-      btn.disabled = false;
-      btn.innerText = txtAsal;
-    }
-  }
-
-  async function simpanDanCetakPdfMingguan() {
-    var btn = document.getElementById("btnSimpanPdfMingguan");
-    var txtAsal = btn.innerText;
-    btn.disabled = true;
-    btn.innerText = "⏳ Menjana PDF...";
-    try {
-      var dataMingguan = await kumpulDataMingguan();
-      var res = await hantarKeAPI({
-        action: "simpanLaporanMingguan",
-        dataBorang: dataMingguan,
-        janaPdf: true
-      });
-      if (res && res.urlPdf) {
-        document.getElementById("teksBerjayaPdf").innerText = "✅ Laporan PDF berjaya dijana & disimpan ke folder Google Drive!";
-        document.getElementById("pautanMuatTurunPdf").href = res.urlPdf;
-        document.getElementById("kotakHasilPdf").style.display = "block";
-      } else {
-        alert("✅ " + (typeof res === "string" ? res : "Laporan berjaya diproses."));
-      }
-      muatCacheLaporanMingguan();
-    } catch (e) {
-      alert("❌ Ralat PDF: " + e.message);
-    } finally {
-      btn.disabled = false;
-      btn.innerText = txtAsal;
+      console.error("Gagal memuat sejarah laporan mingguan:", e);
     }
   }
 
   function toggleSejarahMingguan() {
     var b = document.getElementById("bekasSejarahMingguan");
-    b.style.display = (b.style.display === "none") ? "block" : "none";
+    if (b.style.display === "none") {
+      b.style.display = "block";
+      renderSejarahMingguan();
+      muatCacheLaporanMingguan();
+    } else {
+      b.style.display = "none";
+    }
   }
 </script>
 </body>
