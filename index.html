@@ -1208,7 +1208,7 @@
     div.className = "form-row";
     div.style.gridTemplateColumns = "2fr 1.2fr 1fr auto";
     div.innerHTML = `
-      <input type="text" class="m137-nama" list="senaraiMuridIndividuDatalist" placeholder="Taip / Pilih Nama Murid" value="${nama || ''}" oninput="autoIsiMurid137(this)">
+      <input type="text" class="m137-nama" list="senaraiMuridIndividuDatalist" placeholder="Taip / Pilih Nama Murid" value="${nama || ''}" oninput="autoIsiMurid137(this)" onchange="autoIsiMurid137(this)" onblur="autoIsiMurid137(this)">
       <input type="text" class="m137-kp" placeholder="No. KP (Auto)" value="${noKp || ''}">
       <input type="text" class="m137-kelas" placeholder="Kelas / Ting. (Auto)" value="${kelas || ''}">
       <button type="button" class="btn-buang" onclick="this.parentElement.remove()">X</button>
@@ -1218,14 +1218,17 @@
 
   function autoIsiMurid137(inputEl) {
     var row = inputEl.parentElement;
-    var namaDicari = inputEl.value.trim().toUpperCase().replace(/\s+/g, " ");
-    if (!namaDicari) return;
+    var namaDicari = String(inputEl.value || "").trim().toUpperCase().replace(/\s+/g, " ");
+    if (!namaDicari || !Array.isArray(dataMuridGlobal) || dataMuridGlobal.length === 0) return;
+
     var m = dataMuridGlobal.find(function(x) {
       return String(x.nama || "").trim().toUpperCase().replace(/\s+/g, " ") === namaDicari;
     });
     if (m) {
-      row.querySelector(".m137-kelas").value = m.kelas || "";
-      row.querySelector(".m137-kp").value = m.noKp || m.nokp || m.ic || "";
+      var inputKp = row.querySelector(".m137-kp");
+      var inputKelas = row.querySelector(".m137-kelas");
+      if (inputKelas) inputKelas.value = m.kelas || "";
+      if (inputKp) inputKp.value = m.noKp || m.nokp || m.ic || "";
     }
   }
 
