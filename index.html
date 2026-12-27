@@ -253,7 +253,7 @@
   </div>
 
   <button type="button" class="sidebar-tab-btn" onclick="toggleSubmenu('subSahsiah', this)">
-    <span>⚖️ D. Laporan dan Pengurusan Sahsiah</span><span class="anak-panah">▸</span>
+    <span>⚖️ D. Laporan / Disiplin / Sahsiah</span><span class="anak-panah">▸</span>
   </button>
   <div class="sidebar-submenu" id="subSahsiah">
     <a href="#bahagian9" onclick="pilihBahagianMenu(event, 'bahagian9')">• Rujukan Salah Laku & Amaran Lisan</a>
@@ -712,8 +712,8 @@
       <input type="hidden" id="l137_idKes">
       <div class="grid-keluar" style="margin-bottom:10px;">
         <div>
-          <label class="label-keluar" style="color:#c62828;">TARIKH KES (CTH: 27 Oktober 2026 (Selasa))</label>
-          <input type="text" id="l137_tarikhKes" placeholder="27 Oktober 2026 (Selasa)">
+          <label class="label-keluar" style="color:#c62828;">TARIKH KES</label>
+          <input type="date" id="l137_tarikhKes">
         </div>
         <div>
           <label class="label-keluar" style="color:#c62828;">LOKASI KEJADIAN</label>
@@ -865,7 +865,7 @@
 
   window.onload = async function() {
     var hariIni = getLocalTodayISO();
-    ['inputTarikh','tkhMasukUpdate','tarikhDisiplin','pbk_tarikh','fa_bs_tarikh','fa_bi_tarikh','fa_bp_tarikh','fa_bg_tarikh','fa_br_tarikh','rbk_mula','rbk_tamat','rba_mula','rba_tamat'].forEach(function(id) { var el = document.getElementById(id); if (el) el.value = hariIni; });
+    ['inputTarikh','tkhMasukUpdate','tarikhDisiplin','pbk_tarikh','fa_bs_tarikh','fa_bi_tarikh','fa_bp_tarikh','fa_bg_tarikh','fa_br_tarikh','rbk_mula','rbk_tamat','rba_mula','rba_tamat','l137_tarikhKes'].forEach(function(id) { var el = document.getElementById(id); if (el) el.value = hariIni; });
     document.getElementById('msMasukUpdate').value = getCurrentTime();
     kemaskiniPilihanBilikKhas(); sediakanBorangMingguan(); binaCipKategoriSalahLaku(); pilihBahagianMenu(null, 'infografikHEM', false);
     tambahBarisMurid137();
@@ -1178,12 +1178,22 @@
     div.className = "form-row";
     div.style.gridTemplateColumns = "2fr 1.2fr 1fr auto";
     div.innerHTML = `
-      <input type="text" class="m137-nama" list="senaraiMuridIndividuDatalist" placeholder="Nama Murid" value="${nama || ''}">
-      <input type="text" class="m137-kp" placeholder="No. KP" value="${noKp || ''}">
-      <input type="text" class="m137-kelas" placeholder="Kelas / Ting." value="${kelas || ''}">
+      <input type="text" class="m137-nama" list="senaraiMuridIndividuDatalist" placeholder="Taip / Pilih Nama Murid" value="${nama || ''}" oninput="autoIsiMurid137(this)">
+      <input type="text" class="m137-kp" placeholder="No. KP (Auto)" value="${noKp || ''}">
+      <input type="text" class="m137-kelas" placeholder="Kelas / Ting. (Auto)" value="${kelas || ''}">
       <button type="button" class="btn-buang" onclick="this.parentElement.remove()">X</button>
     `;
     bekas.appendChild(div);
+  }
+
+  function autoIsiMurid137(inputEl) {
+    var row = inputEl.parentElement;
+    var namaDicari = inputEl.value.trim().toUpperCase();
+    var m = dataMuridGlobal.find(function(x) { return String(x.nama || "").trim().toUpperCase() === namaDicari; });
+    if (m) {
+      row.querySelector(".m137-kelas").value = m.kelas || "";
+      if (m.noKp) row.querySelector(".m137-kp").value = m.noKp;
+    }
   }
 
   function isiAutoKes137() {
@@ -1230,7 +1240,14 @@
           }).join("");
     } catch (e) {}
   }
-
+function formatTarikhMelayu137(isoStr) {
+    if (!isoStr || isoStr.indexOf("-") === -1) return isoStr || "";
+    var p = isoStr.split("-");
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    var bulan = ["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"];
+    var hari = ["Ahad","Isnin","Selasa","Rabu","Khamis","Jumaat","Sabtu"];
+    return d.getDate() + " " + bulan[d.getMonth()] + " " + d.getFullYear() + " (" + hari[d.getDay()] + ")";
+  }
   async function janaLaporan137() {
     var tajukKes = document.getElementById("l137_tajukKes").value.trim();
     if (!tajukKes) { alert("Sila masukkan Jenis / Kategori Kes."); return; }
@@ -1365,7 +1382,7 @@
     var payload = {
       fasa: fasa137Semasa,
       idKes: document.getElementById("l137_idKes").value.trim(),
-      tarikhKes: document.getElementById("l137_tarikhKes").value.trim(),
+      tarikhKes: formatTarikhMelayu137(document.getElementById("l137_tarikhKes").value),
       lokasi: document.getElementById("l137_lokasi").value.trim(),
       tajukKes: tajukKes,
       murid: murid,
