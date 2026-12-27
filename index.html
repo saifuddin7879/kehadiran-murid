@@ -1218,11 +1218,14 @@
 
   function autoIsiMurid137(inputEl) {
     var row = inputEl.parentElement;
-    var namaDicari = inputEl.value.trim().toUpperCase();
-    var m = dataMuridGlobal.find(function(x) { return String(x.nama || "").trim().toUpperCase() === namaDicari; });
+    var namaDicari = inputEl.value.trim().toUpperCase().replace(/\s+/g, " ");
+    if (!namaDicari) return;
+    var m = dataMuridGlobal.find(function(x) {
+      return String(x.nama || "").trim().toUpperCase().replace(/\s+/g, " ") === namaDicari;
+    });
     if (m) {
       row.querySelector(".m137-kelas").value = m.kelas || "";
-      if (m.noKp) row.querySelector(".m137-kp").value = m.noKp;
+      row.querySelector(".m137-kp").value = m.noKp || m.nokp || m.ic || "";
     }
   }
 
