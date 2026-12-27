@@ -893,7 +893,37 @@
   }
   function gerakSlideHEM(arah) { pergiSlideHEM(slideHEMSemasa + arah); }
   function paparInfografikHEM(event, jenis) { if (event) event.preventDefault(); pilihBahagianMenu(null, "infografikHEM", !!event); var peta = { dasar: 0, panduan: 1, carta: 2, keluar: 3 }; pergiSlideHEM(peta[jenis] !== undefined ? peta[jenis] : 0); }
+// Sokongan leret jari (touch swipe) untuk infografik HEM
+  (function() {
+    var carousel = document.getElementById("hemCarousel");
+    if (!carousel) return;
+    var startX = 0, startY = 0, sedangSentuh = false;
 
+    carousel.addEventListener("touchstart", function(e) {
+      if (!e.touches || e.touches.length === 0) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      sedangSentuh = true;
+    }, { passive: true });
+
+    carousel.addEventListener("touchend", function(e) {
+      if (!sedangSentuh || !e.changedTouches || e.changedTouches.length === 0) return;
+      sedangSentuh = false;
+      var endX = e.changedTouches[0].clientX;
+      var endY = e.changedTouches[0].clientY;
+      var bezaX = endX - startX;
+      var bezaY = endY - startY;
+
+      // Hanya tukar slide jika pergerakan mendatar lebih besar daripada menegak
+      if (Math.abs(bezaX) > 40 && Math.abs(bezaX) > Math.abs(bezaY)) {
+        if (bezaX < 0) {
+          gerakSlideHEM(1);  // Leret ke kiri -> slide seterusnya
+        } else {
+          gerakSlideHEM(-1); // Leret ke kanan -> slide sebelumnya
+        }
+      }
+    }, { passive: true });
+  })();
   function keluarAplikasi() { if (confirm("Adakah anda pasti ingin keluar daripada aplikasi Pengurusan HEM?")) { window.open('', '_self'); window.close(); document.body.innerHTML = "<div style='text-align:center; padding:60px 20px;'><h2>Terima kasih menggunakan Aplikasi Pengurusan HEM SMK RPS Banun.</h2><button onclick='location.reload()' style='background:#2e7d32; color:#fff; padding:12px 24px; border:none; border-radius:8px;'>Log Masuk Semula</button></div>"; } }
   function pilihBilikKhasDariMenu(event, kategori) { document.getElementById("pbk_kategori").value = kategori; kemaskiniPilihanBilikKhas(); pilihBahagianMenu(event, "pemantauanBilikKhas"); muatRekodPemantauanBilikKhas(); }
   function kemaskiniPilihanBilikKhas() { var kat = document.getElementById("pbk_kategori").value, sel = document.getElementById("pbk_namaBilik"); sel.innerHTML = (PILIHAN_BILIK_KHAS[kat] || []).map(function(n) { return "<option value='" + n + "'>" + n + "</option>"; }).join(""); semakBilikLainPBK(); }
