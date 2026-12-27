@@ -253,11 +253,12 @@
   </div>
 
   <button type="button" class="sidebar-tab-btn" onclick="toggleSubmenu('subSahsiah', this)">
-    <span>⚖️ D. Pengurusan Sahsiah</span><span class="anak-panah">▸</span>
+    <span>⚖️ D. Laporan dan Pengurusan Sahsiah</span><span class="anak-panah">▸</span>
   </button>
   <div class="sidebar-submenu" id="subSahsiah">
     <a href="#bahagian9" onclick="pilihBahagianMenu(event, 'bahagian9')">• Rujukan Salah Laku & Amaran Lisan</a>
     <a href="#bahagian10" onclick="pilihBahagianMenu(event, 'bahagian10')">• Status Surat Amaran</a>
+    <a href="#bahagian137" onclick="pilihBahagianMenu(event, 'bahagian137')">• Laporan 1:3:7 (PPD / JPN)</a>
   </div>
 
   <button type="button" class="sidebar-tab-btn" onclick="toggleSubmenu('subLain', this)">
@@ -690,7 +691,97 @@
       <div class="tbl-amaran-wrapper"><table id="tblStatusAmaran"><thead><tr><th>Nama</th><th>Kelas</th><th>Jumlah Hari<br>Tidak Hadir</th><th>Bersebab</th><th>Ponteng</th><th>Jenis</th><th>Amaran 1</th><th>Amaran 2</th><th>Amaran Terakhir</th><th>Buang Sekolah</th><th>Alasan</th><th>Eviden</th><th>Tindakan</th></tr></thead><tbody></tbody></table></div>
     </div>
   </div>
+<!-- BAHAGIAN LAPORAN 1:3:7 -->
+  <div class="blok-bahagian" data-kumpulan="bahagian137" id="bahagian137" style="display:none;">
+    <h2 class="section-title disiplin">Bahagian Laporan 1:3:7 (PPD / JPN)</h2>
+    <div class="card disiplin">
+      <div class="tab-asrama-bar">
+        <button type="button" class="aktif-tab" id="btnTab137_H1" onclick="tukarTab137('Hari 1', this)">1. Hari Pertama (Laporan Awal)</button>
+        <button type="button" id="btnTab137_H3" onclick="tukarTab137('Hari 3', this)">2. Hari Ketiga (Susulan)</button>
+        <button type="button" id="btnTab137_H7" onclick="tukarTab137('Hari 7', this)">3. Hari Ketujuh (Lengkap)</button>
+      </div>
 
+      <!-- Pilihan Kes Sedia Ada (Untuk Hari 3 & Hari 7) -->
+      <div id="bekasPilihKes137" style="display:none; background:#fff8e1; border:1px solid #ffe082; padding:12px; border-radius:8px; margin-bottom:14px;">
+        <label class="label-keluar" style="color:#e65100;">🔗 PILIH KES DARI LAPORAN HARI PERTAMA (AUTO-ISI BUTIRAN)</label>
+        <select id="pilihKes137" onchange="isiAutoKes137()">
+          <option value="">-- Pilih Kes Sebelumnya --</option>
+        </select>
+      </div>
+
+      <input type="hidden" id="l137_idKes">
+      <div class="grid-keluar" style="margin-bottom:10px;">
+        <div>
+          <label class="label-keluar" style="color:#c62828;">TARIKH KES (CTH: 27 Oktober 2026 (Selasa))</label>
+          <input type="text" id="l137_tarikhKes" placeholder="27 Oktober 2026 (Selasa)">
+        </div>
+        <div>
+          <label class="label-keluar" style="color:#c62828;">LOKASI KEJADIAN</label>
+          <input type="text" id="l137_lokasi" placeholder="Cth: Bilik Transit Ujian Lisan BM">
+        </div>
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <label class="label-keluar" style="color:#c62828;">JENIS / KATEGORI KES (CTH: HISTERIA / BULI / KEMALANGAN)</label>
+        <input type="text" id="l137_tajukKes" placeholder="Taip tajuk / jenis kes...">
+      </div>
+
+      <div style="background:#fff5f5; border:1px solid #ffcdd2; border-radius:8px; padding:12px; margin-bottom:12px;">
+        <label class="label-keluar" style="color:#b71c1c; margin-bottom:8px;">MAKLUMAT INDIVIDU TERLIBAT</label>
+        <div id="bekasMurid137"></div>
+        <button type="button" class="btn-tambah-catatan" style="background:#c62828; margin-top:6px;" onclick="tambahBarisMurid137()">+ Tambah Murid Terlibat</button>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <label class="label-keluar" style="color:#c62828;">KETERANGAN RINGKAS / PERKEMBANGAN SEMASA</label>
+        <textarea id="l137_keterangan" class="input-laporan" rows="3" placeholder="Nyatakan kronologi ringkas kejadian..."></textarea>
+      </div>
+      <div style="margin-bottom:10px;">
+        <label class="label-keluar" style="color:#c62828;">TINDAKAN SEKOLAH</label>
+        <textarea id="l137_tindakanSekolah" class="input-laporan" rows="3" placeholder="1. ...
+2. ..."></textarea>
+      </div>
+      <div style="margin-bottom:10px;">
+        <label class="label-keluar" style="color:#c62828;">TINDAKAN PPD (JIKA ADA)</label>
+        <textarea id="l137_tindakanPPD" class="input-laporan" rows="2" placeholder="Kosongkan jika belum ada..."></textarea>
+      </div>
+
+      <div class="grid-keluar" style="margin-bottom:14px;">
+        <div>
+          <label class="label-keluar" style="color:#c62828;">NAMA PENYEDIA</label>
+          <input type="text" id="l137_namaPenyedia" placeholder="Cth: Lukhman Hakkim Bin Kamsul">
+        </div>
+        <div>
+          <label class="label-keluar" style="color:#c62828;">JAWATAN PENYEDIA</label>
+          <input type="text" id="l137_jawatanPenyedia" value="Setiausaha HEM">
+        </div>
+      </div>
+
+      <button type="button" class="btn-hantar-disiplin" id="btnJana137" onclick="janaLaporan137()">📄 Jana Fail Microsoft Word (.docx) & Simpan ke Drive</button>
+
+      <div id="kotakHasil137" style="display:none; margin-top:15px; background:#e8f5e9; border:2px solid #2e7d32; border-radius:8px; padding:15px; text-align:center;">
+        <p id="teksBerjaya137" style="font-weight:bold; color:#1b5e20;"></p>
+        <a id="pautanMuatTurun137" href="#" target="_blank" style="display:inline-block; background:#1565c0; color:#fff; padding:10px 18px; border-radius:6px; text-decoration:none; font-weight:bold;">📥 Buka / Muat Turun / Cetak Fail Word (.docx)</a>
+      </div>
+
+      <h3 style="margin-top:25px; color:#c62828; justify-content:flex-start;">Senarai Rekod Laporan 1:3:7</h3>
+      <div class="senarai-rekod">
+        <table id="tblSejarah137">
+          <thead>
+            <tr style="background:#ffcdd2; color:#b71c1c;">
+              <th>ID & Fasa</th>
+              <th>Tarikh & Tajuk Kes</th>
+              <th>Lokasi</th>
+              <th>Fail Word (.docx)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="4" style="text-align:center;">Memuatkan rekod...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
   <!-- BAHAGIAN 11 -->
   <div class="blok-bahagian" data-kumpulan="bahagian11" id="bahagian11">
     <h2 class="section-title mingguan">Bahagian 11: Pelaporan Guru Bertugas Mingguan</h2>
@@ -777,6 +868,8 @@
     ['inputTarikh','tkhMasukUpdate','tarikhDisiplin','pbk_tarikh','fa_bs_tarikh','fa_bi_tarikh','fa_bp_tarikh','fa_bg_tarikh','fa_br_tarikh','rbk_mula','rbk_tamat','rba_mula','rba_tamat'].forEach(function(id) { var el = document.getElementById(id); if (el) el.value = hariIni; });
     document.getElementById('msMasukUpdate').value = getCurrentTime();
     kemaskiniPilihanBilikKhas(); sediakanBorangMingguan(); binaCipKategoriSalahLaku(); pilihBahagianMenu(null, 'infografikHEM', false);
+    tambahBarisMurid137();
+    muatSenaraiLaporan137();
     await Promise.all([ muatDataIkutTarikh(), muatPanduanSalahLakuDariSheet(), muatRekodAmaranLisan(), muatRekodPonteng(), muatCacheLaporanMingguan(), muatRekodPemantauanBilikKhas(), muatRekodFailAsrama('Bilik Sakit'), muatSenaraiGuruBertugasMingguan(), muatSenaraiWardenBertugasHarian() ]);
     tukarMingguBertugas(false);
   };
@@ -1064,6 +1157,244 @@
   }
   function renderSejarahMingguan() { document.querySelector("#tblSejarahMingguan tbody").innerHTML = (!senaraiSejarahMingguanGlobal || senaraiSejarahMingguanGlobal.length === 0) ? "<tr><td colspan='4' style='text-align:center;'>Tiada laporan minggu-minggu sebelumnya.</td></tr>" : senaraiSejarahMingguanGlobal.map(function(r) { return `<tr><td><b>${r.mingguLabel || ("Minggu " + r.minggu)}</b><br><small>${r.tarikhMula} - ${r.tarikhTamat}</small></td><td><small>${r.guruBertugas || "-"}</small></td><td>Kelas: <b>${r.purataKelas}</b><br>Asrama: <b>${r.purataAsrama}</b></td><td style="text-align:center;">${r.pdfUrl ? `<a href="${r.pdfUrl}" target="_blank" style="background:#d32f2f; color:#fff; padding:5px 10px; border-radius:4px; text-decoration:none;">📥 Buka PDF</a>` : `<small>Tiada PDF</small>`}</td></tr>`; }).join(""); }
   async function toggleSejarahMingguan() { var b = document.getElementById("bekasSejarahMingguan"), buka = (b.style.display === "none"); b.style.display = buka ? "block" : "none"; if (buka) { await muatCacheLaporanMingguan(); renderSejarahMingguan(); } }
+  var fasa137Semasa = "Hari 1";
+  var senaraiRekod137Global = [];
+
+  function tukarTab137(fasa, btn) {
+    fasa137Semasa = fasa;
+    document.querySelectorAll("#bahagian137 .tab-asrama-bar button").forEach(function(b) { b.classList.remove("aktif-tab"); });
+    btn.classList.add("aktif-tab");
+    document.getElementById("bekasPilihKes137").style.display = (fasa === "Hari 1") ? "none" : "block";
+    document.getElementById("btnJana137").innerText = "📄 Jana Fail Word (" + fasa + ") & Simpan ke Drive";
+    if (fasa === "Hari 1") {
+      document.getElementById("l137_idKes").value = "";
+    }
+    muatSenaraiLaporan137();
+  }
+
+  function tambahBarisMurid137(nama, noKp, kelas) {
+    var bekas = document.getElementById("bekasMurid137");
+    var div = document.createElement("div");
+    div.className = "form-row";
+    div.style.gridTemplateColumns = "2fr 1.2fr 1fr auto";
+    div.innerHTML = `
+      <input type="text" class="m137-nama" list="senaraiMuridIndividuDatalist" placeholder="Nama Murid" value="${nama || ''}">
+      <input type="text" class="m137-kp" placeholder="No. KP" value="${noKp || ''}">
+      <input type="text" class="m137-kelas" placeholder="Kelas / Ting." value="${kelas || ''}">
+      <button type="button" class="btn-buang" onclick="this.parentElement.remove()">X</button>
+    `;
+    bekas.appendChild(div);
+  }
+
+  function isiAutoKes137() {
+    var idDipilih = document.getElementById("pilihKes137").value;
+    var kes = senaraiRekod137Global.find(function(x) { return x.idKes === idDipilih && x.fasa === "Hari 1"; });
+    if (!kes) return;
+    document.getElementById("l137_idKes").value = kes.idKes;
+    document.getElementById("l137_tarikhKes").value = kes.tarikhKes;
+    document.getElementById("l137_lokasi").value = kes.lokasi;
+    document.getElementById("l137_tajukKes").value = kes.tajukKes;
+    document.getElementById("l137_keterangan").value = kes.keterangan;
+    document.getElementById("l137_tindakanSekolah").value = kes.tindakanSekolah;
+    document.getElementById("l137_tindakanPPD").value = kes.tindakanPPD;
+    document.getElementById("l137_namaPenyedia").value = kes.namaPenyedia;
+    document.getElementById("l137_jawatanPenyedia").value = kes.jawatanPenyedia;
+
+    document.getElementById("bekasMurid137").innerHTML = "";
+    try {
+      var arr = JSON.parse(kes.muridJson || "[]");
+      if (arr.length > 0) arr.forEach(function(m) { tambahBarisMurid137(m.nama, m.noKp, m.kelas); });
+      else tambahBarisMurid137();
+    } catch (e) { tambahBarisMurid137(); }
+  }
+
+  async function muatSenaraiLaporan137() {
+    try {
+      senaraiRekod137Global = await hantarKeAPI({ action: "dapatkanSenaraiLaporan137" }) || [];
+      var sel = document.getElementById("pilihKes137");
+      if (sel) {
+        var h1List = senaraiRekod137Global.filter(function(r) { return r.fasa === "Hari 1"; });
+        sel.innerHTML = '<option value="">-- Pilih Kes Sebelumnya --</option>' + h1List.map(function(r) {
+          return `<option value="${r.idKes}">${r.idKes} — ${r.tajukKes} (${r.tarikhKes})</option>`;
+        }).join("");
+      }
+      document.querySelector("#tblSejarah137 tbody").innerHTML = senaraiRekod137Global.length === 0
+        ? "<tr><td colspan='4' style='text-align:center;'>Tiada rekod Laporan 1:3:7 lagi.</td></tr>"
+        : senaraiRekod137Global.map(function(r) {
+            return `<tr>
+              <td><b>${r.idKes}</b><br><small>${r.fasa}</small></td>
+              <td><b>${r.tajukKes}</b><br><small>${r.tarikhKes}</small></td>
+              <td>${r.lokasi}</td>
+              <td style="text-align:center;">${r.urlDocx ? `<a href="${r.urlDocx}" target="_blank" style="background:#1565c0; color:#fff; padding:5px 10px; border-radius:4px; text-decoration:none;">📥 Buka Word</a>` : "-"}</td>
+            </tr>`;
+          }).join("");
+    } catch (e) {}
+  }
+
+  async function janaLaporan137() {
+    var tajukKes = document.getElementById("l137_tajukKes").value.trim();
+    if (!tajukKes) { alert("Sila masukkan Jenis / Kategori Kes."); return; }
+
+    var murid = [];
+    document.querySelectorAll("#bekasMurid137 .form-row").forEach(function(row) {
+      var n = row.querySelector(".m137-nama").value.trim();
+      var kp = row.querySelector(".m137-kp").value.trim();
+      var kls = row.querySelector(".m137-kelas").value.trim();
+      if (n) murid.push({ nama: n, noKp: kp, kelas: kls });
+    });
+
+    var payload = {
+      fasa: fasa137Semasa,
+      idKes: document.getElementById("l137_idKes").value.trim(),
+      tarikhKes: document.getElementById("l137_tarikhKes").value.trim(),
+      lokasi: document.getElementById("l137_lokasi").value.trim(),
+      tajukKes: tajukKes,
+      murid: murid,
+      keterangan: document.getElementById("l137_keterangan").value.trim(),
+      tindakanSekolah: document.getElementById("l137_tindakanSekolah").value.trim(),
+      tindakanPPD: document.getElementById("l137_tindakanPPD").value.trim(),
+      sumber: "PK HEM",
+      namaPenyedia: document.getElementById("l137_namaPenyedia").value.trim(),
+      jawatanPenyedia: document.getElementById("l137_jawatanPenyedia").value.trim()
+    };
+
+    var btn = document.getElementById("btnJana137"), txtAsal = btn.innerText;
+    btn.disabled = true; btn.innerText = "⏳ Menjana fail Word & menyimpan ke Drive...";
+    try {
+      var res = await hantarKeAPI({ action: "janaLaporan137Docx", dataLaporan: payload });
+      document.getElementById("teksBerjaya137").innerText = "✅ " + res.mesej;
+      document.getElementById("pautanMuatTurun137").href = res.urlDocx;
+      document.getElementById("kotakHasil137").style.display = "block";
+      if (fasa137Semasa === "Hari 1" && res.idKes) {
+        document.getElementById("l137_idKes").value = res.idKes;
+      }
+      alert("✅ " + res.mesej);
+      await muatSenaraiLaporan137();
+    } catch (e) {
+      alert("❌ Ralat: " + e.message);
+    } finally {
+      btn.disabled = false; btn.innerText = txtAsal;
+    }
+  }
+  var fasa137Semasa = "Hari 1";
+  var senaraiRekod137Global = [];
+
+  function tukarTab137(fasa, btn) {
+    fasa137Semasa = fasa;
+    document.querySelectorAll("#bahagian137 .tab-asrama-bar button").forEach(function(b) { b.classList.remove("aktif-tab"); });
+    btn.classList.add("aktif-tab");
+    document.getElementById("bekasPilihKes137").style.display = (fasa === "Hari 1") ? "none" : "block";
+    document.getElementById("btnJana137").innerText = "📄 Jana Fail Word (" + fasa + ") & Simpan ke Drive";
+    if (fasa === "Hari 1") {
+      document.getElementById("l137_idKes").value = "";
+    }
+    muatSenaraiLaporan137();
+  }
+
+  function tambahBarisMurid137(nama, noKp, kelas) {
+    var bekas = document.getElementById("bekasMurid137");
+    var div = document.createElement("div");
+    div.className = "form-row";
+    div.style.gridTemplateColumns = "2fr 1.2fr 1fr auto";
+    div.innerHTML = `
+      <input type="text" class="m137-nama" list="senaraiMuridIndividuDatalist" placeholder="Nama Murid" value="${nama || ''}">
+      <input type="text" class="m137-kp" placeholder="No. KP" value="${noKp || ''}">
+      <input type="text" class="m137-kelas" placeholder="Kelas / Ting." value="${kelas || ''}">
+      <button type="button" class="btn-buang" onclick="this.parentElement.remove()">X</button>
+    `;
+    bekas.appendChild(div);
+  }
+
+  function isiAutoKes137() {
+    var idDipilih = document.getElementById("pilihKes137").value;
+    var kes = senaraiRekod137Global.find(function(x) { return x.idKes === idDipilih && x.fasa === "Hari 1"; });
+    if (!kes) return;
+    document.getElementById("l137_idKes").value = kes.idKes;
+    document.getElementById("l137_tarikhKes").value = kes.tarikhKes;
+    document.getElementById("l137_lokasi").value = kes.lokasi;
+    document.getElementById("l137_tajukKes").value = kes.tajukKes;
+    document.getElementById("l137_keterangan").value = kes.keterangan;
+    document.getElementById("l137_tindakanSekolah").value = kes.tindakanSekolah;
+    document.getElementById("l137_tindakanPPD").value = kes.tindakanPPD;
+    document.getElementById("l137_namaPenyedia").value = kes.namaPenyedia;
+    document.getElementById("l137_jawatanPenyedia").value = kes.jawatanPenyedia;
+
+    document.getElementById("bekasMurid137").innerHTML = "";
+    try {
+      var arr = JSON.parse(kes.muridJson || "[]");
+      if (arr.length > 0) arr.forEach(function(m) { tambahBarisMurid137(m.nama, m.noKp, m.kelas); });
+      else tambahBarisMurid137();
+    } catch (e) { tambahBarisMurid137(); }
+  }
+
+  async function muatSenaraiLaporan137() {
+    try {
+      senaraiRekod137Global = await hantarKeAPI({ action: "dapatkanSenaraiLaporan137" }) || [];
+      var sel = document.getElementById("pilihKes137");
+      if (sel) {
+        var h1List = senaraiRekod137Global.filter(function(r) { return r.fasa === "Hari 1"; });
+        sel.innerHTML = '<option value="">-- Pilih Kes Sebelumnya --</option>' + h1List.map(function(r) {
+          return `<option value="${r.idKes}">${r.idKes} — ${r.tajukKes} (${r.tarikhKes})</option>`;
+        }).join("");
+      }
+      document.querySelector("#tblSejarah137 tbody").innerHTML = senaraiRekod137Global.length === 0
+        ? "<tr><td colspan='4' style='text-align:center;'>Tiada rekod Laporan 1:3:7 lagi.</td></tr>"
+        : senaraiRekod137Global.map(function(r) {
+            return `<tr>
+              <td><b>${r.idKes}</b><br><small>${r.fasa}</small></td>
+              <td><b>${r.tajukKes}</b><br><small>${r.tarikhKes}</small></td>
+              <td>${r.lokasi}</td>
+              <td style="text-align:center;">${r.urlDocx ? `<a href="${r.urlDocx}" target="_blank" style="background:#1565c0; color:#fff; padding:5px 10px; border-radius:4px; text-decoration:none;">📥 Buka Word</a>` : "-"}</td>
+            </tr>`;
+          }).join("");
+    } catch (e) {}
+  }
+
+  async function janaLaporan137() {
+    var tajukKes = document.getElementById("l137_tajukKes").value.trim();
+    if (!tajukKes) { alert("Sila masukkan Jenis / Kategori Kes."); return; }
+
+    var murid = [];
+    document.querySelectorAll("#bekasMurid137 .form-row").forEach(function(row) {
+      var n = row.querySelector(".m137-nama").value.trim();
+      var kp = row.querySelector(".m137-kp").value.trim();
+      var kls = row.querySelector(".m137-kelas").value.trim();
+      if (n) murid.push({ nama: n, noKp: kp, kelas: kls });
+    });
+
+    var payload = {
+      fasa: fasa137Semasa,
+      idKes: document.getElementById("l137_idKes").value.trim(),
+      tarikhKes: document.getElementById("l137_tarikhKes").value.trim(),
+      lokasi: document.getElementById("l137_lokasi").value.trim(),
+      tajukKes: tajukKes,
+      murid: murid,
+      keterangan: document.getElementById("l137_keterangan").value.trim(),
+      tindakanSekolah: document.getElementById("l137_tindakanSekolah").value.trim(),
+      tindakanPPD: document.getElementById("l137_tindakanPPD").value.trim(),
+      sumber: "PK HEM",
+      namaPenyedia: document.getElementById("l137_namaPenyedia").value.trim(),
+      jawatanPenyedia: document.getElementById("l137_jawatanPenyedia").value.trim()
+    };
+
+    var btn = document.getElementById("btnJana137"), txtAsal = btn.innerText;
+    btn.disabled = true; btn.innerText = "⏳ Menjana fail Word & menyimpan ke Drive...";
+    try {
+      var res = await hantarKeAPI({ action: "janaLaporan137Docx", dataLaporan: payload });
+      document.getElementById("teksBerjaya137").innerText = "✅ " + res.mesej;
+      document.getElementById("pautanMuatTurun137").href = res.urlDocx;
+      document.getElementById("kotakHasil137").style.display = "block";
+      if (fasa137Semasa === "Hari 1" && res.idKes) {
+        document.getElementById("l137_idKes").value = res.idKes;
+      }
+      alert("✅ " + res.mesej);
+      await muatSenaraiLaporan137();
+    } catch (e) {
+      alert("❌ Ralat: " + e.message);
+    } finally {
+      btn.disabled = false; btn.innerText = txtAsal;
+    }
+  }
 </script>
 </body>
 </html>
