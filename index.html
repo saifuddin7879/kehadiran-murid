@@ -1232,12 +1232,38 @@
     }
   }
 
+  function tukarTarikhMelayuKeISO(str) {
+    if (!str) return "";
+    str = String(str).trim();
+    // Jika sudah dalam format YYYY-MM-DD
+    if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+    // Jika dalam format DD/MM/YYYY
+    var mSlash = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    if (mSlash) {
+      return mSlash[3] + "-" + ("0" + mSlash[2]).slice(-2) + "-" + ("0" + mSlash[1]).slice(-2);
+    }
+    // Jika dalam format "28 Disember 2026 (Isnin)"
+    var bulanMap = {
+      "januari": "01", "februari": "02", "mac": "03", "april": "04",
+      "mei": "05", "jun": "06", "julai": "07", "ogos": "08",
+      "september": "09", "oktober": "10", "november": "11", "disember": "12"
+    };
+    var mText = str.match(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/);
+    if (mText) {
+      var hari = ("0" + mText[1]).slice(-2);
+      var bln = bulanMap[mText[2].toLowerCase()];
+      var thn = mText[3];
+      if (bln) return thn + "-" + bln + "-" + hari;
+    }
+    return "";
+  }
+
   function isiAutoKes137() {
     var idDipilih = document.getElementById("pilihKes137").value;
     var kes = senaraiRekod137Global.find(function(x) { return x.idKes === idDipilih && x.fasa === "Hari 1"; });
     if (!kes) return;
     document.getElementById("l137_idKes").value = kes.idKes;
-    document.getElementById("l137_tarikhKes").value = kes.tarikhKes;
+    document.getElementById("l137_tarikhKes").value = tukarTarikhMelayuKeISO(kes.tarikhKes);
     document.getElementById("l137_lokasi").value = kes.lokasi;
     document.getElementById("l137_tajukKes").value = kes.tajukKes;
     document.getElementById("l137_keterangan").value = kes.keterangan;
