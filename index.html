@@ -1421,6 +1421,9 @@
 2. ..."></textarea>
         </div>
         <button type="button" id="btnJanaSurat" class="btn-hantar-khas" onclick="hantarSuratPanggilan()">📄 Jana Surat Panggilan (Word)</button>
+        <div style="display:flex; gap:10px; margin-top:10px;">
+  <button type="button" class="btn-cetak-pdf" style="margin-top:0; background:#1565c0;" onclick="bukaDokumenMesy('linkSuratWord')">👁️ Lihat & Cetak Surat</button>
+</div>
 
         <!-- Kotak Lihat & Cetak Surat -->
         <div id="hasilSuratBox" style="display:none; margin-top:14px; background:#e8f5e9; border:2px solid #2e7d32; border-radius:8px; padding:14px; text-align:center;">
@@ -1768,6 +1771,17 @@
       btn.disabled = false; btn.innerText = txtAsal;
     }
   }
+  function bukaDokumenMesy(idLink) {
+    var el = document.getElementById(idLink);
+    if (el && el.href && el.href !== '#' && !el.href.endsWith('#')) {
+      window.open(el.href, '_blank');
+    } else {
+      alert('Belum ada fail dijana. Sila tekan butang Jana terlebih dahulu.');
+    }
+  }
+</script>
+</body>
+</html>
 </script>
 </body>
 </html>
