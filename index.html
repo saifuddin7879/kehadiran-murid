@@ -1422,7 +1422,7 @@
         <div class="grid-keluar" style="margin-bottom:10px;">
           <div>
             <label class="label-keluar" style="color:#1b5e20;">PENGERUSI</label>
-            <input type="text" id="msyPengerusi" placeholder="cth: Mohamad Fauzi Bin Ismail">
+            <input type="text" id="msyPengerusi" list="senaraiGuruMesyDL" value="MOHAMAD FAUZI BIN ISMAIL">
           </div>
           <div>
             <label class="label-keluar" style="color:#1b5e20;">SASARAN PENERIMA</label>
@@ -1431,8 +1431,13 @@
         </div>
         <div style="margin-bottom:12px;">
           <label class="label-keluar" style="color:#1b5e20;">AGENDA</label>
-          <textarea id="msyAgenda" class="input-laporan" rows="4" placeholder="1. Ucapan Pengerusi
-2. ..."></textarea>
+          <textarea id="msyAgenda" class="input-laporan" rows="7">1. Perutusan Pengerusi
+2. Minit Mesyuarat Lalu
+3. Perkara Berbangkit
+4. Pembentangan Setiap Unit HEM
+5. Pengurusan Asrama
+6. Hal-hal Lain
+7. Penutup</textarea>
         </div>
         <button type="button" id="btnJanaSurat" class="btn-hantar-khas" onclick="hantarSuratPanggilan()">📄 Jana Surat Panggilan (Word)</button>
         <div style="display:flex; gap:10px; margin-top:10px;">
@@ -1546,6 +1551,7 @@
         <div style="margin-bottom:10px;">
           <label class="label-keluar" style="color:#1b5e20;">PILIH MESYUARAT</label>
           <select id="pilihMesyMaklum" onchange="muatMaklumBalasAuto()"><option value="">-- Memuatkan senarai... --</option></select>
+        <button type="button" class="btn-tambah-pagi" style="margin:6px 0 12px 0; background:#1565c0; color:#fff;" onclick="salinPautanMaklumBalas()">🔗 Salin Pautan Borang untuk Guru (Telegram)</button>  
         </div>
         <p style="font-size:12.5px; color:#455a64; margin:0 0 8px 0;">* Perkara & Tindakan keluar automatik daripada Minit. Anda hanya perlu mengisi ruangan <b>Maklum Balas</b>.</p>
         <div id="senaraiItemMB"></div>
@@ -1619,12 +1625,16 @@
   }
 
   async function muatDatalistNamaGuru() {
-    try {
-      var guruList = await hantarKeAPI({ action: 'getSenaraiNamaGuruSheet' }) || [];
-      var dl = document.getElementById('senaraiGuruMesyDL');
-      if (dl) dl.innerHTML = guruList.map(g => `<option value="${g.nama}">`).join('');
-    } catch (e) {}
-  }
+  try {
+    var guruList = await hantarKeAPI({ action: 'getSenaraiNamaGuruSheet' }) || [];
+    var dl = document.getElementById('senaraiGuruMesyDL');
+    if (dl) dl.innerHTML = guruList.map(g => `<option value="${g.nama}">`).join('');
+    // Auto-isi nama Pengetua sebagai default Pengerusi
+    var pengetua = guruList.find(g => String(g.jawatan).toLowerCase().includes('pengetua'));
+    var inpP = document.getElementById('msyPengerusi');
+    if (pengetua && inpP) inpP.value = pengetua.nama;
+  } catch (e) {}
+}
 
   function bukaSeksyenMesyuarat() {
     document.querySelectorAll(".blok-bahagian").forEach(b => b.style.display = "none");
