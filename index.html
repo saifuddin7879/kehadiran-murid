@@ -1528,6 +1528,9 @@
 </div>
 
 <script>
+  var urlSuratTerkini = "";
+var urlMinitTerkini = "";
+var urlMaklumTerkini = "";
   function bukaSeksyenMesyuarat() {
     document.querySelectorAll(".blok-bahagian").forEach(function(blok) {
       blok.style.display = "none";
@@ -1605,6 +1608,7 @@
       var res = await hantarKeAPI({ action: "janaSuratPanggilan", data: payload });
       var msg = (res && res.message) ? res.message : "Surat panggilan berjaya dijana!";
       var url = (res && res.url) ? res.url : "";
+if (url) urlSuratTerkini = url;
       document.getElementById('teksHasilSurat').innerText = "✅ " + msg;
       if (url) {
         document.getElementById('linkSuratWord').href = url;
@@ -1772,13 +1776,24 @@
     }
   }
   function bukaDokumenMesy(idLink) {
+  var url = "";
+  if (idLink === 'linkSuratWord') url = urlSuratTerkini;
+  else if (idLink === 'linkMinitWord') url = urlMinitTerkini;
+  else if (idLink === 'linkMaklumWord') url = urlMaklumTerkini;
+
+  if (!url) {
     var el = document.getElementById(idLink);
     if (el && el.href && el.href !== '#' && !el.href.endsWith('#')) {
-      window.open(el.href, '_blank');
-    } else {
-      alert('Belum ada fail dijana. Sila tekan butang Jana terlebih dahulu.');
+      url = el.href;
     }
   }
+
+  if (url) {
+    window.open(url, '_blank');
+  } else {
+    alert('Belum ada fail dijana. Sila tekan butang Jana terlebih dahulu.');
+  }
+}
 </script>
 </body>
 </html>
