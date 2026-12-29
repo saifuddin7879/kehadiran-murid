@@ -1360,12 +1360,26 @@
   }
 </script>
 
+<!-- HALAMAN KHAS IMBAS QR KEHADIRAN (FOTO 2) -->
+<div id="halamanImbasQRSahaja" style="display:none; max-width:520px; margin:20px auto; background:#fff; padding:24px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.12); border-top:6px solid #2e7d32;">
+  <h2 style="text-align:center; color:#1b5e20; margin:0 0 6px 0;">KEHADIRAN MESYUARAT</h2>
+  <p id="tajukMesyQRScan" style="text-align:center; font-weight:bold; color:#455a64; margin:0 0 18px 0;"></p>
+  <label class="label-keluar" style="color:#1b5e20;">NAMA GURU (PILIH DARI SENARAI)</label>
+  <input type="text" id="qrScanNamaGuru" list="senaraiGuruMesyDL" placeholder="Taip nama guru..." style="margin-bottom:12px;">
+  <label class="label-keluar" style="color:#0277bd;">ATAU AHLI BUKAN GURU (MANUAL)</label>
+  <input type="text" id="qrScanNamaLain" placeholder="Nama ahli bukan guru" style="margin-bottom:8px;">
+  <input type="text" id="qrScanJawatanLain" placeholder="Jawatan (cth: YDP PIBG / Wakil PPD)" style="margin-bottom:16px;">
+  <button type="button" class="btn-hantar-khas" id="btnHantarQRScan" onclick="simpanQRImbasSahaja()">✅ Sahkan Kehadiran Saya</button>
+  <p id="statusQRScan" style="text-align:center; font-weight:bold; margin-top:14px;"></p>
+</div>
+
+<datalist id="senaraiGuruMesyDL"></datalist>
+
 <!-- SEKSYEN PENGURUSAN MESYUARAT (4 TAB) -->
 <div class="container">
   <div id="seksyenMesyuarat" class="blok-bahagian" data-kumpulan="seksyenMesyuarat" style="display:none; margin-top:20px;">
     <h2 class="section-title pagi">Pengurusan Mesyuarat (Surat, QR Kehadiran, Minit & Maklum Balas)</h2>
     <div class="card">
-      <!-- 4 Tab Navigasi -->
       <div class="tab-asrama-bar" style="margin-bottom:16px;">
         <button type="button" class="aktif-tab" id="btnTabMesy_Surat" onclick="bukaTabMesy('tabSurat', this)">1. Surat Panggilan</button>
         <button type="button" id="btnTabMesy_QR" onclick="bukaTabMesy('tabQR', this)">2. QR Kehadiran</button>
@@ -1373,7 +1387,7 @@
         <button type="button" id="btnTabMesy_Maklum" onclick="bukaTabMesy('tabMaklum', this)">4. Maklum Balas</button>
       </div>
 
-      <!-- TAB 1: SURAT PANGGILAN -->
+      <!-- TAB 1: SURAT PANGGILAN (FOTO 1 & FOTO 4) -->
       <div id="tabSurat">
         <div class="grid-keluar" style="margin-bottom:10px;">
           <div>
@@ -1402,7 +1416,7 @@
           </div>
           <div>
             <label class="label-keluar" style="color:#1b5e20;">TEMPAT</label>
-            <input type="text" id="msyTempat" placeholder="cth: Bilik Mesyuarat SMK RPS Banun">
+            <input type="text" id="msyTempat" value="Bilik Mesyuarat Utama SMK RPS Banun">
           </div>
         </div>
         <div class="grid-keluar" style="margin-bottom:10px;">
@@ -1422,17 +1436,12 @@
         </div>
         <button type="button" id="btnJanaSurat" class="btn-hantar-khas" onclick="hantarSuratPanggilan()">📄 Jana Surat Panggilan (Word)</button>
         <div style="display:flex; gap:10px; margin-top:10px;">
-  <button type="button" class="btn-cetak-pdf" style="margin-top:0; background:#1565c0;" onclick="bukaDokumenMesy('linkSuratWord')">👁️ Lihat & Cetak Surat</button>
-</div>
-
-        <!-- Kotak Lihat & Cetak Surat -->
-        <div id="hasilSuratBox" style="display:none; margin-top:14px; background:#e8f5e9; border:2px solid #2e7d32; border-radius:8px; padding:14px; text-align:center;">
-          <p id="teksHasilSurat" style="font-weight:bold; color:#1b5e20; margin:0 0 10px 0;"></p>
-          <a id="linkSuratWord" href="#" target="_blank" style="display:inline-block; background:#1565c0; color:#fff; padding:10px 18px; border-radius:6px; text-decoration:none; font-weight:bold;">👁️ Lihat & Cetak Surat Panggilan (Word)</a>
+          <button type="button" class="btn-cetak-pdf" style="margin-top:0; background:#1565c0;" onclick="bukaDokumenMesy('linkSuratWord')">👁️ Lihat & Cetak Surat</button>
         </div>
+        <a id="linkSuratWord" href="#" target="_blank" style="display:none;"></a>
       </div>
 
-      <!-- TAB 2: QR CODE KEHADIRAN -->
+      <!-- TAB 2: QR CODE KEHADIRAN (FOTO 2) -->
       <div id="tabQR" style="display:none;">
         <div style="margin-bottom:10px;">
           <label class="label-keluar" style="color:#1b5e20;">PILIH MESYUARAT</label>
@@ -1440,24 +1449,39 @@
         </div>
 
         <div id="kotakQRCode" style="display:none; text-align:center; background:#f9fbe7; border:1px dashed #8bc34a; border-radius:8px; padding:16px; margin-bottom:14px;">
-          <h4 style="margin:0 0 8px 0; color:#1b5e20;">Imbas QR Code untuk Kehadiran Mesyuarat</h4>
+          <h4 style="margin:0 0 8px 0; color:#1b5e20;">QR Code Kehadiran Mesyuarat (Terus ke Borang Hadir)</h4>
           <img id="imgQRMesy" src="" alt="QR Code Kehadiran" style="width:200px; height:200px; border:4px solid #fff; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.15);">
-          <p style="font-size:12px; color:#555; margin:8px 0 0 0;">Guru boleh imbas QR di atas atau isi terus melalui borang di bawah.</p>
+          <br>
           <button type="button" class="btn-tambah-pagi" style="margin-top:10px;" onclick="muatSenaraiHadirQR()">🔄 Segar Semula Senarai Hadir</button>
         </div>
 
-        <!-- Borang Daftar Hadir Pantas -->
-        <div style="background:#e8f5e9; border:1px solid #a5d6a7; border-radius:8px; padding:12px; margin-bottom:14px;">
-          <label class="label-keluar" style="color:#1b5e20; margin-bottom:6px;">DAFTAR HADIR GURU / AHLI (IMBAS QR ATAU MANUAL)</label>
-          <div class="grid-keluar" style="margin-bottom:8px;">
-            <input type="text" id="qrNama" list="senaraiGuruQRList" placeholder="Taip nama guru / ahli...">
-            <input type="text" id="qrJawatan" placeholder="Jawatan (cth: Guru / PK HEM)">
+        <!-- Tambah Guru (Sheet 'Nama Guru') -->
+        <div style="background:#e8f5e9; border:1px solid #a5d6a7; border-radius:8px; padding:12px; margin-bottom:12px;">
+          <label class="label-keluar" style="color:#1b5e20;">TAMBAH GURU (RUJUK SHEET 'Nama Guru')</label>
+          <div style="display:flex; gap:8px; margin-top:6px;">
+            <input type="text" id="qrNamaGuru" list="senaraiGuruMesyDL" placeholder="Taip nama guru..." style="flex:2;">
+            <button type="button" class="btn-tambah-pagi" style="margin:0; white-space:nowrap;" onclick="tambahKeSenaraiSementara('GURU')">+ Tambah Guru</button>
           </div>
-          <datalist id="senaraiGuruQRList"></datalist>
-          <button type="button" class="btn-hantar-khas" style="margin-top:0;" id="btnSimpanQR" onclick="hantarKehadiranQR()">✅ Rekod Kehadiran</button>
         </div>
 
-        <h4 style="margin:10px 0 6px 0; color:#1b5e20;">Senarai Hadir (<span id="bilHadirQR">0</span> orang)</h4>
+        <!-- Tambah Ahli Bukan Guru (Manual) -->
+        <div style="background:#e1f5fe; border:1px solid #81d4fa; border-radius:8px; padding:12px; margin-bottom:12px;">
+          <label class="label-keluar" style="color:#0277bd;">TAMBAH AHLI BUKAN GURU (MANUAL)</label>
+          <div class="grid-keluar" style="margin-top:6px; margin-bottom:8px;">
+            <input type="text" id="qrNamaBukanGuru" placeholder="Nama penuh ahli bukan guru...">
+            <input type="text" id="qrJawatanBukanGuru" placeholder="Jawatan (cth: YDP PIBG / PPD)">
+          </div>
+          <button type="button" class="btn-tambah-pagi" style="margin:0; background:#b3e5fc; color:#01579b;" onclick="tambahKeSenaraiSementara('BUKAN')">+ Tambah Ahli</button>
+        </div>
+
+        <!-- Senarai Sementara Sebelum Simpan -->
+        <div id="bekasSenaraiSementaraQR" style="display:none; margin-bottom:12px; background:#fff; border:1px solid #ccc; border-radius:8px; padding:10px;">
+          <b style="color:#1b5e20;">Senarai Belum Disimpan:</b>
+          <div id="listSementaraQR" style="margin:8px 0;"></div>
+          <button type="button" class="btn-hantar-khas" id="btnSimpanPukalQR" onclick="simpanPukalQR()">💾 Simpan Rekod Kehadiran</button>
+        </div>
+
+        <h4 style="margin:10px 0 6px 0; color:#1b5e20;">Senarai Hadir Telah Direkod (<span id="bilHadirQR">0</span> orang)</h4>
         <div class="senarai-rekod">
           <table id="tblHadirQR">
             <thead><tr style="background:#a5d6a7;"><th>Bil</th><th>Nama</th><th>Jawatan</th><th>Masa</th></tr></thead>
@@ -1466,197 +1490,249 @@
         </div>
       </div>
 
-      <!-- TAB 3: MINIT MESYUARAT -->
+      <!-- TAB 3: MINIT MESYUARAT (FOTO 3 & FOTO 6) -->
       <div id="tabMinit" style="display:none;">
         <div style="margin-bottom:10px;">
           <label class="label-keluar" style="color:#1b5e20;">PILIH MESYUARAT</label>
           <select id="pilihMesyMinit" onchange="muatHadirKeMinit()"><option value="">-- Memuatkan senarai... --</option></select>
         </div>
-        <div style="margin-bottom:10px;">
-          <label class="label-keluar" style="color:#1b5e20;">SENARAI HADIR (AUTO DARI TAB 2 QR)</label>
-          <textarea id="msyHadirAuto" class="input-laporan" rows="3" placeholder="Akan ditarik secara automatik daripada rekod QR..."></textarea>
+
+        <!-- Senarai Hadir Menegak + Delete -->
+        <div style="background:#f1f8e9; border:1px solid #a5d6a7; border-radius:8px; padding:10px; margin-bottom:10px;">
+          <label class="label-keluar" style="color:#1b5e20; margin-bottom:6px;">SENARAI GURU / AHLI HADIR (AUTO DARI TAB 2)</label>
+          <div id="senaraiHadirMenegak"></div>
         </div>
-        <div style="margin-bottom:10px;">
-          <label class="label-keluar" style="color:#c62828;">SENARAI TIDAK HADIR (ISI MANUAL)</label>
-          <textarea id="msyTidakHadirManual" class="input-laporan" rows="2" placeholder="cth: 1. Cikgu Ali (Cuti Sakit), 2. Cikgu Siti (Kursus)..."></textarea>
+
+        <!-- Senarai Tidak Hadir Menegak + Delete -->
+        <div style="background:#ffebee; border:1px solid #ef9a9a; border-radius:8px; padding:10px; margin-bottom:10px;">
+          <label class="label-keluar" style="color:#c62828; margin-bottom:6px;">SENARAI TIDAK HADIR (MANUAL)</label>
+          <div style="display:flex; gap:6px; margin-bottom:8px;">
+            <input type="text" id="inpTidakHadirNama" list="senaraiGuruMesyDL" placeholder="Taip nama & sebab (cth: Cikgu Ali - Cuti Sakit)">
+            <button type="button" class="btn-tambah-pagi" style="margin:0; background:#ffcdd2; color:#b71c1c;" onclick="tambahTidakHadirMenegak()">+ Tambah</button>
+          </div>
+          <div id="senaraiTidakHadirMenegak"></div>
         </div>
+
         <div style="margin-bottom:10px; background:#e8f5e9; padding:10px; border-radius:6px;">
           <label style="font-weight:bold; color:#1b5e20; cursor:pointer;">
-            <input type="checkbox" id="chkGunaAI" checked> Guna Gemini AI untuk rumus transkrip audio kepada format minit rasmi
+            <input type="checkbox" id="chkGunaAI" checked> Guna Gemini AI untuk rumus minit rasmi (Format Foto 6) & ekstrak Maklum Balas automatik
           </label>
         </div>
+
+        <!-- Butang Rekod Audio & Upload Audio (Foto 3) -->
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <button type="button" id="btnRekodAudio" style="background:#d32f2f; color:#fff; flex:1;" onclick="toggleRekodAudio()">🎙️ Rekod Audio Langsung</button>
+          <label style="background:#1565c0; color:#fff; padding:10px 14px; border-radius:4px; font-weight:bold; cursor:pointer; flex:1; text-align:center;">
+            📁 Muat Naik Audio Rakaman
+            <input type="file" id="inpUploadAudio" accept="audio/*" style="display:none;" onchange="pilihFailAudio(this)">
+          </label>
+        </div>
+        <p id="statusAudio" style="font-size:12.5px; color:#555; margin:0 0 8px 0;"></p>
+
         <div style="margin-bottom:12px;">
           <label class="label-keluar" style="color:#1b5e20;">TRANSKRIP AUDIO / NOTA KASAR</label>
-          <textarea id="msyTranskrip" class="input-laporan" rows="7" placeholder="Paste transkrip audio atau nota kasar di sini..."></textarea>
+          <textarea id="msyTranskrip" class="input-laporan" rows="7" placeholder="Teks daripada rakaman suara atau nota kasar akan masuk di sini..."></textarea>
         </div>
-        <button type="button" id="btnSambungMinit" class="btn-hantar-khas" onclick="hantarMinit()">📝 Jana & Sambung Minit (Word)</button>
 
-        <!-- Kotak Lihat & Cetak Minit -->
-        <div id="hasilMinitBox" style="display:none; margin-top:14px; background:#e8f5e9; border:2px solid #2e7d32; border-radius:8px; padding:14px; text-align:center;">
-          <p id="teksHasilMinit" style="font-weight:bold; color:#1b5e20; margin:0 0 10px 0;"></p>
-          <a id="linkMinitWord" href="#" target="_blank" style="display:inline-block; background:#1565c0; color:#fff; padding:10px 18px; border-radius:6px; text-decoration:none; font-weight:bold;">👁️ Lihat & Cetak Minit (Word)</a>
+        <button type="button" id="btnSambungMinit" class="btn-hantar-khas" onclick="hantarMinit()">📝 Jana & Sambung Minit (Word)</button>
+        <div style="display:flex; gap:10px; margin-top:10px;">
+          <button type="button" class="btn-cetak-pdf" style="margin-top:0; background:#1565c0;" onclick="bukaDokumenMesy('linkMinitWord')">👁️ Lihat & Cetak Minit</button>
         </div>
+        <a id="linkMinitWord" href="#" target="_blank" style="display:none;"></a>
       </div>
 
-      <!-- TAB 4: MAKLUM BALAS -->
+      <!-- TAB 4: MAKLUM BALAS (FOTO 5 & FOTO 7) -->
       <div id="tabMaklum" style="display:none;">
         <div style="margin-bottom:10px;">
           <label class="label-keluar" style="color:#1b5e20;">PILIH MESYUARAT</label>
-          <select id="pilihMesyMaklum"><option value="">-- Memuatkan senarai... --</option></select>
+          <select id="pilihMesyMaklum" onchange="muatMaklumBalasAuto()"><option value="">-- Memuatkan senarai... --</option></select>
         </div>
-        <div id="senaraiItemMB">
-          <div class="baris-mb form-row" style="grid-template-columns: 2fr 1.2fr 1.2fr auto;">
-            <input type="text" class="mbPerkara" placeholder="Perkara / Keputusan">
-            <input type="text" class="mbTindakan" placeholder="Tindakan (Siapa)">
-            <input type="text" class="mbStatus" placeholder="Maklum Balas / Status">
-            <button type="button" class="btn-buang" onclick="this.parentElement.remove()">X</button>
-          </div>
-        </div>
-        <button type="button" class="btn-tambah-pagi" onclick="tambahBarisMB()">+ Tambah Baris</button><br>
+        <p style="font-size:12.5px; color:#455a64; margin:0 0 8px 0;">* Perkara & Tindakan keluar automatik daripada Minit. Anda hanya perlu mengisi ruangan <b>Maklum Balas</b>.</p>
+        <div id="senaraiItemMB"></div>
         <button type="button" id="btnSambungMB" class="btn-hantar-khas" onclick="hantarMaklumBalas()">✅ Jana & Sambung Maklum Balas (Word Lengkap)</button>
-
-        <!-- Kotak Lihat & Cetak Maklum Balas -->
-        <div id="hasilMaklumBox" style="display:none; margin-top:14px; background:#e8f5e9; border:2px solid #2e7d32; border-radius:8px; padding:14px; text-align:center;">
-          <p id="teksHasilMaklum" style="font-weight:bold; color:#1b5e20; margin:0 0 10px 0;"></p>
-          <a id="linkMaklumWord" href="#" target="_blank" style="display:inline-block; background:#1565c0; color:#fff; padding:10px 18px; border-radius:6px; text-decoration:none; font-weight:bold;">👁️ Lihat & Cetak Maklum Balas (Word Lengkap)</a>
+        <div style="display:flex; gap:10px; margin-top:10px;">
+          <button type="button" class="btn-cetak-pdf" style="margin-top:0; background:#1565c0;" onclick="bukaDokumenMesy('linkMaklumWord')">👁️ Lihat & Cetak Maklum Balas</button>
         </div>
+        <a id="linkMaklumWord" href="#" target="_blank" style="display:none;"></a>
       </div>
-
-      <p id="statusMesy" style="font-weight:bold; color:#0b57d0; margin-top:14px; text-align:center;"></p>
     </div>
   </div>
 </div>
 
 <script>
   var urlSuratTerkini = "";
-var urlMinitTerkini = "";
-var urlMaklumTerkini = "";
-  function bukaSeksyenMesyuarat() {
-    document.querySelectorAll(".blok-bahagian").forEach(function(blok) {
-      blok.style.display = "none";
-    });
-    var kotakTarikh = document.getElementById("kotakTarikhHeader");
-    if (kotakTarikh) kotakTarikh.style.display = "none";
-    var kotakFoto5 = document.getElementById("kotakFoto5Permulaan");
-    if (kotakFoto5) kotakFoto5.style.display = "none";
+  var urlMinitTerkini = "";
+  var urlMaklumTerkini = "";
+  var senaraiSementaraQR = [];
+  var senaraiHadirArr = [];
+  var senaraiTidakHadirArr = [];
+  var audioUploadBase64 = null;
+  var audioUploadMime = null;
+  var pengecamSuara = null;
+  var sedangRekod = false;
 
-    var el = document.getElementById("seksyenMesyuarat");
-    if (el) {
-      el.style.display = "block";
-      window.scrollTo({ top: 0, behavior: "smooth" });
+  // Semak jika halaman dibuka daripada imbasan QR Code (?hadirMesy=...)
+  (function() {
+    var params = new URLSearchParams(window.location.search);
+    var idQR = params.get('hadirMesy');
+    if (idQR) {
+      window.addEventListener('DOMContentLoaded', async function() {
+        document.body.innerHTML = document.getElementById('halamanImbasQRSahaja').outerHTML + document.getElementById('senaraiGuruMesyDL').outerHTML;
+        document.getElementById('halamanImbasQRSahaja').style.display = 'block';
+        document.getElementById('tajukMesyQRScan').innerText = 'ID Mesyuarat: ' + idQR;
+        window.idMesyScanAktif = idQR;
+        await muatDatalistNamaGuru();
+      });
     }
+  })();
+
+  async function simpanQRImbasSahaja() {
+    var namaG = document.getElementById('qrScanNamaGuru').value.trim();
+    var namaL = document.getElementById('qrScanNamaLain').value.trim();
+    var jwtL = document.getElementById('qrScanJawatanLain').value.trim();
+    var nama = namaG || namaL;
+    var jawatan = namaG ? 'Guru' : (jwtL || 'Ahli');
+    if (!nama) { alert('Sila pilih nama guru atau isi nama ahli.'); return; }
+    var btn = document.getElementById('btnHantarQRScan');
+    btn.disabled = true; btn.innerText = '⏳ Menyimpan...';
+    try {
+      var res = await hantarKeAPI({ action: 'rekodKehadiranQR', data: { idMesyuarat: window.idMesyScanAktif, nama: nama, jawatan: jawatan } });
+      document.getElementById('statusQRScan').style.color = '#2e7d32';
+      document.getElementById('statusQRScan').innerText = '✅ ' + (res.message || 'Kehadiran disahkan!');
+      document.getElementById('qrScanNamaGuru').value = '';
+      document.getElementById('qrScanNamaLain').value = '';
+    } catch (e) {
+      document.getElementById('statusQRScan').style.color = '#c62828';
+      document.getElementById('statusQRScan').innerText = '❌ ' + e.message;
+    } finally {
+      btn.disabled = false; btn.innerText = '✅ Sahkan Kehadiran Saya';
+    }
+  }
+
+  async function muatDatalistNamaGuru() {
+    try {
+      var guruList = await hantarKeAPI({ action: 'getSenaraiNamaGuruSheet' }) || [];
+      var dl = document.getElementById('senaraiGuruMesyDL');
+      if (dl) dl.innerHTML = guruList.map(g => `<option value="${g.nama}">`).join('');
+    } catch (e) {}
+  }
+
+  function bukaSeksyenMesyuarat() {
+    document.querySelectorAll(".blok-bahagian").forEach(b => b.style.display = "none");
+    ['kotakTarikhHeader','kotakFoto5Permulaan'].forEach(id => { var el = document.getElementById(id); if (el) el.style.display = "none"; });
+    document.getElementById("seksyenMesyuarat").style.display = "block";
     var tkh = document.getElementById("msyTarikh");
     if (tkh && !tkh.value) tkh.value = getLocalTodayISO();
+    muatDatalistNamaGuru();
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function bukaTabMesy(id, btn) {
-    ['tabSurat', 'tabQR', 'tabMinit', 'tabMaklum'].forEach(function(t) {
-      document.getElementById(t).style.display = 'none';
-    });
+    ['tabSurat', 'tabQR', 'tabMinit', 'tabMaklum'].forEach(t => document.getElementById(t).style.display = 'none');
     document.getElementById(id).style.display = 'block';
-    document.querySelectorAll('#seksyenMesyuarat .tab-asrama-bar button').forEach(function(b) {
-      b.classList.remove('aktif-tab');
-    });
+    document.querySelectorAll('#seksyenMesyuarat .tab-asrama-bar button').forEach(b => b.classList.remove('aktif-tab'));
     if (btn) btn.classList.add('aktif-tab');
     if (id !== 'tabSurat') muatSenaraiMesyuarat();
+  }
+
+  function bukaDokumenMesy(idLink) {
+    var url = idLink === 'linkSuratWord' ? urlSuratTerkini : (idLink === 'linkMinitWord' ? urlMinitTerkini : urlMaklumTerkini);
+    if (!url) {
+      var el = document.getElementById(idLink);
+      if (el && el.href && el.href !== '#' && !el.href.endsWith('#')) url = el.href;
+    }
+    if (url) window.open(url, '_blank');
+    else alert('Belum ada fail dijana. Sila tekan butang Jana terlebih dahulu.');
   }
 
   async function muatSenaraiMesyuarat() {
     try {
       var list = await hantarKeAPI({ action: "getSenaraiMesyuarat" }) || [];
-      var html = list.length === 0
-        ? '<option value="">-- Tiada rekod mesyuarat lagi --</option>'
-        : list.map(function(m) {
-            return `<option value="${m.id}">${m.tajuk} (Bil. ${m.bil}) - ${m.status}</option>`;
-          }).join('');
-      document.getElementById('pilihMesyQR').innerHTML = html;
-      document.getElementById('pilihMesyMinit').innerHTML = html;
-      document.getElementById('pilihMesyMaklum').innerHTML = html;
-
-      if (list.length > 0) {
-        janaPaparanQRMesy();
-        muatHadirKeMinit();
-      }
-    } catch (e) {
-      document.getElementById('statusMesy').innerText = "Ralat memuatkan senarai: " + e.message;
-    }
+      var html = list.length === 0 ? '<option value="">-- Tiada rekod --</option>' :
+        list.map(m => `<option value="${m.id}">${m.tajuk} (Bil. ${m.bil}) - ${m.status}</option>`).join('');
+      ['pilihMesyQR','pilihMesyMinit','pilihMesyMaklum'].forEach(id => document.getElementById(id).innerHTML = html);
+      if (list.length > 0) { janaPaparanQRMesy(); muatHadirKeMinit(); muatMaklumBalasAuto(); }
+    } catch (e) {}
   }
 
-  // --- TAB 1: SURAT PANGGILAN ---
+  // --- TAB 1 ---
   async function hantarSuratPanggilan() {
     var tajuk = document.getElementById('msyTajuk').value.trim();
     if (!tajuk) { alert("Sila masukkan Tajuk Mesyuarat."); return; }
-
-    var btn = document.getElementById('btnJanaSurat');
-    var txtAsal = btn.innerText;
+    var btn = document.getElementById('btnJanaSurat'), txt = btn.innerText;
     btn.disabled = true; btn.innerText = '⏳ Menyimpan & Menjana Word...';
-    document.getElementById('hasilSuratBox').style.display = 'none';
-
-    var payload = {
-      tajuk: tajuk,
-      bil: document.getElementById('msyBil').value.trim(),
-      noRujukan: document.getElementById('msyRujukan').value.trim(),
-      tarikh: document.getElementById('msyTarikh').value,
-      masa: document.getElementById('msyMasa').value.trim(),
-      tempat: document.getElementById('msyTempat').value.trim(),
-      pengerusi: document.getElementById('msyPengerusi').value.trim(),
-      sasaran: document.getElementById('msySasaran').value.trim(),
-      agenda: document.getElementById('msyAgenda').value.trim()
-    };
-
     try {
-      var res = await hantarKeAPI({ action: "janaSuratPanggilan", data: payload });
-      var msg = (res && res.message) ? res.message : "Surat panggilan berjaya dijana!";
-      var url = (res && res.url) ? res.url : "";
-if (url) urlSuratTerkini = url;
-      document.getElementById('teksHasilSurat').innerText = "✅ " + msg;
-      if (url) {
-        document.getElementById('linkSuratWord').href = url;
-        document.getElementById('hasilSuratBox').style.display = 'block';
-      }
-      alert("✅ " + msg);
-    } catch (e) {
-      alert("❌ Ralat: " + e.message);
-    } finally {
-      btn.disabled = false; btn.innerText = txtAsal;
-    }
+      var res = await hantarKeAPI({
+        action: "janaSuratPanggilan",
+        data: {
+          tajuk: tajuk, bil: document.getElementById('msyBil').value.trim(),
+          noRujukan: document.getElementById('msyRujukan').value.trim(),
+          tarikh: document.getElementById('msyTarikh').value,
+          masa: document.getElementById('msyMasa').value.trim(),
+          tempat: document.getElementById('msyTempat').value.trim(),
+          pengerusi: document.getElementById('msyPengerusi').value.trim(),
+          sasaran: document.getElementById('msySasaran').value.trim(),
+          agenda: document.getElementById('msyAgenda').value.trim()
+        }
+      });
+      if (res && res.url) { urlSuratTerkini = res.url; document.getElementById('linkSuratWord').href = res.url; }
+      alert("✅ " + ((res && res.message) ? res.message : "Surat berjaya dijana!"));
+    } catch (e) { alert("❌ Ralat: " + e.message); }
+    finally { btn.disabled = false; btn.innerText = txt; }
   }
 
-  // --- TAB 2: QR CODE KEHADIRAN ---
+  // --- TAB 2: QR & SENARAI SEMENTARA ---
   function janaPaparanQRMesy() {
     var idMesy = document.getElementById('pilihMesyQR').value;
-    var kotak = document.getElementById('kotakQRCode');
-    if (!idMesy) { kotak.style.display = 'none'; return; }
-
+    if (!idMesy) { document.getElementById('kotakQRCode').style.display = 'none'; return; }
     var baseUrl = window.location.href.split('?')[0].split('#')[0];
     var qrUrl = baseUrl + '?hadirMesy=' + encodeURIComponent(idMesy);
     document.getElementById('imgQRMesy').src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=' + encodeURIComponent(qrUrl);
-    kotak.style.display = 'block';
+    document.getElementById('kotakQRCode').style.display = 'block';
     muatSenaraiHadirQR();
   }
 
-  async function hantarKehadiranQR() {
-    var idMesy = document.getElementById('pilihMesyQR').value;
-    var nama = document.getElementById('qrNama').value.trim();
-    if (!idMesy || !nama) { alert("Sila pilih mesyuarat dan masukkan nama."); return; }
+  function tambahKeSenaraiSementara(jenis) {
+    var nama = '', jawatan = 'Guru';
+    if (jenis === 'GURU') {
+      nama = document.getElementById('qrNamaGuru').value.trim().toUpperCase();
+      document.getElementById('qrNamaGuru').value = '';
+    } else {
+      nama = document.getElementById('qrNamaBukanGuru').value.trim().toUpperCase();
+      jawatan = document.getElementById('qrJawatanBukanGuru').value.trim() || 'Ahli';
+      document.getElementById('qrNamaBukanGuru').value = '';
+      document.getElementById('qrJawatanBukanGuru').value = '';
+    }
+    if (!nama) { alert('Sila masukkan nama terlebih dahulu.'); return; }
+    senaraiSementaraQR.push({ nama: nama, jawatan: jawatan });
+    renderSenaraiSementaraQR();
+  }
 
-    var btn = document.getElementById('btnSimpanQR');
-    var txtAsal = btn.innerText;
+  function renderSenaraiSementaraQR() {
+    var box = document.getElementById('bekasSenaraiSementaraQR');
+    if (senaraiSementaraQR.length === 0) { box.style.display = 'none'; return; }
+    box.style.display = 'block';
+    document.getElementById('listSementaraQR').innerHTML = senaraiSementaraQR.map((item, idx) =>
+      `<div style="display:flex; justify-content:space-between; align-items:center; padding:4px 0; border-bottom:1px solid #eee;">
+        <span>${idx + 1}. <b>${item.nama}</b> (${item.jawatan})</span>
+        <button type="button" class="btn-buang" style="padding:3px 8px;" onclick="senaraiSementaraQR.splice(${idx},1); renderSenaraiSementaraQR();">✕</button>
+      </div>`
+    ).join('');
+  }
+
+  async function simpanPukalQR() {
+    var idMesy = document.getElementById('pilihMesyQR').value;
+    if (!idMesy || senaraiSementaraQR.length === 0) return;
+    var btn = document.getElementById('btnSimpanPukalQR');
     btn.disabled = true; btn.innerText = '⏳ Menyimpan...';
     try {
-      var res = await hantarKeAPI({
-        action: "rekodKehadiranQR",
-        data: { idMesyuarat: idMesy, nama: nama, jawatan: document.getElementById('qrJawatan').value.trim() }
-      });
-      alert("✅ " + (res.message || "Kehadiran direkodkan!"));
-      document.getElementById('qrNama').value = '';
-      document.getElementById('qrJawatan').value = '';
+      var res = await hantarKeAPI({ action: 'rekodKehadiranPukal', data: { idMesyuarat: idMesy, senarai: senaraiSementaraQR } });
+      alert('✅ ' + (res.message || 'Berjaya disimpan!'));
+      senaraiSementaraQR = [];
+      renderSenaraiSementaraQR();
       muatSenaraiHadirQR();
-    } catch (e) {
-      alert("❌ Ralat: " + e.message);
-    } finally {
-      btn.disabled = false; btn.innerText = txtAsal;
-    }
+    } catch (e) { alert('❌ ' + e.message); }
+    finally { btn.disabled = false; btn.innerText = '💾 Simpan Rekod Kehadiran'; }
   }
 
   async function muatSenaraiHadirQR() {
@@ -1667,133 +1743,153 @@ if (url) urlSuratTerkini = url;
       document.getElementById('bilHadirQR').innerText = list.length;
       document.querySelector('#tblHadirQR tbody').innerHTML = list.length === 0
         ? '<tr><td colspan="4" style="text-align:center;">Belum ada rekod kehadiran.</td></tr>'
-        : list.map(function(r, i) {
-            return `<tr><td>${i + 1}</td><td><b>${r.nama}</b></td><td>${r.jawatan || '-'}</td><td>${r.masa}</td></tr>`;
-          }).join('');
+        : list.map((r, i) => `<tr><td>${i + 1}</td><td><b>${r.nama}</b></td><td>${r.jawatan}</td><td>${r.masa}</td></tr>`).join('');
     } catch (e) {}
   }
 
-  // --- TAB 3: MINIT MESYUARAT ---
+  // --- TAB 3: MINIT, AUDIO & SENARAI MENEGAK ---
   async function muatHadirKeMinit() {
     var idMesy = document.getElementById('pilihMesyMinit').value;
     if (!idMesy) return;
     try {
       var list = await hantarKeAPI({ action: "getKehadiranMesyuarat", idMesyuarat: idMesy }) || [];
-      document.getElementById('msyHadirAuto').value = list.length === 0
-        ? ''
-        : list.map(function(r, i) { return (i + 1) + '. ' + r.nama + (r.jawatan ? ' (' + r.jawatan + ')' : ''); }).join(', ');
+      senaraiHadirArr = list.map(r => r.nama + (r.jawatan ? ' (' + r.jawatan + ')' : ''));
+      renderSenaraiMenegak('senaraiHadirMenegak', senaraiHadirArr, 'H');
     } catch (e) {}
+  }
+
+  function tambahTidakHadirMenegak() {
+    var val = document.getElementById('inpTidakHadirNama').value.trim();
+    if (!val) return;
+    senaraiTidakHadirArr.push(val);
+    document.getElementById('inpTidakHadirNama').value = '';
+    renderSenaraiMenegak('senaraiTidakHadirMenegak', senaraiTidakHadirArr, 'TH');
+  }
+
+  function renderSenaraiMenegak(elId, arr, jenis) {
+    document.getElementById(elId).innerHTML = arr.length === 0
+      ? '<small style="color:#666;">Tiada senarai.</small>'
+      : arr.map((nama, idx) =>
+          `<div style="display:flex; justify-content:space-between; align-items:center; padding:4px 6px; border-bottom:1px solid #ddd; background:#fff; margin-bottom:2px;">
+            <span>${idx + 1}. ${nama}</span>
+            <button type="button" class="btn-buang" style="padding:2px 8px; background:#c62828;" onclick="padamItemMenegak('${jenis}', ${idx})">✕</button>
+          </div>`
+        ).join('');
+  }
+
+  function padamItemMenegak(jenis, idx) {
+    if (jenis === 'H') { senaraiHadirArr.splice(idx, 1); renderSenaraiMenegak('senaraiHadirMenegak', senaraiHadirArr, 'H'); }
+    else { senaraiTidakHadirArr.splice(idx, 1); renderSenaraiMenegak('senaraiTidakHadirMenegak', senaraiTidakHadirArr, 'TH'); }
+  }
+
+  function toggleRekodAudio() {
+    var SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) { alert('Pelayar ini tidak menyokong rakaman suara langsung. Gunakan butang Muat Naik Audio.'); return; }
+    var btn = document.getElementById('btnRekodAudio');
+    if (!sedangRekod) {
+      pengecamSuara = new SpeechRecognition();
+      pengecamSuara.lang = 'ms-MY';
+      pengecamSuara.continuous = true;
+      pengecamSuara.onresult = function(e) {
+        for (var i = e.resultIndex; i < e.results.length; i++) {
+          if (e.results[i].isFinal) document.getElementById('msyTranskrip').value += e.results[i][0].transcript + ' ';
+        }
+      };
+      pengecamSuara.start();
+      sedangRekod = true;
+      btn.innerText = '⏹️ Henti Rakaman';
+      document.getElementById('statusAudio').innerText = '🎙️ Sedang merakam suara...';
+    } else {
+      pengecamSuara.stop();
+      sedangRekod = false;
+      btn.innerText = '🎙️ Rekod Audio Langsung';
+      document.getElementById('statusAudio').innerText = '✅ Rakaman dihentikan.';
+    }
+  }
+
+  function pilihFailAudio(inp) {
+    if (!inp.files || !inp.files[0]) return;
+    var f = inp.files[0];
+    var r = new FileReader();
+    r.onload = function(e) {
+      audioUploadBase64 = e.target.result.split(',')[1];
+      audioUploadMime = f.type || 'audio/mp3';
+      document.getElementById('statusAudio').innerText = '📎 Fail audio sedia dihantar ke AI: ' + f.name;
+    };
+    r.readAsDataURL(f);
   }
 
   async function hantarMinit() {
     var idMesy = document.getElementById('pilihMesyMinit').value;
     if (!idMesy) { alert("Sila pilih mesyuarat dahulu."); return; }
-
-    var hadir = document.getElementById('msyHadirAuto').value.trim();
-    var tidakHadir = document.getElementById('msyTidakHadirManual').value.trim();
-    var gabungKehadiran = 'HADIR: ' + (hadir || '-') + '\nTIDAK HADIR: ' + (tidakHadir || 'Tiada');
-
-    var btn = document.getElementById('btnSambungMinit');
-    var txtAsal = btn.innerText;
-    btn.disabled = true; btn.innerText = '⏳ Menyimpan & Merumus...';
-    document.getElementById('hasilMinitBox').style.display = 'none';
-
-    var payload = {
-      idMesyuarat: idMesy,
-      kehadiran: gabungKehadiran,
-      gunaAI: document.getElementById('chkGunaAI').checked,
-      kandunganMinit: document.getElementById('msyTranskrip').value.trim()
-    };
-
+    var gabung = 'HADIR:\n' + (senaraiHadirArr.map((x,i)=> (i+1)+'. '+x).join('\n') || '-') +
+                 '\nTIDAK HADIR:\n' + (senaraiTidakHadirArr.map((x,i)=> (i+1)+'. '+x).join('\n') || 'Tiada');
+    var btn = document.getElementById('btnSambungMinit'), txt = btn.innerText;
+    btn.disabled = true; btn.innerText = '⏳ Menyimpan & Merumus Minit...';
     try {
-      var res = await hantarKeAPI({ action: "sambungMinitMesyuarat", data: payload });
-      var msg = (res && res.message) ? res.message : "Minit mesyuarat berjaya disambung!";
-      var url = (res && res.url) ? res.url : "";
-      document.getElementById('teksHasilMinit').innerText = "✅ " + msg;
-      if (url) {
-        document.getElementById('linkMinitWord').href = url;
-        document.getElementById('hasilMinitBox').style.display = 'block';
-      }
-      alert("✅ " + msg);
-    } catch (e) {
-      alert("❌ Ralat: " + e.message);
-    } finally {
-      btn.disabled = false; btn.innerText = txtAsal;
-    }
+      var res = await hantarKeAPI({
+        action: "sambungMinitMesyuarat",
+        data: {
+          idMesyuarat: idMesy, kehadiran: gabung,
+          gunaAI: document.getElementById('chkGunaAI').checked,
+          kandunganMinit: document.getElementById('msyTranskrip').value.trim(),
+          audioBase64: audioUploadBase64, audioMime: audioUploadMime
+        }
+      });
+      if (res && res.url) { urlMinitTerkini = res.url; document.getElementById('linkMinitWord').href = res.url; }
+      alert("✅ " + ((res && res.message) ? res.message : "Minit berjaya dijana!"));
+      muatMaklumBalasAuto();
+    } catch (e) { alert("❌ Ralat: " + e.message); }
+    finally { btn.disabled = false; btn.innerText = txt; }
   }
 
-  // --- TAB 4: MAKLUM BALAS ---
-  function tambahBarisMB() {
-    var div = document.createElement('div');
-    div.className = 'baris-mb form-row';
-    div.style.gridTemplateColumns = '2fr 1.2fr 1.2fr auto';
-    div.innerHTML = `<input type="text" class="mbPerkara" placeholder="Perkara / Keputusan">
-                     <input type="text" class="mbTindakan" placeholder="Tindakan (Siapa)">
-                     <input type="text" class="mbStatus" placeholder="Maklum Balas / Status">
-                     <button type="button" class="btn-buang" onclick="this.parentElement.remove()">X</button>`;
-    document.getElementById('senaraiItemMB').appendChild(div);
+  // --- TAB 4: MAKLUM BALAS AUTO (FOTO 5 & 7) ---
+  async function muatMaklumBalasAuto() {
+    var idMesy = document.getElementById('pilihMesyMaklum').value;
+    if (!idMesy) return;
+    try {
+      var list = await hantarKeAPI({ action: 'getMaklumBalasAuto', idMesyuarat: idMesy }) || [];
+      var bekas = document.getElementById('senaraiItemMB');
+      if (list.length === 0) {
+        bekas.innerHTML = '<p style="color:#666;">Tiada item tindakan automatik lagi. Sila jana Minit (AI) di Tab 3 dahulu.</p>';
+        return;
+      }
+      bekas.innerHTML = list.map((item, idx) =>
+        `<div class="baris-mb" style="background:#f9fbe7; border:1px solid #c5e1a5; border-radius:8px; padding:10px; margin-bottom:10px;">
+          <input type="hidden" class="mbMuka" value="${item.mukaSurat || '2'}">
+          <input type="hidden" class="mbAgenda" value="${item.agenda || ''}">
+          <div style="font-size:12.5px; color:#1b5e20; margin-bottom:4px;"><b>Agenda:</b> ${item.agenda || '-'} (M/S ${item.mukaSurat || '-'})</div>
+          <div style="margin-bottom:4px;"><b>Perkara:</b> <span class="mbPerkaraTxt">${item.perkara}</span></div>
+          <div style="margin-bottom:6px;"><b>Tindakan:</b> <span class="mbTindakanTxt">${item.tindakan}</span></div>
+          <input type="text" class="mbStatus" placeholder="Isi Maklum Balas / Status di sini (cth: Telah dilaksanakan)" value="${item.maklumBalas || ''}">
+        </div>`
+      ).join('');
+    } catch (e) {}
   }
 
   async function hantarMaklumBalas() {
     var idMesy = document.getElementById('pilihMesyMaklum').value;
     if (!idMesy) { alert("Sila pilih mesyuarat dahulu."); return; }
-
     var senarai = [];
-    document.querySelectorAll('#senaraiItemMB .baris-mb').forEach(function(b) {
-      var p = b.querySelector('.mbPerkara').value.trim();
-      if (p) {
-        senarai.push({
-          perkara: p,
-          tindakan: b.querySelector('.mbTindakan').value.trim(),
-          status: b.querySelector('.mbStatus').value.trim()
-        });
-      }
-    });
-    if (senarai.length === 0) { alert("Sila isi sekurang-kurangnya satu baris maklum balas."); return; }
-
-    var btn = document.getElementById('btnSambungMB');
-    var txtAsal = btn.innerText;
-    btn.disabled = true; btn.innerText = '⏳ Menyimpan...';
-    document.getElementById('hasilMaklumBox').style.display = 'none';
-
-    try {
-      var res = await hantarKeAPI({
-        action: "sambungMaklumBalas",
-        data: { idMesyuarat: idMesy, senaraiMaklumBalas: senarai }
+    document.querySelectorAll('#senaraiItemMB .baris-mb').forEach(b => {
+      senarai.push({
+        mukaSurat: b.querySelector('.mbMuka').value,
+        agenda: b.querySelector('.mbAgenda').value,
+        perkara: b.querySelector('.mbPerkaraTxt').innerText.trim(),
+        tindakan: b.querySelector('.mbTindakanTxt').innerText.trim(),
+        status: b.querySelector('.mbStatus').value.trim()
       });
-      var msg = (res && res.message) ? res.message : "Maklum balas berjaya disambung!";
-      var url = (res && res.url) ? res.url : "";
-      document.getElementById('teksHasilMaklum').innerText = "✅ " + msg;
-      if (url) {
-        document.getElementById('linkMaklumWord').href = url;
-        document.getElementById('hasilMaklumBox').style.display = 'block';
-      }
-      alert("✅ " + msg);
-    } catch (e) {
-      alert("❌ Ralat: " + e.message);
-    } finally {
-      btn.disabled = false; btn.innerText = txtAsal;
-    }
+    });
+    if (senarai.length === 0) { alert("Tiada item maklum balas untuk dijana."); return; }
+    var btn = document.getElementById('btnSambungMB'), txt = btn.innerText;
+    btn.disabled = true; btn.innerText = '⏳ Menyimpan...';
+    try {
+      var res = await hantarKeAPI({ action: "sambungMaklumBalas", data: { idMesyuarat: idMesy, senaraiMaklumBalas: senarai } });
+      if (res && res.url) { urlMaklumTerkini = res.url; document.getElementById('linkMaklumWord').href = res.url; }
+      alert("✅ " + ((res && res.message) ? res.message : "Maklum balas berjaya dijana!"));
+    } catch (e) { alert("❌ Ralat: " + e.message); }
+    finally { btn.disabled = false; btn.innerText = txt; }
   }
-  function bukaDokumenMesy(idLink) {
-  var url = "";
-  if (idLink === 'linkSuratWord') url = urlSuratTerkini;
-  else if (idLink === 'linkMinitWord') url = urlMinitTerkini;
-  else if (idLink === 'linkMaklumWord') url = urlMaklumTerkini;
-
-  if (!url) {
-    var el = document.getElementById(idLink);
-    if (el && el.href && el.href !== '#' && !el.href.endsWith('#')) {
-      url = el.href;
-    }
-  }
-
-  if (url) {
-    window.open(url, '_blank');
-  } else {
-    alert('Belum ada fail dijana. Sila tekan butang Jana terlebih dahulu.');
-  }
-}
 </script>
 </body>
 </html>
