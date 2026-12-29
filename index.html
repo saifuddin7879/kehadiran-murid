@@ -1582,9 +1582,12 @@
   var params = new URLSearchParams(window.location.search);
   var idQR = params.get('hadirMesy');
   var idMB = params.get('maklumBalas');
+
   if (idQR) {
     window.addEventListener('DOMContentLoaded', async function() {
-      document.body.innerHTML = document.getElementById('halamanImbasQRSahaja').outerHTML + document.getElementById('senaraiGuruMesyDL').outerHTML;
+      document.body.innerHTML =
+        document.getElementById('halamanImbasQRSahaja').outerHTML +
+        document.getElementById('senaraiGuruMesyDL').outerHTML;
       document.getElementById('halamanImbasQRSahaja').style.display = 'block';
       document.getElementById('tajukMesyQRScan').innerText = 'ID Mesyuarat: ' + idQR;
       window.idMesyScanAktif = idQR;
@@ -1592,10 +1595,15 @@
     });
   } else if (idMB) {
     window.addEventListener('DOMContentLoaded', async function() {
-      bukaSeksyenMesyuarat();
-      bukaTabMesy('tabMaklum', document.getElementById('btnTabMesy_Maklum'));
-      await muatSenaraiMesyuarat();
-      document.getElementById('pilihMesyMaklum').value = idMB;
+      document.body.innerHTML = `
+        <div style="max-width:650px; margin:20px auto; background:#fff; padding:22px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.12); border-top:6px solid #2e7d32;">
+          <h2 style="text-align:center; color:#1b5e20; margin:0 0 6px 0;">BORANG MAKLUM BALAS MESYUARAT</h2>
+          <p style="text-align:center; font-size:13px; color:#455a64; margin:0 0 16px 0;">Sila isi status / maklum balas pelaksanaan bagi perkara yang berkaitan sahaja.</p>
+          <select id="pilihMesyMaklum" style="display:none;"><option value="${idMB}" selected></option></select>
+          <div id="senaraiItemMB"><p style="text-align:center;">Memuatkan item maklum balas...</p></div>
+          <button type="button" id="btnSambungMB" class="btn-hantar-khas" style="margin-top:14px;" onclick="hantarMaklumBalas()">✅ Simpan & Hantar Maklum Balas</button>
+        </div>
+      `;
       await muatMaklumBalasAuto();
     });
   }
