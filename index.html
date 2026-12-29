@@ -1573,18 +1573,27 @@
 
   // Semak jika halaman dibuka daripada imbasan QR Code (?hadirMesy=...)
   (function() {
-    var params = new URLSearchParams(window.location.search);
-    var idQR = params.get('hadirMesy');
-    if (idQR) {
-      window.addEventListener('DOMContentLoaded', async function() {
-        document.body.innerHTML = document.getElementById('halamanImbasQRSahaja').outerHTML + document.getElementById('senaraiGuruMesyDL').outerHTML;
-        document.getElementById('halamanImbasQRSahaja').style.display = 'block';
-        document.getElementById('tajukMesyQRScan').innerText = 'ID Mesyuarat: ' + idQR;
-        window.idMesyScanAktif = idQR;
-        await muatDatalistNamaGuru();
-      });
-    }
-  })();
+  var params = new URLSearchParams(window.location.search);
+  var idQR = params.get('hadirMesy');
+  var idMB = params.get('maklumBalas');
+  if (idQR) {
+    window.addEventListener('DOMContentLoaded', async function() {
+      document.body.innerHTML = document.getElementById('halamanImbasQRSahaja').outerHTML + document.getElementById('senaraiGuruMesyDL').outerHTML;
+      document.getElementById('halamanImbasQRSahaja').style.display = 'block';
+      document.getElementById('tajukMesyQRScan').innerText = 'ID Mesyuarat: ' + idQR;
+      window.idMesyScanAktif = idQR;
+      await muatDatalistNamaGuru();
+    });
+  } else if (idMB) {
+    window.addEventListener('DOMContentLoaded', async function() {
+      bukaSeksyenMesyuarat();
+      bukaTabMesy('tabMaklum', document.getElementById('btnTabMesy_Maklum'));
+      await muatSenaraiMesyuarat();
+      document.getElementById('pilihMesyMaklum').value = idMB;
+      await muatMaklumBalasAuto();
+    });
+  }
+})();
 
   async function simpanQRImbasSahaja() {
     var namaG = document.getElementById('qrScanNamaGuru').value.trim();
@@ -1890,6 +1899,17 @@
     } catch (e) { alert("❌ Ralat: " + e.message); }
     finally { btn.disabled = false; btn.innerText = txt; }
   }
+  function salinPautanMaklumBalas() {
+  var idMesy = document.getElementById('pilihMesyMaklum').value;
+  if (!idMesy) { alert('Sila pilih mesyuarat dahulu.'); return; }
+  var baseUrl = window.location.href.split('?')[0].split('#')[0];
+  var link = baseUrl + '?maklumBalas=' + encodeURIComponent(idMesy);
+  navigator.clipboard.writeText(link).then(function() {
+    alert('✅ Pautan borang Maklum Balas berjaya disalin!\n\n' + link + '\n\nBoleh tampal terus dalam group WhatsApp guru.');
+  }).catch(function() {
+    prompt('Salin pautan ini untuk dihantar ke WhatsApp guru:', link);
+  });
+}
 </script>
 </body>
 </html>
