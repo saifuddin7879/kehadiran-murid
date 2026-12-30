@@ -230,6 +230,7 @@
     <span>🏫 B. Pengurusan Sekolah</span><span class="anak-panah">▸</span>
   </button>
   <div class="sidebar-submenu" id="subSekolah">
+    <button type="button" onclick="bukaSeksyenEnrolmenSekolah()">📊 Enrolmen Murid (Kelas & Kampung)</button>
     <a href="#senaraiGuruBertugasMingguan" onclick="pilihBahagianMenu(event, 'senaraiGuruBertugasMingguan')">• Senarai Guru Bertugas Mingguan</a>
     <a href="#bahagian6" onclick="pilihBahagianMenu(event, 'bahagian6')">• Kehadiran Murid Luar Asrama</a>
     <a href="#bahagian7" onclick="pilihBahagianMenu(event, 'bahagian7')">• Kehadiran Murid Mengikut Kelas</a>
@@ -243,6 +244,7 @@
     <span>🛏️ C. Pengurusan Asrama</span><span class="anak-panah">▸</span>
   </button>
   <div class="sidebar-submenu" id="subAsrama">
+    <button type="button" onclick="bukaSeksyenEnrolmenAsrama()">🏠 Enrolmen Asrama (Tahun / Tingkatan)</button>
     <a href="#senaraiWardenBertugasHarian" onclick="pilihBahagianMenu(event, 'senaraiWardenBertugasHarian')">• Senarai Warden Bertugas Harian</a>
     <a href="#bahagian1_2" onclick="pilihBahagianMenu(event, 'bahagian1_2')">• Kehadiran Asrama (Pagi)</a>
     <a href="#bahagian3_4" onclick="pilihBahagianMenu(event, 'bahagian3_4')">• Kehadiran Asrama (Petang)</a>
@@ -259,6 +261,7 @@
     <a href="#bahagian9" onclick="pilihBahagianMenu(event, 'bahagian9')">• Rujukan Salah Laku & Amaran Lisan</a>
     <a href="#bahagian10" onclick="pilihBahagianMenu(event, 'bahagian10')">• Status Surat Amaran</a>
     <a href="#bahagian137" onclick="pilihBahagianMenu(event, 'bahagian137')">• Laporan 1:3:7 (PPD / JPN)</a>
+  <button type="button" onclick="bukaSeksyenDataAsasMurid()">🔍 Data Asas Murid</button>
   </div>
 
   <button type="button" class="sidebar-tab-btn" onclick="toggleSubmenu('subLain', this)">
@@ -291,7 +294,124 @@
   </div>
 
   <div id="errorBox"></div>
+<!-- SEKSYEN ENROLMEN SEKOLAH (MENU B) -->
+<div id="seksyenEnrolmenSekolah" class="blok-bahagian" style="display:none; margin-top:20px;">
+  <h2 class="section-title pagi">Enrolmen Keseluruhan Murid (Kelas & Kampung)</h2>
+  <div class="card">
+    <p id="jumlahEnrolmenSek" style="font-weight:bold; color:#1b5e20; margin-top:0;">Jumlah Keseluruhan: 0 murid</p>
+    <h4 style="color:#1b5e20; margin-bottom:6px;">1. Enrolmen Mengikut Kelas</h4>
+    <div class="senarai-rekod" style="margin-bottom:16px;">
+      <table id="tblEnrolmenKelas">
+        <thead><tr style="background:#a5d6a7;"><th>Bil</th><th>Kelas</th><th>Jumlah Murid</th></tr></thead>
+        <tbody><tr><td colspan="3" style="text-align:center;">Memuatkan data...</td></tr></tbody>
+      </table>
+    </div>
+    <h4 style="color:#1b5e20; margin-bottom:6px;">2. Enrolmen Mengikut Kampung</h4>
+    <div class="senarai-rekod">
+      <table id="tblEnrolmenKampung">
+        <thead><tr style="background:#a5d6a7;"><th>Bil</th><th>Kampung / Kawasan</th><th>Jumlah Murid</th></tr></thead>
+        <tbody><tr><td colspan="3" style="text-align:center;">Memuatkan data...</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
 
+<!-- SEKSYEN ENROLMEN ASRAMA (MENU C) -->
+<div id="seksyenEnrolmenAsrama" class="blok-bahagian" style="display:none; margin-top:20px;">
+  <h2 class="section-title pagi">Enrolmen Keseluruhan Asrama (Tahun / Tingkatan)</h2>
+  <div class="card">
+    <p id="jumlahEnrolmenAsr" style="font-weight:bold; color:#1b5e20; margin-top:0;">Jumlah Penghuni Asrama: 0 murid</p>
+    <div class="senarai-rekod">
+      <table id="tblEnrolmenAsrama">
+        <thead><tr style="background:#a5d6a7;"><th>Bil</th><th>Tahun / Tingkatan</th><th>Jumlah Penghuni</th></tr></thead>
+        <tbody><tr><td colspan="3" style="text-align:center;">Memuatkan data...</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- SEKSYEN DATA ASAS MURID (MENU D) -->
+<div id="seksyenDataAsasMurid" class="blok-bahagian" style="display:none; margin-top:20px;">
+  <h2 class="section-title pagi">Carian Data Asas Murid</h2>
+  <div class="card">
+    <label class="label-keluar" style="color:#1b5e20;">TAIP NAMA MURID</label>
+    <input type="text" id="inpCariNamaMurid" list="dlDataAsasMurid" placeholder="Taip nama murid untuk carian..." oninput="paparDataAsasMurid()" style="margin-bottom:14px;">
+    <datalist id="dlDataAsasMurid"></datalist>
+    <div id="kadDataAsasMurid" style="display:none; background:#f1f8e9; border:1px solid #a5d6a7; border-radius:8px; padding:14px; line-height:1.8;">
+      <div><b>Nama Murid:</b> <span id="daNama">-</span></div>
+      <div><b>Kelas:</b> <span id="daKelas">-</span></div>
+      <div><b>No. Kad Pengenalan:</b> <span id="daKP">-</span></div>
+      <div><b>Alamat:</b> <span id="daAlamat">-</span></div>
+      <div><b>No. Telefon Ibu:</b> <span id="daTelIbu">-</span></div>
+      <div><b>No. Telefon Bapa:</b> <span id="daTelBapa">-</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  var cacheDataAsasMurid = [];
+
+  function muatTurunDocxMesy(idLink) {
+    var url = idLink === 'linkSuratWord' ? urlSuratTerkini : (idLink === 'linkMinitWord' ? urlMinitTerkini : urlMaklumTerkini);
+    if (!url) {
+      var el = document.getElementById(idLink);
+      if (el && el.href && el.href !== '#' && !el.href.endsWith('#')) url = el.href;
+    }
+    if (!url) { alert('Belum ada fail dijana. Sila tekan butang Jana terlebih dahulu.'); return; }
+    var m = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+    var dlUrl = m ? ('https://drive.google.com/uc?export=download&id=' + m[1]) : url;
+    window.open(dlUrl, '_blank');
+  }
+
+  async function bukaSeksyenEnrolmenSekolah() {
+    document.querySelectorAll(".blok-bahagian").forEach(b => b.style.display = "none");
+    document.getElementById("seksyenEnrolmenSekolah").style.display = "block";
+    try {
+      var res = await hantarKeAPI({ action: "getEnrolmenSekolah" });
+      document.getElementById("jumlahEnrolmenSek").innerText = "Jumlah Keseluruhan: " + (res.jumlah || 0) + " murid";
+      document.querySelector("#tblEnrolmenKelas tbody").innerHTML = (res.mengikutKelas || [])
+        .map((r, i) => `<tr><td>${i+1}</td><td>${r.nama}</td><td><b>${r.bil}</b></td></tr>`).join('') || '<tr><td colspan="3" style="text-align:center;">Tiada data.</td></tr>';
+      document.querySelector("#tblEnrolmenKampung tbody").innerHTML = (res.mengikutKampung || [])
+        .map((r, i) => `<tr><td>${i+1}</td><td>${r.nama}</td><td><b>${r.bil}</b></td></tr>`).join('') || '<tr><td colspan="3" style="text-align:center;">Tiada data.</td></tr>';
+    } catch (e) {}
+  }
+
+  async function bukaSeksyenEnrolmenAsrama() {
+    document.querySelectorAll(".blok-bahagian").forEach(b => b.style.display = "none");
+    document.getElementById("seksyenEnrolmenAsrama").style.display = "block";
+    try {
+      var res = await hantarKeAPI({ action: "getEnrolmenAsrama" });
+      document.getElementById("jumlahEnrolmenAsr").innerText = "Jumlah Penghuni Asrama: " + (res.jumlah || 0) + " murid";
+      document.querySelector("#tblEnrolmenAsrama tbody").innerHTML = (res.mengikutTingkatan || [])
+        .map((r, i) => `<tr><td>${i+1}</td><td>${r.nama}</td><td><b>${r.bil}</b></td></tr>`).join('') || '<tr><td colspan="3" style="text-align:center;">Tiada data.</td></tr>';
+    } catch (e) {}
+  }
+
+  async function bukaSeksyenDataAsasMurid() {
+    document.querySelectorAll(".blok-bahagian").forEach(b => b.style.display = "none");
+    document.getElementById("seksyenDataAsasMurid").style.display = "block";
+    if (cacheDataAsasMurid.length === 0) {
+      try {
+        cacheDataAsasMurid = await hantarKeAPI({ action: "getDataAsasMurid" }) || [];
+        document.getElementById("dlDataAsasMurid").innerHTML = cacheDataAsasMurid.map(m => `<option value="${m.nama}">`).join('');
+      } catch (e) {}
+    }
+  }
+
+  function paparDataAsasMurid() {
+    var nama = document.getElementById("inpCariNamaMurid").value.trim().toUpperCase();
+    var m = cacheDataAsasMurid.find(x => x.nama === nama);
+    var kad = document.getElementById("kadDataAsasMurid");
+    if (!m) { kad.style.display = "none"; return; }
+    document.getElementById("daNama").innerText = m.nama;
+    document.getElementById("daKelas").innerText = m.kelas || '-';
+    document.getElementById("daKP").innerText = m.noKP || '-';
+    document.getElementById("daAlamat").innerText = m.alamat || '-';
+    document.getElementById("daTelIbu").innerText = m.telIbu || '-';
+    document.getElementById("daTelBapa").innerText = m.telBapa || '-';
+    kad.style.display = "block";
+  }
+</script>
   <!-- BAHAGIAN A: INFOGRAFIK PENGURUSAN HEM (4 SLIDE) -->
   <div class="blok-bahagian" data-kumpulan="infografikHEM" id="infografikHEM">
     <h2 class="section-title pagi">A. Infografik Pengurusan HEM</h2>
@@ -1444,6 +1564,7 @@
           <button type="button" class="btn-cetak-pdf" style="margin-top:0; background:#1565c0;" onclick="bukaDokumenMesy('linkSuratWord')">👁️ Lihat & Cetak Surat</button>
         </div>
         <a id="linkSuratWord" href="#" target="_blank" style="display:none;"></a>
+        <button type="button" class="btn-cetak-pdf" style="margin-top:0; background:#2e7d32;" onclick="muatTurunDocxMesy('linkSuratWord')">⬇️ Muat Turun Surat (.docx)</button>
       </div>
 
       <!-- TAB 2: QR CODE KEHADIRAN (FOTO 2) -->
@@ -1544,6 +1665,7 @@
           <button type="button" class="btn-cetak-pdf" style="margin-top:0; background:#1565c0;" onclick="bukaDokumenMesy('linkMinitWord')">👁️ Lihat & Cetak Minit</button>
         </div>
         <a id="linkMinitWord" href="#" target="_blank" style="display:none;"></a>
+        <button type="button" class="btn-cetak-pdf" style="margin-top:0; background:#2e7d32;" onclick="muatTurunDocxMesy('linkMinitWord')">⬇️ Muat Turun Minit (.docx)</button>
       </div>
 
       <!-- TAB 4: MAKLUM BALAS (FOTO 5 & FOTO 7) -->
@@ -1560,6 +1682,7 @@
           <button type="button" class="btn-cetak-pdf" style="margin-top:0; background:#1565c0;" onclick="bukaDokumenMesy('linkMaklumWord')">👁️ Lihat & Cetak Maklum Balas</button>
         </div>
         <a id="linkMaklumWord" href="#" target="_blank" style="display:none;"></a>
+       <button type="button" class="btn-cetak-pdf" style="margin-top:0; background:#2e7d32;" onclick="muatTurunDocxMesy('linkMaklumWord')">⬇️ Muat Turun Maklum Balas (.docx)</button> 
       </div>
     </div>
   </div>
