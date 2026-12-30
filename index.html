@@ -230,7 +230,7 @@
     <span>🏫 B. Pengurusan Sekolah</span><span class="anak-panah">▸</span>
   </button>
   <div class="sidebar-submenu" id="subSekolah">
-    <button type="button" onclick="bukaSeksyenEnrolmenSekolah()">📊 Enrolmen Murid (Kelas & Kampung)</button>
+    <a href="#seksyenEnrolmenSekolah" style="color:#111; font-weight:bold; background:transparent;" onclick="event.preventDefault(); bukaSeksyenEnrolmenSekolah();">• Enrolmen Murid (Kelas & Kampung)</a>
     <a href="#senaraiGuruBertugasMingguan" onclick="pilihBahagianMenu(event, 'senaraiGuruBertugasMingguan')">• Senarai Guru Bertugas Mingguan</a>
     <a href="#bahagian6" onclick="pilihBahagianMenu(event, 'bahagian6')">• Kehadiran Murid Luar Asrama</a>
     <a href="#bahagian7" onclick="pilihBahagianMenu(event, 'bahagian7')">• Kehadiran Murid Mengikut Kelas</a>
@@ -244,7 +244,7 @@
     <span>🛏️ C. Pengurusan Asrama</span><span class="anak-panah">▸</span>
   </button>
   <div class="sidebar-submenu" id="subAsrama">
-    <button type="button" onclick="bukaSeksyenEnrolmenAsrama()">🏠 Enrolmen Asrama (Tahun / Tingkatan)</button>
+    <a href="#seksyenEnrolmenAsrama" style="color:#111; font-weight:bold; background:transparent;" onclick="event.preventDefault(); bukaSeksyenEnrolmenAsrama();">• Enrolmen Asrama (Tahun / Tingkatan)</a>
     <a href="#senaraiWardenBertugasHarian" onclick="pilihBahagianMenu(event, 'senaraiWardenBertugasHarian')">• Senarai Warden Bertugas Harian</a>
     <a href="#bahagian1_2" onclick="pilihBahagianMenu(event, 'bahagian1_2')">• Kehadiran Asrama (Pagi)</a>
     <a href="#bahagian3_4" onclick="pilihBahagianMenu(event, 'bahagian3_4')">• Kehadiran Asrama (Petang)</a>
@@ -261,7 +261,7 @@
     <a href="#bahagian9" onclick="pilihBahagianMenu(event, 'bahagian9')">• Rujukan Salah Laku & Amaran Lisan</a>
     <a href="#bahagian10" onclick="pilihBahagianMenu(event, 'bahagian10')">• Status Surat Amaran</a>
     <a href="#bahagian137" onclick="pilihBahagianMenu(event, 'bahagian137')">• Laporan 1:3:7 (PPD / JPN)</a>
-  <button type="button" onclick="bukaSeksyenDataAsasMurid()">🔍 Data Asas Murid</button>
+  <a href="#seksyenDataAsasMurid" style="color:#111; font-weight:bold; background:transparent;" onclick="event.preventDefault(); bukaSeksyenDataAsasMurid();">• Data Asas Murid</a>
   </div>
 
   <button type="button" class="sidebar-tab-btn" onclick="toggleSubmenu('subLain', this)">
