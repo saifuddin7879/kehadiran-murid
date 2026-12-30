@@ -1912,7 +1912,11 @@
     btn.disabled = true; btn.innerText = '⏳ Menyimpan...';
     try {
       var res = await hantarKeAPI({ action: "sambungMaklumBalas", data: { idMesyuarat: idMesy, senaraiMaklumBalas: senarai } });
-      if (res && res.url) { urlMaklumTerkini = res.url; document.getElementById('linkMaklumWord').href = res.url; }
+      if (res && res.url) {
+  urlMaklumTerkini = res.url;
+  var elLink = document.getElementById('linkMaklumWord');
+  if (elLink) elLink.href = res.url;
+}
       alert("✅ " + ((res && res.message) ? res.message : "Maklum balas berjaya dijana!"));
     } catch (e) { alert("❌ Ralat: " + e.message); }
     finally { btn.disabled = false; btn.innerText = txt; }
