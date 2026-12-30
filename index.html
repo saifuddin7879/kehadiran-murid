@@ -342,8 +342,11 @@
       <div><b>Kelas:</b> <span id="daKelas">-</span></div>
       <div><b>No. Kad Pengenalan:</b> <span id="daKP">-</span></div>
       <div><b>Alamat:</b> <span id="daAlamat">-</span></div>
-      <div><b>No. Telefon Ibu:</b> <span id="daTelIbu">-</span></div>
-      <div><b>No. Telefon Bapa:</b> <span id="daTelBapa">-</span></div>
+      <hr style="border:0; border-top:1px dashed #a5d6a7; margin:8px 0;">
+      <div><b>Nama Penjaga 1:</b> <span id="daNamaP1">-</span></div>
+      <div><b>NO. TEL. BIMBIT PENJAGA 1:</b> <span id="daTelP1">-</span></div>
+      <div><b>Nama Penjaga 2:</b> <span id="daNamaP2">-</span></div>
+      <div><b>NO. TEL. BIMBIT PENJAGA 2:</b> <span id="daTelP2">-</span></div>
     </div>
   </div>
 </div>
@@ -368,11 +371,17 @@
     document.getElementById("seksyenEnrolmenSekolah").style.display = "block";
     try {
       var res = await hantarKeAPI({ action: "getEnrolmenSekolah" });
-      document.getElementById("jumlahEnrolmenSek").innerText = "Jumlah Keseluruhan: " + (res.jumlah || 0) + " murid";
-      document.querySelector("#tblEnrolmenKelas tbody").innerHTML = (res.mengikutKelas || [])
-        .map((r, i) => `<tr><td>${i+1}</td><td>${r.nama}</td><td><b>${r.bil}</b></td></tr>`).join('') || '<tr><td colspan="3" style="text-align:center;">Tiada data.</td></tr>';
+      document.getElementById("bannerEnrolmenSek").innerText = "JUMLAH KESELURUHAN MURID: " + (res.jumlah || 0) + " MURID";
+      document.querySelector("#tblEnrolmenRendah tbody").innerHTML = (res.rendah || [])
+        .map(r => `<tr style="border-bottom:1px solid #eee;"><td style="padding:8px;">${r.nama}</td><td style="text-align:right; padding:8px; font-weight:bold;">${r.bil}</td></tr>`).join('') || '<tr><td colspan="2" style="text-align:center; padding:8px;">Tiada data.</td></tr>';
+      document.getElementById("jumEnrolmenRendah").innerText = res.jumlahRendah || 0;
+
+      document.querySelector("#tblEnrolmenMenengah tbody").innerHTML = (res.menengah || [])
+        .map(r => `<tr style="border-bottom:1px solid #eee;"><td style="padding:8px;">${r.nama}</td><td style="text-align:right; padding:8px; font-weight:bold;">${r.bil}</td></tr>`).join('') || '<tr><td colspan="2" style="text-align:center; padding:8px;">Tiada data.</td></tr>';
+      document.getElementById("jumEnrolmenMenengah").innerText = res.jumlahMenengah || 0;
+
       document.querySelector("#tblEnrolmenKampung tbody").innerHTML = (res.mengikutKampung || [])
-        .map((r, i) => `<tr><td>${i+1}</td><td>${r.nama}</td><td><b>${r.bil}</b></td></tr>`).join('') || '<tr><td colspan="3" style="text-align:center;">Tiada data.</td></tr>';
+        .map((r, i) => `<tr><td style="padding:6px 8px;">${i+1}</td><td style="padding:6px 8px;">${r.nama}</td><td style="padding:6px 8px;"><b>${r.bil}</b></td></tr>`).join('') || '<tr><td colspan="3" style="text-align:center;">Tiada data.</td></tr>';
     } catch (e) {}
   }
 
@@ -381,9 +390,17 @@
     document.getElementById("seksyenEnrolmenAsrama").style.display = "block";
     try {
       var res = await hantarKeAPI({ action: "getEnrolmenAsrama" });
-      document.getElementById("jumlahEnrolmenAsr").innerText = "Jumlah Penghuni Asrama: " + (res.jumlah || 0) + " murid";
-      document.querySelector("#tblEnrolmenAsrama tbody").innerHTML = (res.mengikutTingkatan || [])
-        .map((r, i) => `<tr><td>${i+1}</td><td>${r.nama}</td><td><b>${r.bil}</b></td></tr>`).join('') || '<tr><td colspan="3" style="text-align:center;">Tiada data.</td></tr>';
+      document.getElementById("bannerEnrolmenAsr").innerText = "JUMLAH KESELURUHAN MURID ASRAMA: " + (res.jumlah || 0) + " MURID";
+
+      document.querySelector("#tblAsramaRendah tbody").innerHTML = (res.rendah || [])
+        .map(r => `<tr style="border-bottom:1px solid #eee;"><td style="padding:8px;">${r.nama}</td><td style="text-align:center; padding:8px; font-weight:bold; color:#0d47a1;">${r.L}</td><td style="text-align:center; padding:8px; font-weight:bold; color:#880e4f;">${r.P}</td></tr>`).join('') || '<tr><td colspan="3" style="text-align:center; padding:8px;">Tiada data.</td></tr>';
+      document.getElementById("jumAsrRL").innerText = (res.jumlahRendah && res.jumlahRendah.L) || 0;
+      document.getElementById("jumAsrRP").innerText = (res.jumlahRendah && res.jumlahRendah.P) || 0;
+
+      document.querySelector("#tblAsramaMenengah tbody").innerHTML = (res.menengah || [])
+        .map(r => `<tr style="border-bottom:1px solid #eee;"><td style="padding:8px;">${r.nama}</td><td style="text-align:center; padding:8px; font-weight:bold; color:#0d47a1;">${r.L}</td><td style="text-align:center; padding:8px; font-weight:bold; color:#880e4f;">${r.P}</td></tr>`).join('') || '<tr><td colspan="3" style="text-align:center; padding:8px;">Tiada data.</td></tr>';
+      document.getElementById("jumAsrML").innerText = (res.jumlahMenengah && res.jumlahMenengah.L) || 0;
+      document.getElementById("jumAsrMP").innerText = (res.jumlahMenengah && res.jumlahMenengah.P) || 0;
     } catch (e) {}
   }
 
@@ -407,8 +424,10 @@
     document.getElementById("daKelas").innerText = m.kelas || '-';
     document.getElementById("daKP").innerText = m.noKP || '-';
     document.getElementById("daAlamat").innerText = m.alamat || '-';
-    document.getElementById("daTelIbu").innerText = m.telIbu || '-';
-    document.getElementById("daTelBapa").innerText = m.telBapa || '-';
+    document.getElementById("daNamaP1").innerText = m.namaPenjaga1 || '-';
+    document.getElementById("daTelP1").innerText = m.telPenjaga1 || '-';
+    document.getElementById("daNamaP2").innerText = m.namaPenjaga2 || '-';
+    document.getElementById("daTelP2").innerText = m.telPenjaga2 || '-';
     kad.style.display = "block";
   }
 </script>
