@@ -1201,7 +1201,28 @@
   // --- DATA ASAS MURID & WAKIL KAMPUNG ---
   function formatNoWhatsApp_(no) { var d = String(no || '').replace(/\D/g, ''); if (d.startsWith('0')) return '6' + d; if (d.startsWith('60')) return d; return d ? '60' + d : ''; }
   function formatNoTelLink_(no) { return String(no || '').replace(/[^\d+]/g, ''); }
-  function cariWakilIkutAlamat_(alamat) { var a = String(alamat || '').toUpperCase(); if (!a || a === '-') return null; return cacheWakilKampung.find(w => a.includes(w.kampung) || w.kampung.includes(a)) || null; }
+  function cariWakilIkutAlamat_(alamat) {
+    var a = String(alamat || '').toUpperCase();
+    if (!a || a === '-') return null;
+
+    // Buang perkataan umum supaya padanan fokus pada nama unik kampung (cth: RABA, CHIONG, TIANG, TEBANG, SMELOR)
+    var kataHenti = ['KG', 'KG.', 'KAMPUNG', 'SG', 'SG.', 'SUNGAI', 'RPS', 'FELDA', 'BALAI', 'BANUN', 'GERIK', 'PERAK', 'POS', 'P7'];
+    function pecahKataUnik(teks) {
+      return String(teks || '')
+        .toUpperCase()
+        .replace(/[\/,.\-()]/g, ' ')
+        .split(/\s+/)
+        .filter(function(w) { return w.length >= 3 && kataHenti.indexOf(w) === -1; });
+    }
+
+    var kataAlamat = pecahKataUnik(a);
+    return cacheWakilKampung.find(function(w) {
+      var kataWakil = pecahKataUnik(w.kampung);
+      return kataWakil.some(function(kw) {
+        return kataAlamat.indexOf(kw) !== -1 || a.indexOf(kw) !== -1;
+      });
+    }) || null;
+  }
 
   async function bukaSeksyenDataAsasMurid() {
     document.querySelectorAll(".blok-bahagian").forEach(b => b.style.display = "none");
