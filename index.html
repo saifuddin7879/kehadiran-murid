@@ -981,7 +981,11 @@
       <!-- TAB 1: SURAT PANGGILAN -->
       <div id="tabSurat">
         <div class="grid-keluar" style="margin-bottom:10px;">
-          <div><label class="label-keluar" style="color:#1b5e20;">TAJUK MESYUARAT</label><input type="text" id="msyTajuk" placeholder="cth: Mesyuarat Jawatankuasa Induk HEM"></div>
+          <div>
+  <label class="label-keluar" style="color:#1b5e20;">TAJUK MESYUARAT (PILIH ATAU TAIP SENDIRI)</label>
+  <input type="text" id="msyTajuk" list="dlTajukMesyuarat" placeholder="Pilih dari senarai atau taip tajuk mesyuarat..." oninput="autoIsiNoRujukanDariTajuk()" onchange="autoIsiNoRujukanDariTajuk()">
+  <datalist id="dlTajukMesyuarat"></datalist>
+</div>
           <div><label class="label-keluar" style="color:#1b5e20;">BILANGAN</label><input type="text" id="msyBil" placeholder="cth: 1/2027"></div>
         </div>
         <div class="grid-keluar" style="margin-bottom:10px;">
@@ -1425,6 +1429,7 @@
     document.getElementById("seksyenMesyuarat").style.display = "block";
     var tkh = document.getElementById("msyTarikh"); if (tkh && !tkh.value) tkh.value = getLocalTodayISO();
     muatDatalistNamaGuru(); window.scrollTo({ top: 0, behavior: "smooth" });
+    muatSenaraiRujukanSurat();
   }
 
   function bukaTabMesy(id, btn) {
@@ -1625,6 +1630,29 @@
   async function muatCacheLaporanMingguan() { try { senaraiSejarahMingguanGlobal = await hantarKeAPI({ action: "dapatkanSenaraiLaporanMingguan" }) || []; } catch (e) {} }
   async function muatRekodPemantauanBilikKhas() { try { var list = await hantarKeAPI({ action: "dapatkanPemantauanBilikKhas" }); document.querySelector("#tblPemantauanBilikKhas tbody").innerHTML = (!list || list.length === 0) ? "<tr><td colspan='4' style='text-align:center;'>Tiada rekod.</td></tr>" : list.map(x => `<tr><td>${x.tarikh}</td><td><b>${x.namaBilik}</b><br><small>${x.kategori}</small></td><td>${x.penyemak}</td><td>${x.ulasan || '-'}</td></tr>`).join(""); } catch (e) {} }
   async function muatRekodFailAsrama(tab) { try { var rows = await hantarKeAPI({ action: "dapatkanFailAsrama", tab: tab }); document.querySelector("#tblRekodFailAsrama tbody").innerHTML = (!rows || rows.length === 0) ? "<tr><td style='text-align:center;'>Tiada rekod.</td></tr>" : rows.map(r => "<tr><td>" + r.filter(Boolean).join(" | ") + "</td></tr>").join(""); } catch (e) {} }
+  var cacheRujukanSurat = [];
+
+  async function muatSenaraiRujukanSurat() {
+    try {
+      var res = await hantarKeAPI({ action: 'getSenaraiRujukanSurat' });
+      cacheRujukanSurat = Array.isArray(res) ? res : (res && Array.isArray(res.message) ? res.message : []);
+      var dl = document.getElementById('dlTajukMesyuarat');
+      if (dl) {
+        dl.innerHTML = cacheRujukanSurat.map(r => `<option value="${r.tajuk}">(${r.kod})</option>`).join('');
+      }
+    } catch (e) {}
+  }
+
+  async function autoIsiNoRujukanDariTajuk() {
+    var tajuk = document.getElementById('msyTajuk').value.trim();
+    if (!tajuk) return;
+    try {
+      var res = await hantarKeAPI({ action: 'kiraNoRujukanTerkini', tajuk: tajuk });
+      if (res && res.noRujukanPenuh) {
+        document.getElementById('msyRujukan').value = res.noRujukanPenuh;
+      }
+    } catch (e) {}
+  }
 </script>
 </body>
 </html>
