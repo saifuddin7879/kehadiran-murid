@@ -1367,12 +1367,8 @@
     finally { btn.disabled = false; btn.innerText = txt; }
   }
 
-  async function bukaFolderMesyuaratDrive() {
-    try {
-      var res = await hantarKeAPI({ action: "getPautanFolderMesyuarat" });
-      if (res && res.url) window.open(res.url, "_blank");
-      else alert("Pautan folder Google Drive tidak ditemui.");
-    } catch (e) { alert("Ralat membuka Google Drive: " + e.message); }
+  function bukaFolderMesyuaratDrive() {
+    window.open("https://drive.google.com/drive/folders/17QLnfCeaSRUvK6Rqs-Psz_a9SKr1k9w7", "_blank");
   }
 
   function muatTurunDocxMesy(idLink) {
