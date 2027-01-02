@@ -1163,7 +1163,7 @@
     if (!res.ok) throw new Error("Gagal berhubung dengan pelayan (" + res.status + ")");
     const data = await res.json();
     if (!data.success) throw new Error(data.error || data.message || "Ralat tidak diketahui.");
-    return (data.url !== undefined || data.senarai !== undefined || data.draf !== undefined) ? data : data.message;
+    return (data.url !== undefined || data.senarai !== undefined || data.draf !== undefined || data.noRujukanPenuh !== undefined) ? data : data.message;
   }
   function getLocalTodayISO() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function getCurrentTime() { var n = new Date(); return ('0' + n.getHours()).slice(-2) + ':' + ('0' + n.getMinutes()).slice(-2); }
